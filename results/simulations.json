@@ -1,0 +1,146 @@
+{
+ "A_sigma_0.05": {
+  "Cournot": {
+   "firm": 5.6,
+   "PQ": 5.2,
+   "PQH": 5.5,
+   "PQHr": 5.2,
+   "wald_firm": 5.7,
+   "wald_PQH": 5.7
+  },
+  "Price taking": {
+   "firm": 100.0,
+   "PQ": 100.0,
+   "PQH": 100.0,
+   "PQHr": 100.0,
+   "wald_firm": 100.0,
+   "wald_PQH": 100.0
+  },
+  "Joint profit maximization": {
+   "firm": 100.0,
+   "PQ": 100.0,
+   "PQH": 100.0,
+   "PQHr": 100.0,
+   "wald_firm": 100.0,
+   "wald_PQH": 100.0
+  },
+  "Common theta = 0.8": {
+   "firm": 80.5,
+   "PQ": 91.2,
+   "PQH": 89.3,
+   "PQHr": 91.2,
+   "wald_firm": 76.8,
+   "wald_PQH": 76.7
+  },
+  "Common theta = 1.2": {
+   "firm": 73.5,
+   "PQ": 87.5,
+   "PQH": 84.7,
+   "PQHr": 87.5,
+   "wald_firm": 69.6,
+   "wald_PQH": 69.5
+  },
+  "Unequal sales, same P and Q": {
+   "firm": 62.1,
+   "PQ": 5.1,
+   "PQH": 73.0,
+   "PQHr": 12.2,
+   "wald_firm": 90.8,
+   "wald_PQH": 90.8
+  }
+ },
+ "A_sigma_0.20": {
+  "Cournot": {
+   "firm": 5.0,
+   "PQ": 4.9,
+   "PQH": 4.9,
+   "PQHr": 5.0,
+   "wald_firm": 5.1,
+   "wald_PQH": 5.2
+  },
+  "Price taking": {
+   "firm": 98.4,
+   "PQ": 99.8,
+   "PQH": 99.7,
+   "PQHr": 99.6,
+   "wald_firm": 98.0,
+   "wald_PQH": 98.1
+  },
+  "Joint profit maximization": {
+   "firm": 100.0,
+   "PQ": 100.0,
+   "PQH": 100.0,
+   "PQHr": 100.0,
+   "wald_firm": 100.0,
+   "wald_PQH": 100.0
+  },
+  "Common theta = 0.8": {
+   "firm": 13.2,
+   "PQ": 13.8,
+   "PQH": 13.8,
+   "PQHr": 13.4,
+   "wald_firm": 11.3,
+   "wald_PQH": 11.3
+  },
+  "Common theta = 1.2": {
+   "firm": 5.1,
+   "PQ": 11.6,
+   "PQH": 9.4,
+   "PQHr": 9.7,
+   "wald_firm": 5.8,
+   "wald_PQH": 5.8
+  },
+  "Unequal sales, same P and Q": {
+   "firm": 8.0,
+   "PQ": 5.3,
+   "PQH": 7.3,
+   "PQHr": 7.4,
+   "wald_firm": 10.2,
+   "wald_PQH": 10.5
+  }
+ },
+ "B_T1": {
+  "Cournot": {
+   "firm": 5.2,
+   "PQ": 5.1,
+   "PQH": 5.1
+  },
+  "Same quantities, different firms": {
+   "firm": 99.1,
+   "PQ": 4.4,
+   "PQH": 4.8
+  },
+  "Less dispersion in sales": {
+   "firm": 14.8,
+   "PQ": 5.3,
+   "PQH": 3.0
+  },
+  "More dispersion in sales": {
+   "firm": 14.9,
+   "PQ": 4.9,
+   "PQH": 26.9
+  }
+ },
+ "B_T16": {
+  "Cournot": {
+   "firm": 5.0,
+   "PQ": 4.9,
+   "PQH": 4.9
+  },
+  "Same quantities, different firms": {
+   "firm": 100.0,
+   "PQ": 5.1,
+   "PQH": 4.9
+  },
+  "Less dispersion in sales": {
+   "firm": 98.9,
+   "PQ": 4.9,
+   "PQH": 93.9
+  },
+  "More dispersion in sales": {
+   "firm": 98.8,
+   "PQ": 4.8,
+   "PQH": 99.3
+  }
+ }
+}

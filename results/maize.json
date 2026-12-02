@@ -1,0 +1,168 @@
+{
+ "market_weeks": 663,
+ "markets": 60,
+ "one_trader": 71,
+ "tested": 592,
+ "n_median_all": 4.0,
+ "n_median_tested": 4.0,
+ "n_two": 114,
+ "H_median": 0.40975640279941494,
+ "smax_median": 0.5369905575096225,
+ "price_mean": 28.280851875000003,
+ "eta_median": 2.4724147475618286,
+ "eta_below_one": 62,
+ "gap_mkt_quantiles": {
+  "0.1": 0.035615648410681405,
+  "0.25": 0.06910177388050456,
+  "0.5": 0.1415828518684618,
+  "0.75": 0.26506700745553813,
+  "0.9": 0.5377888370339031
+ },
+ "gap_firm_quantiles": {
+  "0.1": 0.04344165986003008,
+  "0.25": 0.0893340672533815,
+  "0.5": 0.16880325734379664,
+  "0.75": 0.3150696129380049,
+  "0.9": 0.585514218403462
+ },
+ "floor_zero_cost": {
+  "hhi": 21,
+  "firm": 22
+ },
+ "by_width": {
+  "0.0": {
+   "hhi": 592,
+   "firm": 592,
+   "hhi_rounded": 581,
+   "false_rejections_rounded": 0,
+   "no_hhi": 0
+  },
+  "0.05": {
+   "hhi": 497,
+   "firm": 524,
+   "hhi_rounded": 496,
+   "false_rejections_rounded": 2,
+   "no_hhi": 0
+  },
+  "0.075": {
+   "hhi": 432,
+   "firm": 473,
+   "hhi_rounded": 429,
+   "false_rejections_rounded": 0,
+   "no_hhi": 0
+  },
+  "0.1": {
+   "hhi": 370,
+   "firm": 420,
+   "hhi_rounded": 369,
+   "false_rejections_rounded": 1,
+   "no_hhi": 0
+  },
+  "0.15": {
+   "hhi": 275,
+   "firm": 327,
+   "hhi_rounded": 279,
+   "false_rejections_rounded": 2,
+   "no_hhi": 0
+  },
+  "0.2": {
+   "hhi": 200,
+   "firm": 254,
+   "hhi_rounded": 204,
+   "false_rejections_rounded": 1,
+   "no_hhi": 0
+  },
+  "0.25": {
+   "hhi": 156,
+   "firm": 199,
+   "hhi_rounded": 154,
+   "false_rejections_rounded": 0,
+   "no_hhi": 0
+  },
+  "0.3": {
+   "hhi": 126,
+   "firm": 156,
+   "hhi_rounded": 127,
+   "false_rejections_rounded": 0,
+   "no_hhi": 0
+  },
+  "0.5": {
+   "hhi": 66,
+   "firm": 76,
+   "hhi_rounded": 65,
+   "false_rejections_rounded": 0,
+   "no_hhi": 0
+  },
+  "1.0": {
+   "hhi": 15,
+   "firm": 18,
+   "hhi_rounded": 15,
+   "false_rejections_rounded": 0,
+   "no_hhi": 0
+  }
+ },
+ "by_arm_control": {
+  "n": 195,
+  "hhi_15": 82,
+  "firm_15": 97
+ },
+ "by_arm_cost_shock": {
+  "n": 205,
+  "hhi_15": 102,
+  "firm_15": 118
+ },
+ "by_arm_entry": {
+  "n": 192,
+  "hhi_15": 91,
+  "firm_15": 112
+ },
+ "by_n": {
+  "2": {
+   "n": 114,
+   "hhi_15": 75,
+   "firm_15": 75
+  },
+  "3": {
+   "n": 130,
+   "hhi_15": 66,
+   "firm_15": 73
+  },
+  "4": {
+   "n": 101,
+   "hhi_15": 49,
+   "firm_15": 56
+  },
+  "5": {
+   "n": 66,
+   "hhi_15": 27,
+   "firm_15": 38
+  },
+  "6": {
+   "n": 65,
+   "hhi_15": 26,
+   "firm_15": 38
+  },
+  "7": {
+   "n": 116,
+   "hhi_15": 32,
+   "firm_15": 47
+  }
+ },
+ "markets_tested": 59,
+ "markets_any_15": 57,
+ "markets_half_15": 31,
+ "implied_costs": {
+  "authors_conduct": {
+   "omega": 1.068528,
+   "sd_all": 10.751965192444269,
+   "sd_within_market_week": 0.2293007237094109,
+   "median_range_over_price": 0.011567820323580835
+  },
+  "cournot": {
+   "omega": 0.0,
+   "sd_all": 6.774957001281108,
+   "sd_within_market_week": 3.34608809892007,
+   "median_range_over_price": 0.1688032573437966
+  }
+ }
+}

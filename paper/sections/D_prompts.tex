@@ -1,0 +1,160 @@
+\section{Prompts given to AI assistants} \label{app:prompts}
+
+As noted in the title footnote, earlier drafts of this paper were developed with two AI
+assistants, and a third was used for the readability revision. This appendix preserves the
+original initial prompt to OpenAI Codex verbatim and summarizes subsequent research-content
+prompts to Codex, Claude, and Gemini (omitting instructions solely about writing, formatting, or
+presentation).
+
+\subsection*{Initial research prompt (OpenAI Codex, November 13, 2026)}
+\begingroup
+\small
+\setstretch{1.05}
+This folder contains an old idea of mine that I'd like to explore more openly
+now with your help. My goal is to understand the geometric properties of market
+concentration, which basically live in high-dimensional spheres (as the HHI, a
+key measure liking shares to average markups or markdowns in a place in models
+of strategic behavior, is the sum of firms' market shares squared). An
+interesting insight is that these models impose some geometric constraints on
+market shares and prices that I think we don't know at all. I had worked out
+the case for labor market concentraion (singla labor market) for a 2-sector
+model, so the contours of HHI are basically concentrical circles. Read the
+draft to see what I was going for. I'd like to extend this idea to higher
+dimensions (multi-sector) and within sector multiple firms. To understand how
+concentration links to market power read my paper in the papers folder. In any
+case help me explore the geometric properties of price-setting behavior. I
+feel like we could make a lot of progress by understanding what the probability
+of a data-generating process coming frm strategic price-setting behavior vs
+atomistic behavior by leveraging these geometric properties + other geometric
+constraints (like budget constraints, or other identities). I'm particularly
+drawn to Grant's insights here:
+\url{https://www.3blue1brown.com/lessons/spheres-talk/}, which help us link the
+geometry of high dimensional spheres to probability. Help me advence these
+issues. I'd love to be able to, leveraging probability and the geonetric
+proiperties of herfindhals, to be able to generate a well-define statistical
+test for strategic behavior of the kind where HHIs become important proxies
+for conduct. There are large literatures in IO on this, of course. But I want
+to take a totall fresh approach based on the geometric properties alone.
+Including the geometric properties of Nash Equilibrium. In other words: Assume
+the data generaing process of prices and quantities comes from a model where
+firms are best-responding a la Nash. We want a test that exploits the geonetry
+of HHIs to test whether that data generating priocess comes trom strategic
+price-setting OR from atomistic price setting, where firm size does not matter
+for price setting, but rather these markets are closer to a perfect competition
+benchmark or to a monopolistic benchmark (constant markups). IMPORATNTLY:
+Assume that all we are able to observe are sector-level or market by sector
+level data, but not individual firms' prices and quantities per se (which would
+lead to much better identification, I suppose, but then completely bypasses the
+need for HHIs, which are market-level connstructs). Perhaps what we can
+therefore offer is a NECESSARY, though not sufficient, test for strategic price
+setting at the market level, at least for Cournot or Bertrand conducts, which
+can be leveraged as screening tests for whether these conducts are good
+approximations for price-setting conduct in a market. I'm happy for us to focus
+on markups (products) as opposed to labor for this test, so that we can leverage
+international trade data to go about testing things
+\endgroup
+
+\subsection*{Summary of subsequent requests on content}
+
+\emph{To OpenAI Codex (November 13--18, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Focus on one product market, with firms as the share coordinates.
+Develop the two- and three-dimensional examples before the higher-dimensional
+geometry, and prioritize theory and tests before collecting data.
+\item Investigate what necessary restrictions equilibrium and the HHI impose on
+market aggregates, and distinguish what geometry can test from what it can identify.
+\item Integrate trade policy and comparative advantage into the identification
+problem. Examine whether exogenous policy changes reveal changes in conduct
+when levels cannot be identified, and test the proposed results on simulated
+data.
+\item Under known or maintained Cournot conduct, examine what prices,
+quantities, and baseline comparative advantage reveal about changes in
+concentration or market power when concentration itself is unavailable.
+\item Seek published price-setting applications, especially in developing
+countries, whose data allow comparison with existing conduct findings.
+Consider public international-trade data while maintaining the distinction
+between firms and country origins.
+\item Construct the international coffee panel and compare aggregate tests
+with Igami's findings, including the statistical uncertainty of any estimated
+conduct change. Investigate tariff changes and actual quota regimes when
+pooled coffee data violate stable relative costs.
+\item Clarify what changes between the two-firm derivation and the
+high-dimensional case, and isolate the contribution of concentration beyond
+standard aggregate conduct equations.
+\item Explore whether the link between high-dimensional sphere geometry and
+probability, motivated by Grant Sanderson's presentation, can directly inform
+econometric tests rather than serve only as geometric intuition. Define
+randomness through primitive shocks in an atomistic benchmark and hold the
+shock law fixed across the atomistic and strategic economies, including
+normal or other distributions.
+\item Center the research question on whether HHI geometry imposes enough
+restrictions on market-level equilibrium prices and quantities to derive
+necessary tests of Cournot. If geometry alone is insufficient, identify the
+additional economic restrictions that make such tests informative.
+\item Interpret aggregate sufficiency as a possible disclosure policy: an
+agency may construct concentration from confidential firm records and release
+enough market statistics to test necessary incentive restrictions. Clarify
+the common-price, homogeneous-good setting and distinguish necessity,
+statistical power, and identification of conduct.
+\item Develop further geometric restrictions that can reject atomistic
+behavior or distinguish Cournot under explicit assumptions. Find downloadable
+data from published conduct experiments and compare aggregate tests with the
+incentive information in firm outputs.
+\item Compare firm-level and aggregate tests in simulations where conduct
+is assigned and measurement errors are controlled. Study power as the number
+of firms or independent observations grows. Use WITS to focus the trade
+application on the best documented commodity.
+\end{enumerate}
+
+\emph{To Claude (November 22--25, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Read the project as developed with Codex and revise it into its best version,
+in line with the goals of the prompts above, without overclaiming.
+\item Write the proofs in Lean so that their correctness can be checked.
+\item Carry forward one of the analyses of trade policy that had been started.
+\item Find the papers on international trade in the leading general-interest journals
+that assume Cournot competition in a homogeneous good, and use the data in their
+replication packages to establish which markets pass the test, which fail, and which
+it cannot say anything about. Present the test as one to run on market-level data
+before assuming Cournot. If no good trade application is found, drop the trade angle
+and focus the paper on the test itself.
+\item Argue the practical value of the test: when firm-level data are confidential,
+market-level data that include the HHI can still be informative about conduct.
+\item Establish whether a rejection of Cournot is in favor of more competitive or
+less competitive conduct, and whether the data can tell.
+\item Explore an application to the global markets for critical minerals.
+\item Describe how the test can be implemented and the data it requires, and write
+packages in R, Python, and Stata that implement it.
+\item Find an application in a market of greater interest than the vitamin cartels,
+preferably in a developing country or a global market.
+\item Use the Kenyan maize markets of \citet{BergquistDinerstein2020} as the
+application, in place of the vitamin cartels.
+\item Extend the formal verification in Lean, and state in the appendix which results
+are machine-checked and which are checked numerically only.
+\item Check the claims about what can be learned when firm-level sales are observed
+against how the industrial organization literature treats the question.
+\item Find use cases in which public market-level data can be used to reject Cournot
+in specific markets, focusing on mineral exporters in developing countries.
+\end{enumerate}
+
+\emph{To Gemini (November 24, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Establish what a researcher who observes every firm's share, but no cost shocks,
+can learn about Cournot, and what the industrial organization literature says about it.
+\end{enumerate}
+
+\emph{To Codex (December 2, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Clarify what it means to rank inconclusive markets and what it would take to
+assign a probability to conduct. Establish which kinds of conduct yield normally
+distributed shares. Assuming firm productivities follow a Fr\'echet distribution,
+derive and simulate the distribution of shares under perfect competition, monopolistic
+competition, and Cournot competition for a homogeneous good, and ask how likely it is
+that the data fit Cournot better than the other forms of conduct.
+\end{enumerate}
+
+\emph{To Claude (December 2, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Check Codex's analysis of shares under Fr\'echet productivity for correctness,
+evaluate it, and incorporate it accordingly.
+\end{enumerate}

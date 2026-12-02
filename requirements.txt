@@ -1,0 +1,7 @@
+# Versions with which the results in results/ were last reproduced (Python 3.13, November 24, 2026)
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+openpyxl
+pytest

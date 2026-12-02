@@ -1,0 +1,95 @@
+\section{Using the test: requirements, suitable settings, and disclosure} \label{sec:practice}
+
+Before turning to the empirical evaluation, I summarize what each version of the test
+requires, the settings it suits, and what a release of the HHI discloses about individual
+firms. Step-by-step formulas, extensions to subsets of sellers and to buyers, and a survey
+of empirical settings suited to each version are in Appendix \ref{app:extensions}.
+
+\subsection{Test requirements and suitable settings}
+
+Table \ref{tab:requirements} summarizes each version of the test: where it is developed,
+the market-level statistics and the bounds on demand and costs it requires, and the
+conclusions it supports. All statistics refer to the same homogeneous good, geographic
+market, and time period.
+
+\begin{table}[htb]
+\caption{Summary of test versions, requirements, and conclusions} \label{tab:requirements}
+\centering \footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}c>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+ & & \multicolumn{2}{c}{Data and parameter bound requirements} & \\
+\cmidrule(lr){3-4}
+Version & Section & Market-level data & Required bounds or parameters & Possible conclusions \\
+\midrule
+Cost floor & \ref{sec:cournot} & HHI of sellers & Upper bound on demand elasticity; floor on marginal cost relative to price (zero allowed) & Fail (more competitive than Cournot) or inconclusive \\[4pt]
+Cost band & \ref{sec:approx} & Price, total sales, number of sellers, HHI & Local demand slope; lower and upper bounds on marginal cost; tolerance $\tau$ & Fail (with direction when determined), pass, or inconclusive \\[4pt]
+Cost dispersion & \ref{sec:range} & Total sales, number of sellers, HHI & Local demand slope and marginal cost slope; upper bound on cross-seller cost spread & Fail (without direction) or inconclusive \\[4pt]
+Two dates & \ref{sec:twodates} & Total sales, number of sellers, and HHI at two dates & Local demand slope and marginal cost slope; restriction on how costs changed & Lower bound on the dispersion of cost changes \\[4pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two practical details matter before running the screen. First, the HHI must be computed
+over the actual firms choosing quantities, not over establishments (which understates
+parent-firm concentration) and not over countries of origin in customs data (since one
+country may host many exporters and one firm may ship from several countries).\footnote{When
+a subset of strategic sellers competes alongside a price-taking fringe, the HHI is that of
+the strategic sellers and demand is net of fringe supply. Because a homogeneous good
+trades at a single price, quantity-based and revenue-based HHIs coincide. For buyers of a
+homogeneous good, Table \ref{tab:requirements} applies with the slope of supply, the
+buyers' HHI, and bounds on marginal values (Appendix \ref{sec:buyers}).} Second, demand
+enters only through the local elasticity or slope at the observed outcome; when demand is
+estimated, sampling uncertainty can be carried into the test by rejecting only if the
+condition fails throughout a confidence region.
+
+\paragraph{Where the test is suitable.} \label{par:power} Whether the screen can reject
+Cournot depends on four conditions, and it rejects less often when any one of them is weak: (i) high concentration among observed sellers (when the HHI
+is near $1/n$, both $\smin(H)$ and the implied cost spread are small); (ii) a large
+combined market share $S$ when only a subset of sellers is observed (Appendix
+\ref{sec:subset}, Proposition \ref{prop:subset}); (iii) inelastic demand, since both
+bounds scale with $1/\eta$; and (iv) a credible cost restriction (a higher floor, a
+narrower band, or a tighter bound on cross-seller cost dispersion). Outside settings
+where these four conditions hold simultaneously, failing to reject Cournot is
+uninformative.
+
+Every version reduces to a closed-form expression or a one-dimensional search. I provide
+implementations in Python, R, and Stata under the provisional name
+\texttt{cournotsphere}, which return the classification (fail, pass, or inconclusive),
+the direction of a rejection when determined, and the smallest demand elasticity and
+cross-seller cost difference consistent with Cournot.\footnote{The Python package is
+verified against a direct search over divisions of sales; the R and Stata versions are
+direct translations distributed with a 300-market test file.}
+
+\subsection{What a release of the HHI discloses}
+
+Whoever holds firm-level records (a statistical agency, tax or customs authority,
+regulator, or private data provider) can publish the number of sellers and their HHI
+without releasing any firm's sales, as the U.S.\ Census Bureau does for manufacturing
+\citep{Census2006} and the World Bank's Exporter Dynamics Database does from customs
+records \citep{FernandesFreundPierola2016}.
+
+The same sphere geometry that makes the HHI informative about conduct also pins down
+exactly what its release discloses about individual firms. By Proposition
+\ref{prop:upper}, $(Q,n,H)$ confines each firm's quantity to the interval
+\[
+ \frac Qn\pm Q\sqrt{\Big(H-\frac1n\Big)\frac{n-1}{n}},
+\]
+and by Proposition \ref{prop:largest} bounds the largest firm's share between $\smin(H)$
+and $\smax(H,n)$. Nothing tighter can be inferred without firm labels, since every point
+in this interval is achieved by some consistent division. With two firms, the interval
+collapses to two mirror-image points and effectively reveals both firms' sales. With three
+or more firms, individual sales remain masked within an interval: with five firms and an
+HHI of 0.26, for example, the largest firm holds between 27.9\% and 41.9\% of the market,
+and any individual firm holds between 0\% and 41.9\%.
+
+Releasing the HHI is therefore neither innocuous nor fully revealing, and the interval
+above lets agencies quantify disclosure explicitly. Two routine practices limit
+disclosure further: suppressing markets with few firms, and rounding the HHI, which reduces detection only
+slightly. In the experiment-based data of Section
+\ref{sec:experiments}, rounding the HHI to the nearest 100 points raises undetected
+failures only from 9.2\% to 13.0\%; in the Kenyan maize markets of Section
+\ref{sec:maize} at a 15\% cost spread, it changes rejected market-weeks from 275 to
+279.\footnote{Two of the 279 pass with traders' sales, because upward rounding can
+overstate concentration; a cautious user can subtract half the rounding unit before
+testing.}

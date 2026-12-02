@@ -1,0 +1,84 @@
+\section{Formal verification of the proofs in Lean} \label{app:lean}
+
+This appendix documents, result by result, which claims are formally verified by machine
+and which are not. A statement is \emph{verified in Lean} if it is formalized and
+machine-checked in Lean 4 \citep{MouraUllrich2021} (version 4.36.0) using the Mathlib
+library \citep{Mathlib2020} at the matching release. A statement is \emph{checked
+numerically only} if it is proved analytically in Appendix \ref{app:proofs} but not
+formalized in Lean, and instead tested against simulated or enumerated examples in Python;
+such checks test specific examples rather than constituting a formal proof.
+
+The Lean formalization spans three files in the accompanying repository:
+\lean{CournotGeometry/Basic.lean} (36 theorems),
+\lean{CournotGeometry/Attainment.lean} (21 theorems), and
+\lean{CournotGeometry/Subset.lean} (3 theorems), for 60 machine-checked theorems in
+total. None of the files contains any \lean{sorry} placeholder, and every theorem depends
+only on Lean's three standard axioms (\lean{propext}, \lean{Classical.choice}, and
+\lean{Quot.sound}). Table \ref{tab:lean} maps each result in the paper to its
+corresponding Lean theorems, while Table \ref{tab:notlean} lists every statement not
+verified in Lean together with how it is checked. The [L] markers in Appendix
+\ref{app:proofs} correspond to \lean{Basic.lean} and \lean{Subset.lean}; the additional
+attainment and converse steps verified in \lean{Attainment.lean} are listed explicitly in
+Table \ref{tab:lean}.
+
+\begin{table}[H]
+\centering
+\caption{Results verified in Lean}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}}
+\toprule
+Result & Lean theorems \\
+\midrule
+Prop.\ \ref{prop:sphere} (HHI is a radius) & \lean{hhi\_radius}, \lean{sum\_sq\_centered}, \lean{hhi\_ge\_inv\_card} \\
+Prop.\ \ref{prop:support} (support) & \lean{hhi\_support}; existence of divisions on the boundary: \lean{boundary\_attained} \\
+Lemma \ref{lem:capped} (capped sums) & \lean{capped\_sum}, \lean{extremal\_attains} \\
+Prop.\ \ref{prop:largest} (largest share) & Bounds: \lean{exists\_share\_ge\_hhi}, \lean{exists\_share\_ge\_closed\_form}, \lean{share\_le\_upper}, \lean{share\_le\_upper\_sqrt}. Attainment of the lower bound: \lean{smin\_solves}, \lean{smin\_range}, \lean{smin\_attained}. Attainment of the upper bound: \lean{smax\_attained}, \lean{quantity\_range\_attained} \\
+Prop.\ \ref{prop:cap} (cap on shares) & \lean{hhi\_le\_of\_cap}, \lean{exists\_share\_gt\_cap}, \lean{extremal\_attains} \\
+Prop.\ \ref{prop:nocost} (no cost information) & \lean{rationalize\_any} \\
+Prop.\ \ref{prop:test} (cost-floor test) & Necessity: \lean{cournot\_share\_cap}, \lean{cournot\_markup\_bound}, \lean{cournot\_cost\_floor\_test}, and, in the form \eqref{eq:test}, \lean{cournot\_cost\_floor\_smin}. Converse: \lean{cost\_floor\_sufficient}, \lean{cost\_floor\_converse} \\
+Prop.\ \ref{prop:gains} (deviation gains) & \lean{gain\_le}, \lean{gain\_eq}, \lean{sum\_gains\_identity}; deviations that drive the price to zero: \lean{best\_response\_trunc}; a firm that would do best by selling nothing: \lean{shutdown\_best\_response}, \lean{shutdown\_gain} \\
+Direction of a failure (Section \ref{sec:approx}) & \lean{deviation\_direction}, \lean{conduct\_direction} \\
+Prop.\ \ref{prop:lower} (lower bound on the gain) & \lean{box\_total}, \lean{box\_sum\_sq}, \lean{sum\_sq\_ge}, \lean{box\_intermediate}, \lean{extremal\_attains} \\
+Prop.\ \ref{prop:upper} (upper bound on the gain) & \lean{quantity\_range}, \lean{convex\_le\_max\_endpoints}; attainment of $q_-$ and $q_+$: \lean{quantity\_range\_attained} \\
+Prop.\ \ref{prop:range} (costs at an unknown level) & Inequality \eqref{eq:costrange}: \lean{range\_dispersion\_bound}, \lean{cournot\_cost\_range}, \lean{cournot\_cost\_range\_hhi}. Costs in a band if and only if quantities in an interval: \lean{quantities\_in\_interval}, \lean{interval\_rationalized}. Case in which \eqref{eq:costrange} holds with equality: \lean{two\_point\_dispersion} \\
+Buyers (Appendix \ref{sec:buyers}) & \lean{buyer\_payoff}, \lean{buyer\_gain\_le} \\
+Prop.\ \ref{prop:subset} (subset of sellers) & \lean{subset\_cost\_floor}, \lean{subset\_cost\_range} \\
+Prop.\ \ref{prop:permute} (reassignment) & Equal total and HHI: \lean{permute\_invariant} \\
+Prop.\ \ref{prop:policy} (common cost changes) & \lean{dispersion\_identity}, \lean{required\_cost\_change}, \lean{required\_cost\_change\_general} \\
+Cor.\ \ref{cor:advalorem} (ad valorem tax) & \lean{centered\_foc}, \lean{ad\_valorem\_scaling}; the first-order condition characterizes the best response: \lean{advalorem\_foc\_optimal} \\
+Two firms (Section \ref{sec:geometry}) & \lean{two\_firms\_identified} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Statements not verified in Lean}
+\label{tab:notlean}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}}
+\toprule
+Statement & How it is checked \\
+\midrule
+Convexity of the gain $\phi_Q$ in own quantity where it is not the quadratic \eqref{eq:gain} (used in Props.\ \ref{prop:lower} and \ref{prop:upper} to establish that admissible quantities form an interval) & Numerically only: second differences on a grid for 2,000 randomly drawn markets, including zero prices and firms that do best by selling nothing \\
+That $G_L$ and $G_U$ are the smallest and largest values of the largest gain (assembly of Props.\ \ref{prop:lower} and \ref{prop:upper} from the verified parts) & Numerically only: a fine grid of the circle of divisions for 797 experimental outcomes with three firms \\
+Prop.\ \ref{prop:range}: that it suffices to check the positions $\ell_\tau=Q/n-kW/n$ and the two endpoints & Numerically only: the smallest cost difference against a search over the circle of divisions with three sellers \\
+Prop.\ \ref{prop:largest}: $\smin(H)=H$ if and only if $1/H$ is an integer & Numerically only: a grid of values of $H$ \\
+Prop.\ \ref{prop:permute}: equality of the distributions of measured data under exchangeable errors & Argument in Appendix \ref{app:proofs} only; no numerical check \\
+Prop.\ \ref{prop:gains}: that the capacity $K$ does not bind on best responses & Assumed in the statement \\
+Remarks that binding capacity leaves the cost-floor condition valid but not the cost-dispersion condition (Sections \ref{sec:cournot} and \ref{sec:range}) & Argument in the text only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The formalization verifies the soundness of every test (ensuring that a
+market-level rejection is never wrong given the maintained demand and cost information),
+all algebraic identities, and the attainment claims showing that the bounds on shares and
+quantities cannot be sharpened. The buyers' version in Appendix \ref{sec:buyers} follows
+from the same algebra under a change of notation, which the two buyer theorems verify
+explicitly. Lean guarantees that each theorem follows from its hypotheses as coded in the
+source files; it does not check that those formal statements match the prose of the paper
+(which Table \ref{tab:lean} enables readers to inspect directly) or verify the empirical
+programs. All numerical checks reside in \texttt{06\_checks.py}, in assertions inside the
+experimental and maize scripts, and in the software test suite.

@@ -1,0 +1,16 @@
+Package: cournotsphere
+Type: Package
+Title: Tests of Cournot Competition from Price, Total Sales, and the HHI
+Version: 0.1.0
+Author: Mayara Felix
+Maintainer: Mayara Felix <mayara.felix@yale.edu>
+Description: Implements the market-level tests of Cournot competition in "The Geometry of
+    Cournot Competition". A cost-floor test compares the demand elasticity with the
+    smallest share the largest seller can have given the Herfindahl index (HHI). A band
+    test uses price, total sales, the number of sellers, the HHI, the demand slope, and a
+    band for marginal cost to classify a market as failing, certified, or unresolved, and
+    reports the direction of a failure. When the level of costs is unknown, a third function
+    gives the smallest difference in marginal cost across sellers consistent with Cournot.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.5.0)

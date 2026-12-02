@@ -1,0 +1,36 @@
+{
+ "bounds_attained_three_firms": {
+  "outcomes": 797,
+  "max_rel_gap_upper": 2.281787330743488e-05,
+  "max_rel_gap_lower": 3.0159954931417243e-05
+ },
+ "largest_share_bounds_violations": 0,
+ "cap_example": {
+  "smin": 0.31454972243679025,
+  "smax": 0.44364916731037085,
+  "simulated": 0.5490625,
+  "formula": 0.5491933384829669,
+  "all_shares_positive": true
+ },
+ "policy_example": {
+  "R0": 1.0,
+  "R1": 1.9999999999999996,
+  "rms": 0.4999999999999998,
+  "rms_rounded": 0.4255123953342065
+ },
+ "three_firm_example": {
+  "smin_038": 0.4215250437021531,
+  "smax_038_n3": 0.5097167540709728,
+  "cap_04_max_hhi": 0.3600000000000001
+ },
+ "gain_convex_in_own_quantity": {
+  "markets": 2000,
+  "grid_points": 401,
+  "most_negative_second_difference_rel": 0.0
+ },
+ "smin_equality_case": {
+  "min_gap": 0.0,
+  "max_abs_gap_at_integer_inverse": 0.0,
+  "min_gap_elsewhere": 1.5138614423079733e-06
+ }
+}
