@@ -10,7 +10,7 @@ Herfindahl index (HHI), combined with the elasticity or local slope of demand an
 on marginal costs. They are necessary conditions, not a full test of conduct.
 
 A narrated video that explains the geometry is at
-https://www.youtube.com/watch?v=1LB7A4rYcEw.
+https://youtu.be/-tK-OqOs3CA.
 
 ## Contents
 

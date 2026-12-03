@@ -20,6 +20,7 @@ run_code() {
   ( cd code
     $PY 03_simulations.py > ../results/log_03_simulations.txt
     $PY 12_tetrahedron.py > ../results/log_12_tetrahedron.txt
+    $PY 13_maize_geometry.py > ../results/log_13_maize_geometry.txt
     if [ $lab = 1 ]; then
       $PY 01_experiments.py      > ../results/log_01_experiments.txt
       $PY 06_checks.py           > ../results/log_06_checks.txt

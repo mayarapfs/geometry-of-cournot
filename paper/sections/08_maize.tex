@@ -46,6 +46,45 @@ first-order conditions and the local slope. I compute this minimum required cost
 for each market-week as a share of price and compare it against the gap implied by
 traders' observed sales.
 
+Figure \ref{fig:maizegeom} illustrates this calculation for a market-week with four
+traders, an HHI of 0.40, and a demand elasticity of 2.5, values close to the sample
+medians. Under Cournot, the difference between two traders' marginal costs, as a share
+of the price, equals the difference between their market shares divided by the demand elasticity. If
+marginal costs differ by at most 15\% of the price, no two shares can therefore differ by
+more than $2.5\times15\%=37.5$ percentage points. Panel (a) shows two divisions of the
+market with this HHI. In the first, the largest and smallest traders are 49 points apart,
+which under Cournot requires a cost difference of 19.6\% of the price. Market-level data
+do not reveal the division, so the test uses the one in which the widest gap is as small
+as the HHI allows: two traders tied at the top and two at the bottom, 38.9 points apart,
+which requires a cost difference of 15.6\%. Since even this division exceeds the bound,
+Cournot is rejected. Panel (b) shows the same comparison in the tetrahedron of Figure
+\ref{fig:tetrahedron}. The divisions with this HHI form a sphere around equal shares, and
+the divisions in which no two shares differ by more than 37.5 points form a solid bounded
+by twelve planes, one for each ordered pair of traders, and by the faces of the
+tetrahedron. The data are consistent
+with Cournot if and only if the sphere meets the solid. Here it does not: measured in
+shares, the vertices of the solid farthest from equal shares are at distance 0.375, and
+the radius of the sphere is 0.389.
+
+\begin{figure}[t]
+\caption{The cost-dispersion test in a market with four traders} \label{fig:maizegeom}
+\centering
+\includegraphics[width=\textwidth]{figures/fig_maize_geometry.pdf}
+\vspace{2pt}
+\begin{minipage}{0.92\textwidth}
+\footnotesize \emph{Notes:} The figure is an illustration with four traders, an HHI of
+0.40, a demand elasticity of 2.5, and marginal costs that differ by at most 15\% of the
+price, so that under Cournot no two market shares differ by more than 37.5 percentage
+points. Panel (a) shows two divisions of the market with this HHI; numbered circles are
+traders' shares, the shaded band has a width of 37.5 points, and required cost differences are in percent of the price. Panel (b) shows the
+tetrahedron of all divisions among four traders. The blue surface is the set of divisions
+with this HHI, truncated by the faces of the tetrahedron. The green solid is the set of
+divisions in which no two shares differ by more than 37.5 points. Red dots mark the six
+divisions with this HHI in which two traders are tied at the top and two at the bottom
+(Proposition \ref{prop:range}); the black dot is the first division of panel (a).
+\end{minipage}
+\end{figure}
+
 \begin{figure}[t]
 \caption{Rejections of Cournot in Kenyan maize markets} \label{fig:maize}
 \centering

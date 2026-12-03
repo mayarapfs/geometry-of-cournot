@@ -1,0 +1,25 @@
+name: Lean proofs
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download precompiled Mathlib
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build and check axioms
+        working-directory: lean
+        run: ./check_axioms.sh
+      - name: Show axioms report
+        working-directory: lean
+        run: cat axioms_report.txt
