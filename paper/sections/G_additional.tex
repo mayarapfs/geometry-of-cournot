@@ -1,0 +1,71 @@
+\section{Additional empirical results} \label{app:additional}
+
+This appendix reports results referenced in Sections \ref{sec:experiments} and
+\ref{sec:maize}.
+
+\paragraph{Experiments: detection by tolerance.} Figure \ref{fig:tolerance} plots the
+share of firm-level failures detected with market-level data for tolerances from 0\% to
+25\% of one-period Cournot profit.
+
+\begin{figure}[H]
+\centering
+\caption{Share of firm-level failures detected, by tolerance}
+\label{fig:tolerance}
+\includegraphics[width=0.66\textwidth]{fig5_tolerance.pdf}
+\begin{minipage}{0.9\textwidth}\footnotesize
+\emph{Notes:} For each tolerance, the figure shows the percentage of outcomes failing the
+firm-level benchmark that are detected with market-level data, pooling the 1,740 outcomes
+of the three experiments.
+\end{minipage}
+\end{figure}
+
+\paragraph{Experiments: classification of outcomes.} Table \ref{tab:pass} classifies the
+1,740 outcomes as fail, pass, or inconclusive, with and without the HHI and under HHI
+rounding.
+
+\begin{table}[H]
+\centering
+\caption{Classification of outcomes by the market-level test}
+\label{tab:pass}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Inconclusive} \\
+ \cmidrule(lr){4-5}
+Market-level data & Fail & Pass & All & Pass with firm data \\
+\midrule
+Price and total sales & 1,020 & 70 & 650 & 250 \\
+Price, total sales, and HHI & 1,289 & 281 & 170 & 39 \\
+\quad HHI rounded to 100 points & 1,236 & 238 & 266 & 82 \\
+\quad HHI rounded to 1,000 points & 1,129 & 140 & 471 & 180 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.86\linewidth}\footnotesize
+\vspace{4pt}
+\emph{Notes:} The table classifies the 1,740 outcomes of the three experiments at a
+tolerance of 5\% of one-period Cournot profit. An outcome fails if every division of
+sales consistent with the data leaves some firm a gain above the tolerance, passes if no
+division does, and is inconclusive otherwise. The last column reports how many
+inconclusive outcomes pass the firm-level benchmark. All passing outcomes pass it and all
+failing outcomes fail it.
+\end{minipage}
+\end{table}
+
+\paragraph{Maize markets: robustness.} Three checks address market clustering, demand specification, and week-to-week sales
+noise. First, cluster-bootstrapping the 59 markets yields 95\% confidence intervals at a
+15\% cost spread of 41\% to 52\% for market-level rejections, 50\% to 61\% for
+trader-level rejections, and 81\% to 88\% for the share detected.\footnote{Based on 2,000
+market-level cluster-bootstrap replications (Appendix \ref{app:data}). In 29 of the 59
+markets, the median market-week requires a cost difference above 15\% of price.} Second,
+because required cost gaps scale linearly with the demand slope, I re-evaluate the test
+under \citet{BergquistDinerstein2020}'s simpler demand specification,
+$P=a-\kappa Q^\delta$ with a common intercept. Its median slope is roughly five times
+steeper, raising market-level rejections at a 15\% spread to 573 of 592
+market-weeks.\footnote{At a 50\% spread, the simpler specification yields 417 rejections.
+Evaluating each market-week at the fifth percentile of its slope across the authors'
+1,000 bootstrap draws of $(\delta,a)$ still yields 533 rejections at a 15\% spread and
+179 at a 50\% spread.} The general specification in Table \ref{tab:maize} is therefore
+the more conservative of the two. Third, unequal sales in a given week do not reflect only week-to-week randomness: across
+the 1,806 cases in which a trader is observed in the same market in consecutive weeks,
+the correlation in a trader's share relative to equal shares from one week to the next is
+0.61.

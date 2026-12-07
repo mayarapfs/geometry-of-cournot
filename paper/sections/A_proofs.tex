@@ -18,35 +18,35 @@ $n-1$ firms splitting the market attain every $H\in[1/(n-1),1]$ by continuity al
 segment from $n-1$ equal shares to monopoly.
 
 \begin{lemma}[Capped sums] \label{lem:capped}
-Let $x_1,\ldots,x_n\in[0,w]$ with $\sum_i x_i=T$. For every integer $m$,
+Let $x_1,\ldots,x_n\in[0,b]$ with $\sum_i x_i=T$. For every integer $m$,
 \begin{equation}
- \sum_i x_i(w-x_i)\;\geq\;(T-mw)\big((m+1)w-T\big). \label{eq:capped}
+ \sum_i x_i(b-x_i)\;\geq\;(T-mb)\big((m+1)b-T\big). \label{eq:capped}
 \end{equation}
-Equivalently, $\sum_i x_i^2\leq mw^2+(T-mw)^2$ for every integer $m$, and in particular
-for $m=\lfloor T/w\rfloor$.
+Equivalently, $\sum_i x_i^2\leq mb^2+(T-mb)^2$ for every integer $m$, and in particular
+for $m=\lfloor T/b\rfloor$.
 \end{lemma}
 
 \begin{proof}
-By induction on $n$ [L]. For $n=0$ the inequality reads $0\geq-m(m+1)w^2$, which holds
+By induction on $n$ [L]. For $n=0$ the inequality reads $0\geq-m(m+1)b^2$, which holds
 since $m(m+1)\geq0$ for every integer $m$. Suppose the bound holds for $x_1,\ldots,x_n$
-summing to $T$ and all integers, and append $y\in[0,w]$. Setting $v=T-mw$, the claim for
+summing to $T$ and all integers, and append $y\in[0,b]$. Setting $v=T-mb$, the claim for
 $n+1$ numbers at integer $m$ is
 \[
- \sum_i x_i(w-x_i)+y(w-y)\;\geq\;(v+y)(w-v-y).
+ \sum_i x_i(b-x_i)+y(b-y)\;\geq\;(v+y)(b-v-y).
 \]
-If $v\geq0$, applying the induction hypothesis at $m$ gives $\sum_i x_i(w-x_i)\geq
-v(w-v)$, and $v(w-v)+y(w-y)-(v+y)(w-v-y)=2vy\geq0$. If $v\leq0$, applying it at $m-1$
-gives $\sum_i x_i(w-x_i)\geq-v(v+w)$, and $-v(v+w)+y(w-y)-(v+y)(w-v-y)=-2v(w-y)\geq0$.
-Finally, $\sum_i x_i^2=wT-\sum_i x_i(w-x_i)\leq wT-(T-mw)((m+1)w-T)=mw^2+(T-mw)^2$.
+If $v\geq0$, applying the induction hypothesis at $m$ gives $\sum_i x_i(b-x_i)\geq
+v(b-v)$, and $v(b-v)+y(b-y)-(v+y)(b-v-y)=2vy\geq0$. If $v\leq0$, applying it at $m-1$
+gives $\sum_i x_i(b-x_i)\geq-v(v+b)$, and $-v(v+b)+y(b-y)-(v+y)(b-v-y)=-2v(b-y)\geq0$.
+Finally, $\sum_i x_i^2=bT-\sum_i x_i(b-x_i)\leq bT-(T-mb)((m+1)b-T)=mb^2+(T-mb)^2$.
 \end{proof}
 
 \noindent The right-hand side of \eqref{eq:capped} is nonpositive unless
-$m=\lfloor T/w\rfloor$, so the bound has content only at that integer; stating it for all
-integers makes the induction close. Equality is attained by $m$ entries equal to $w$, one
-equal to $T-mw$, and the rest zero, provided $0\leq T-mw\leq w$ and $n>m$ [L].
+$m=\lfloor T/b\rfloor$, so the bound has content only at that integer; stating it for all
+integers makes the induction close. Equality is attained by $m$ entries equal to $b$, one
+equal to $T-mb$, and the rest zero, provided $0\leq T-mb\leq b$ and $n>m$ [L].
 
 \paragraph{Proof of Proposition \ref{prop:cap}.}
-Apply Lemma \ref{lem:capped} with $x_i=s_i$, $w=\kappa$, $T=1$, and
+Apply Lemma \ref{lem:capped} with $x_i=s_i$, $b=\kappa$, $T=1$, and
 $m=\lfloor1/\kappa\rfloor$ [L]. Since $\kappa\geq1/n$, either $m<n$ (so the extremal
 vector above is a valid share vector) or $m=n$ (meaning $\kappa=1/n$, the remainder is
 zero, and equal shares attain the bound).
@@ -54,7 +54,7 @@ zero, and equal shares attain the bound).
 \paragraph{Proof of Proposition \ref{prop:largest}.}
 \emph{Lower bound.} Let $x=\max_i s_i$. First, $x\geq H$ because
 $H=\sum_i s_i^2\leq x\sum_i s_i=x$ [L]. Since every share is at most $x$, Lemma
-\ref{lem:capped} with $w=x$, $T=1$, and $m=j$ gives $H\leq jx^2+(1-jx)^2$, or
+\ref{lem:capped} with $b=x$, $T=1$, and $m=j$ gives $H\leq jx^2+(1-jx)^2$, or
 $(j+1)H-1\leq j\big((j+1)x-1\big)^2$. Because $j=\lfloor1/H\rfloor$ implies $H>1/(j+1)$,
 we have $(j+1)x-1\geq(j+1)H-1>0$; taking square roots yields $x\geq\smin(H)$ [L].
 \emph{Attainment.} Set $x=\smin(H)$. By construction $jx^2+(1-jx)^2=H$, with
@@ -69,24 +69,25 @@ $\smin(H)=H$, then $\sum_i s_i^2=x\sum_i s_i$ at the attaining vector, forcing e
 share to be $0$ or $x$, so $k$ firms share the market equally and $H=1/k$.
 
 \paragraph{Proof of Proposition \ref{prop:nocost}.}
-Substituting $a_i=P-\lambda Bq_i$ into $P-a_i=\lambda Bq_i$ yields an identity [L].
+Substituting $c_i=P-\lambda Bq_i$ into $P-c_i=\lambda Bq_i$ yields an identity [L].
 
 \paragraph{Proof of Proposition \ref{prop:test}.}
-\emph{Necessity.} By \eqref{eq:foc} and $MC_i(q_i)\geq\cfloor$, every active firm
-satisfies $Bq_i\leq P-\cfloor$, i.e., $s_i\leq\kappa$ [L]. Proposition \ref{prop:cap}
-then implies $\kappa\geq\smin(H)$ [L]. \emph{Converse.} If $\smin(H)\leq\kappa$, take the
-division attaining $\smin(H)$ in Proposition \ref{prop:largest}, where every share is at
-most $\smin(H)\leq\kappa$. Assign active firms constant marginal cost
-$P-BQs_i\geq P-BQ\kappa=\cfloor$ (satisfying \eqref{eq:foc} [L]), and assign inactive
-firms marginal cost $P\geq\cfloor$, at which zero output is optimal.
+\emph{Necessity.} By equation \eqref{eq:foc} and $MC_i(q_i)\geq\cfloor$, every active
+firm satisfies $Bq_i\leq P-\cfloor$, i.e., $s_i\leq\kappa$ [L]. Proposition
+\ref{prop:cap} then implies $\kappa\geq\smin(H)$ [L]. \emph{Converse.} If
+$\smin(H)\leq\kappa$, take the division attaining $\smin(H)$ in Proposition
+\ref{prop:largest}, where every share is at most $\smin(H)\leq\kappa$. Assign active
+firms constant marginal cost $P-BQs_i\geq P-BQ\kappa=\cfloor$ (satisfying \eqref{eq:foc}
+[L]), and assign inactive firms marginal cost $P\geq\cfloor$, at which zero output is
+optimal.
 
 \paragraph{Proof of Proposition \ref{prop:gains}.}
 Let $q_{-i}=Q-q_i$ be rivals' output. Where price is positive, firm $i$'s profit from
 selling $y$ is $y(A-B(q_{-i}+y))-cy-dy^2/2$, a strictly concave quadratic maximized at
-$y^*=(A-c-Bq_{-i})/(2B+d)$. Since $A-c-Bq_{-i}=P-c+Bq_i\geq0$, we have $y^*\geq0$;
-price at $y^*$ is positive because $A-Bq_{-i}\geq P\geq0$ and $c\geq0$; and $y^*\leq K$
-by assumption. Deviations yielding zero price earn at most zero, which cannot exceed
-profit at $y^*$. Thus $g_i=\tfrac12(2B+d)(y^*-q_i)^2$, and substituting
+$y^*=(A-c-Bq_{-i})/(2B+d)$. Since $A-c-Bq_{-i}=P-c+Bq_i\geq0$, we have $y^*\geq0$; price
+at $y^*$ is positive because $A-Bq_{-i}\geq P\geq0$ and $c\geq0$; and $y^*\leq K$ by
+assumption. Deviations yielding zero price earn at most zero, which cannot exceed profit
+at $y^*$. Thus $g_i=\tfrac12(2B+d)(y^*-q_i)^2$, and substituting
 $(2B+d)(y^*-q_i)=P-c-(B+d)q_i$ yields \eqref{eq:gain} [L]. Summing over firms and
 applying Proposition \ref{prop:sphere} to $P-c-(B+d)q_i$ (whose mean is $P-c-(B+d)Q/n$
 and centered sum of squares is $(B+d)^2R^2$) gives \eqref{eq:sumgains} [L].
@@ -102,15 +103,15 @@ sets are intervals.
 \paragraph{Proof of Proposition \ref{prop:lower}.}
 \emph{Necessity.} If $q_i\in[\ell_\tau,u_\tau]$ for all $i$, then
 $n\ell_\tau\leq Q\leq nu_\tau$ [L], and Lemma \ref{lem:capped} applied to
-$x_i=q_i-\ell_\tau\in[0,w]$ with $T=r$ yields $\sum_i(q_i-\ell_\tau)^2\leq
-mw^2+(r-mw)^2$ [L]. Adding $2\ell_\tau Q-n\ell_\tau^2=n\ell_\tau^2+2\ell_\tau r$ to both
-sides produces \eqref{eq:boxmax}. \emph{Sufficiency.} The allocation $q^{\max}$ placing $m$
-firms at $u_\tau$, one at $\ell_\tau+r-mw$, and the rest at $\ell_\tau$ lies in the box,
-sums to $Q$, and attains the right-hand side of \eqref{eq:boxmax} [L]. Equal division
-also lies in the box with sum $Q$ and sum of squares $Q^2/n\leq Q^2H$. By convexity, the
-convex combinations $Q/n+t(q^{\max}-Q/n)$ ($t\in[0,1]$) stay in the box, sum to $Q$, and
-have sum of squares $Q^2/n+t^2\|q^{\max}-Q/n\|^2$, which sweeps continuously up to
-$Q^2H$ [L]. \emph{Bound without the HHI.} By convexity of $\phi_Q$,
+$x_i=q_i-\ell_\tau\in[0,b]$ with $T=r$ yields $\sum_i(q_i-\ell_\tau)^2\leq
+mb^2+(r-mb)^2$ [L]. Adding $2\ell_\tau Q-n\ell_\tau^2=n\ell_\tau^2+2\ell_\tau r$ to both
+sides produces \eqref{eq:boxmax}. \emph{Sufficiency.} The allocation $q^{\max}$ placing
+$m$ firms at $u_\tau$, one at $\ell_\tau+r-mb$, and the rest at $\ell_\tau$ lies in the
+box, sums to $Q$, and attains the right-hand side of \eqref{eq:boxmax} [L]. Equal
+division also lies in the box with sum $Q$ and sum of squares $Q^2/n\leq Q^2H$. By
+convexity, the convex combinations $Q/n+t(q^{\max}-Q/n)$ ($t\in[0,1]$) stay in the box,
+sum to $Q$, and have sum of squares $Q^2/n+t^2\|q^{\max}-Q/n\|^2$, which sweeps
+continuously up to $Q^2H$ [L]. \emph{Bound without the HHI.} By convexity of $\phi_Q$,
 $\max_i\phi_Q(q_i)\geq\phi_Q(Q/n)$ whenever $\sum_i q_i=Q$, with equality at equal
 shares.
 
@@ -119,8 +120,50 @@ Fix $i$ and set $x_j=q_j-Q/n$, so $\sum_j x_j=0$ and $\sum_j x_j^2=R^2$. By
 Cauchy--Schwarz, $x_i^2=(\sum_{j\neq i}x_j)^2\leq(n-1)(R^2-x_i^2)$, giving
 \eqref{eq:range} [L]. Thus every $q_i\in[q_-,q_+]$, and convexity of $\phi_Q$ implies
 \eqref{eq:upper} [L]. When $0$ and $K$ do not bind, the allocation with one firm at
-$Q/n+R\sqrt{(n-1)/n}$ and the rest at $Q/n-R/\sqrt{n(n-1)}$ lies in $\mathcal A(Q,H)$
-and attains $q_+$, while its mirror image attains $q_-$.
+$Q/n+R\sqrt{(n-1)/n}$ and the rest at $Q/n-R/\sqrt{n(n-1)}$ lies in $\mathcal A(Q,H)$ and
+attains $q_+$, while its mirror image attains $q_-$.
+
+\paragraph{Proof of Proposition \ref{prop:range}.}
+Under Cournot, $q_i=(P-c_i)/(B+d)$, so all quantities lie in $[\ell,\ell+W]$ with
+$\ell=(P-c_0-w)/(B+d)$ and $W=w/(B+d)$. Every $q_i$ lies within $W/2$ of the interval
+midpoint $\bar q$, and because the sample mean minimizes squared deviations,
+$\sum_i(q_i-Q/n)^2\leq\sum_i(q_i-\bar q)^2\leq nW^2/4$ [L]. Substituting
+$\sum_i(q_i-Q/n)^2=Q^2(H-1/n)$ gives \eqref{eq:costrange}. For the exact
+characterization, a division is consistent with Cournot for some $c_0$ if and only if all
+$q_i$ lie in some $[\ell,\ell+W]$ with $\ell\geq0$ (setting $c_i=P-(B+d)q_i$ satisfies
+the first-order conditions within a band of width $w$). By Proposition \ref{prop:lower},
+such an interval contains a division with total $Q$ and HHI $H$ if and only if
+$n\ell\leq Q\leq n(\ell+W)$ and \eqref{eq:boxmax} holds. Between consecutive values of
+$\ell$ where $(Q-n\ell)/W$ is an integer, $m$ is constant and the right-hand side of
+\eqref{eq:boxmax} is a convex quadratic in $\ell$ (leading coefficient $n(n-1)>0$), so
+its maximum over the admissible range is attained at one of those integer-transition
+points or at an endpoint. Without the HHI, equal division $q_i=Q/n$ lies in an interval
+of width zero.
+
+\paragraph{Proof of Proposition \ref{prop:inverse}.}
+\emph{HHI ceiling.} Let $s\in\Delta^{n-1}$ satisfy $\max_i s_i-\min_i s_i\leq\delta$, so
+$s_i\in[\ell,\ell+\delta]$ for some $\ell\in[\max\{0,1/n-\delta\},1/n]$. By Proposition
+\ref{prop:range} applied to shares ($Q=1$, $W=\delta$), the maximum of $\sum_i s_i^2$
+over $\ell$ is attained either at an integer-transition point $\ell=1/n-k\delta/n$
+($k\in\{0,\dots,n\}$ with $k\delta\leq1$, ensuring $\ell\geq0$) or at the boundary
+$\ell=0$ (when $n\delta\geq1$, so $m=\lfloor1/\delta\rfloor$ satisfies $m+1\leq n$, or
+$m=n$ which coincides with $k=0$). At $\ell=1/n-k\delta/n$, placing $k$ shares at
+$\ell+\delta$ and $n-k$ at $\ell$ yields $H=1/n+k(n-k)\delta^2/n$ [L]; at $\ell=0$ with
+$m+1\leq n$, placing $m$ shares at $\delta$, one at $1-m\delta$, and the rest at zero
+yields $H=m\delta^2+(1-m\delta)^2$ [L]. Hence $H\leq\bar H(n,\delta)$ [L], and both
+candidate expressions are attained by valid share vectors in $\Delta^{n-1}$ [L].
+\emph{Minimum share spread.} Since $\bar H(n,\delta)$ is continuous and nondecreasing in
+$\delta$, $\max_i s_i-\min_i s_i\leq\delta$ is feasible on $\mathcal S_{n,H}$ if and
+only if $\bar H(n,\delta)\geq H$. For each $k\in\{1,\dots,n-1\}$, the branch
+$1/n+k(n-k)\delta^2/n\geq H$ holds if and only if $\delta\geq\delta_k\equiv
+\sqrt{(nH-1)/(k(n-k))}$, subject to feasibility $k\delta_k\leq1$; for the zero-floor
+branch, Proposition \ref{prop:cap} gives $m\delta^2+(1-m\delta)^2\geq H$ if and only if
+$\delta\geq\smin(H)$. Taking the smallest feasible threshold across branches gives
+$\Delta(n,H)$ in \eqref{eq:Delta}. \emph{Cournot implication.} Under Cournot with
+constant marginal costs, $(MC_j-MC_i)/P=(s_i-s_j)/\eta$ [L], so costs differ by at most
+$\rho P$ if and only if shares have spread at most $\eta\rho$, which is feasible on
+$\mathcal S_{n,H}$ if and only if $H\leq\bar H(n,\eta\rho)$ [L], equivalently
+$\rho\geq\Delta(n,H)/\eta=\rho^*(n,H,\eta)$.
 
 \paragraph{Proof of Proposition \ref{prop:permute}.}
 Sums and sums of squares are permutation-invariant [L], so $q$ and $q'$ share identical
@@ -131,44 +174,27 @@ $q$ while fixing $\varepsilon$ induces the same distribution as fixing $q$ and p
 $\varepsilon$, leaving the joint distribution across any number of independent
 observations unchanged.
 
+\paragraph{Proof of Proposition \ref{prop:subset}.}
+(1) Apply Proposition \ref{prop:largest} to the within-subset shares $q_i/Q_c$, giving a
+seller $i$ in the subset with $q_i/Q_c\geq\smin(H_c)$, so $q_i\geq\smin(H_c)\,Q_c$. By
+the first-order condition $P-MC_i(q_i)=Bq_i$ and $MC_i(q_i)\geq\cfloor$, we have
+$q_i\leq(P-\cfloor)/B$, so $\smin(H_c)\,Q_c\leq(P-\cfloor)/B$ [L]. Dividing both sides by
+$Q$ yields \eqref{eq:subset_floor}. (2) The proof of Proposition \ref{prop:range} uses
+only the first-order conditions of the firms in the subset and never requires those firms
+to be all sellers in the market; applying it with $(Q_c,n_c,H_c)$ yields
+\eqref{eq:subset_range} [L] and the exact interval characterization.
+
 \paragraph{Proof of Proposition \ref{prop:policy}.}
-Averaging $P_t-a_{it}=k_tq_{it}$ and subtracting yields $a_{it}-\bar a_t=-k_t(q_{it}-Q_t/n)$;
+Averaging $P_t-c_{it}=k_tq_{it}$ and subtracting yields $c_{it}-\bar c_t=-k_t(q_{it}-Q_t/n)$;
 squaring and summing gives \eqref{eq:dispersion} [L]. (i) A uniform cost shift leaves
-$a_{it}-\bar a_t$ unchanged, so $kR_1=kR_0$. (ii) Writing $x_t$ for centered intercepts
+$c_{it}-\bar c_t$ unchanged, so $kR_1=kR_0$. (ii) Writing $x_t$ for centered intercepts
 and $y_t$ for centered quantities ($x_t=-ky_t$, $\|y_t\|=R_t$), the reverse triangle
 inequality gives $\|x_1-x_0\|=k\|y_1-y_0\|\geq k\,|\|y_1\|-\|y_0\||=k|R_1-R_0|$ [L]
 (and $\|x_1-x_0\|\geq|k_1R_1-k_0R_0|$ when $k_0\neq k_1$ [L]).
 
 \paragraph{Proof of Corollary \ref{cor:advalorem}.}
-Under an ad valorem tax $t_t$, profit is $(P_t(Q)/(1+t_t)-a_i)q_i$, with first-order
-condition $P_t-(1+t_t)a_i=Bq_{it}$. Centering gives
-$B(q_{it}-Q_t/n)=-(1+t_t)(a_i-\bar a)$ [L], whence
+Under an ad valorem tax $t_t$, profit is $(P_t(Q)/(1+t_t)-c_i)q_i$, with first-order
+condition $P_t-(1+t_t)c_i=Bq_{it}$. Centering gives
+$B(q_{it}-Q_t/n)=-(1+t_t)(c_i-\bar c)$ [L], whence
 $(1+t_0)(q_{i1}-Q_1/n)=(1+t_1)(q_{i0}-Q_0/n)$ [L]; taking norms yields
 \eqref{eq:advalorem}.
-
-\paragraph{Proof of Proposition \ref{prop:range}.}
-Under Cournot, $q_i=(P-a_i)/(B+d)$, so all quantities lie in $[\ell,\ell+W]$ with
-$\ell=(P-a-w)/(B+d)$ and $W=w/(B+d)$. Every $q_i$ is within $W/2$ of the interval
-midpoint $m$, and because the mean minimizes squared deviations,
-$\sum_i(q_i-Q/n)^2\leq\sum_i(q_i-m)^2\leq nW^2/4$ [L]. Substituting
-$\sum_i(q_i-Q/n)^2=Q^2(H-1/n)$ gives \eqref{eq:costrange}. For the exact characterization,
-a division is consistent with Cournot for some $a$ if and only if all $q_i$ lie in some
-$[\ell,\ell+W]$ with $\ell\geq0$ (setting $a_i=P-(B+d)q_i$ satisfies the first-order
-conditions within a band of width $w$). By Proposition \ref{prop:lower}, such an interval
-contains a division with total $Q$ and HHI $H$ if and only if $n\ell\leq Q\leq n(\ell+W)$
-and \eqref{eq:boxmax} holds. Between consecutive values of $\ell$ where $(Q-n\ell)/W$ is
-an integer, $m$ is constant and the right-hand side of \eqref{eq:boxmax} is a convex
-quadratic in $\ell$ (leading coefficient $n(n-1)>0$), so its maximum over the admissible
-range is attained at one of those integer-transition points or at an endpoint. Without the
-HHI, equal division $q_i=Q/n$ lies in an interval of width zero.
-
-\paragraph{Proof of Proposition \ref{prop:subset}.}
-(1) Apply Proposition \ref{prop:largest} to the within-subset shares $q_i/Q_c$, which
-gives a seller $i$ in the subset with $q_i/Q_c \geq \smin(H_c)$, so $q_i \geq
-\smin(H_c)\,Q_c$. By the first-order condition $P - MC_i(q_i) = Bq_i$ and
-$MC_i(q_i)\geq\cfloor$, we have $q_i \leq (P-\cfloor)/B$, so $\smin(H_c)\,Q_c \leq
-(P-\cfloor)/B$ [L]. Dividing both sides by $Q$ yields \eqref{eq:subset_floor}.
-(2) The proof of Proposition \ref{prop:range} uses only the first-order conditions of the
-firms in the subset and never requires those firms to be all sellers in the market;
-applying it with $(Q_c, n_c, H_c)$ yields \eqref{eq:subset_range} [L] and the exact
-interval characterization.

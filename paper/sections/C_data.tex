@@ -9,19 +9,18 @@ unaffected). In the third, I use the unrestricted-adjustment sheet (240 outcomes
 sales are strictly positive in every outcome.
 
 \paragraph{Firm-level benchmark.} Each firm's deviation gain is computed over its
-experiment's discrete action menu: multiples of 0.01 in $[0,100]$ for the first and
-third studies, and the 40-point menu $\{20,21,21.5,\ldots,40\}$ for the second,
-incorporating the zero-price floor.
+experiment's discrete action menu: multiples of 0.01 in $[0,100]$ for the first and third
+studies, and the 40-point menu $\{20,21,21.5,\ldots,40\}$ for the second, incorporating
+the zero-price floor.
 
 \paragraph{Market-level test.} The gain function $\phi_Q$ is evaluated over the
 continuous range of each menu including the zero-price floor, and $[\ell_\tau,u_\tau]$ is
 located via bisection using convexity. Rejections via Proposition \ref{prop:lower} add
-the grid allowance $(2B+d)\Delta^2/8$ (with $\Delta=0.01$, or $1$ in the second study),
-while a pass via Proposition \ref{prop:upper} uses $\tau$ directly since grid
-gains never exceed continuous gains. For rounded HHIs, a fail uses the minimum and
-a pass the maximum HHI consistent with the rounded figure. Automated assertions
-verify zero false fails, zero false passes, and that actual maximum gains
-always lie inside $[G_L,G_U]$.
+the grid allowance $(2B+d)h^2/8$ (with step $h=0.01$, or $h=1$ in the second study),
+while a pass via Proposition \ref{prop:upper} uses $\tau$ directly since grid gains never
+exceed continuous gains. For rounded HHIs, a fail uses the minimum and a pass the maximum
+HHI consistent with the rounded figure. Automated assertions verify zero false fails,
+zero false passes, and that actual maximum gains always lie inside $[G_L,G_U]$.
 
 \paragraph{Maize markets.} Data come from the replication package of
 \citet{BergquistDinerstein2020} (openICPSR project 119743):
@@ -29,18 +28,21 @@ always lie inside $[G_L,G_U]$.
 \texttt{mkt\_week\_derivatives.csv} (estimated inverse demand slopes), used as
 distributed. Trader count equals the number of traders with recorded sales in a
 market-week. Minimum required cost spreads are computed by bisection on $W$ in
-Proposition \ref{prop:range}, evaluating all candidate interval positions. Rounded-HHI
-checks round $H$ to two decimal places, the nearest 100 points on a 10,000-point scale (clamped below at $1/n$). Market-level confidence
-intervals in Section \ref{sec:maize} use 2,000 cluster-bootstrap resamples over the 59
-markets. Simple-demand robustness checks use \texttt{simple\_demand\_estimates.csv} and
-\texttt{simple\_demand\_bootstrap.csv}.
-
+Proposition \ref{prop:range} evaluating all candidate interval positions (and verified
+against the closed form of Proposition \ref{prop:inverse}). Rounded-HHI checks in the maize data evaluate the test directly at $H$ rounded to two
+decimal places, the nearest 100 points on a 10,000-point scale (clamped below at $1/n$),
+rather than over the full rounding bin as in the experiments above. Market-level confidence intervals in Section \ref{sec:maize} use 2,000
+cluster-bootstrap resamples over the 59 markets. Simple-demand robustness checks use
+\texttt{simple\_demand\_estimates.csv} and \texttt{simple\_demand\_bootstrap.csv}.
 
 \begin{sloppypar}
-\paragraph{Code.} Nine Python scripts reproduce every number, table, and figure in the
-paper: \texttt{01\_experiments.py}, \texttt{03\_simulations.py}, \texttt{04\_figures.py}, \texttt{06\_checks.py},
-\texttt{07\_policy.py} (footnote \ref{fn:india}), \texttt{10\_maize.py},
-\texttt{11\_maize\_robustness.py}, \texttt{12\_tetrahedron.py}, and
-\texttt{13\_maize\_geometry.py}, alongside core
-routines in \texttt{geometry.py}, with fixed random seeds.
+\paragraph{Code.} Nine Python scripts reproduce the numbers, tables, and figures of
+Sections \ref{sec:geometry}--\ref{sec:maize} and \ref{sec:simulations}:
+\texttt{01\_experiments.py}, \texttt{03\_simulations.py}, \texttt{04\_figures.py},
+\texttt{06\_checks.py}, \texttt{07\_policy.py} (footnote \ref{fn:india}),
+\texttt{10\_maize.py}, \texttt{11\_maize\_robustness.py}, \texttt{12\_tetrahedron.py},
+and \texttt{13\_maize\_geometry.py}, alongside core routines in \texttt{geometry.py},
+with fixed random seeds. The numbers in Section \ref{sec:inverse} and Appendix
+\ref{sec:accounting} come from \texttt{ib\_core.py}, \texttt{00\_checks.py}, and
+\texttt{01\_inverse\_bounds.py} in \texttt{additional\_analyses/inverse\_bounds}.
 \end{sloppypar}

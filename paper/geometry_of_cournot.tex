@@ -55,13 +55,13 @@ results needed for empirical applications
 was made possible by iterative work with AI systems (OpenAI Codex, November 13--18, 2026;
 Claude Fable 5.2 and Claude Opus 5.5, Anthropic, November 22--25, 2026) and formal proof verification in
 Lean 4. Codex and Claude assisted with derivations, code,
-simulations, figures, formal verification, and drafting; this draft was revised for style
-and clarity with Gemini (November 24--December 2, 2026). A Claude-generated video that accompanies the
+simulations, figures, formal verification, and drafting; this draft was revised for style,
+consistency, and clarity with Gemini (November 24--December 7, 2026). A Claude-generated video that accompanies the
 paper is available at \url{https://youtu.be/-tK-OqOs3CA}. The research prompts are recorded in Appendix
 \ref{app:prompts}, and the machine-checked Lean 4 proofs are listed in Appendix
 \ref{app:lean}. All errors are my own.}}
 \author{Mayara Felix\\[5.78pt]\textit{Yale University and NBER}}
-\date{\vspace{5.8pt}December 3, 2026}
+\date{\vspace{5.8pt}December 7, 2026}
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -69,24 +69,25 @@ paper is available at \url{https://youtu.be/-tK-OqOs3CA}. The research prompts a
 \thispagestyle{empty}
 \begin{singlespace}
 \begin{abstract}
-\noindent This paper uses the geometry of high-dimensional spheres to derive
-necessary conditions for Cournot competition in a homogeneous good using only market-level
-data that include the Herfindahl--Hirschman index (HHI), combined with the elasticity or
-local slope of demand and bounds on marginal costs. Because market shares sum to one and their squares sum to
-the HHI, market-level data confine the unobserved share vector to a high-dimensional sphere
-centered at equal shares (two points with two firms, a circle with three, and a sphere
-thereafter), fixing sales inequality without identifying individual firms. Under Cournot,
-each firm's markup equals the slope of demand times its own sales, so bounds on marginal
-costs translate directly into bounds on every firm's share. Cournot is consistent with the
-data only if some point on the HHI sphere respects those bounds for every firm; when none
-does, market-level data reject Cournot and often indicate whether conduct is more or less competitive than
-Cournot. In experiment-based data, adding the HHI raises detection of firm-level failures from
-72\% to 91\%. In Kenyan maize markets, if traders' marginal costs differ by at most 15\%
-of price, the test rejects Cournot in 46\% of market-weeks (without pinning down the
-direction, since cost levels are unobserved); without the HHI, it rejects Cournot in
-none. While the HHI alone is not evidence of market power, it can rule out Cournot
-conduct without disclosing any firm's records. I provide software in Python, R, and Stata
-to check these necessary conditions for Cournot before assuming it.
+\noindent I derive necessary conditions for static Cournot competition in a homogeneous
+good using only market-level statistics---including the Herfindahl--Hirschman index
+(HHI)---paired with the local elasticity or slope of demand and bounds on marginal costs.
+Because market shares sum to one and their squares sum to the HHI, market-level data
+confine the unobserved share vector to a high-dimensional sphere centered at equal
+shares, fixing sales inequality without identifying individual firms. Under Cournot,
+bounds on marginal costs translate into bounds on every firm's share; whenever no point
+on the HHI sphere satisfies those bounds, the data reject Cournot jointly with the
+maintained demand and cost assumptions. In experimental data, adding the HHI raises
+detection of firm-level failures from 72\% to 91\% (with zero false rejections by
+construction). In Kenyan maize markets, given estimated demand slopes and assuming
+traders' marginal costs differ by at most 15\% of price, the screen rejects Cournot in
+46\% of market-weeks, against none without the HHI. Read backwards under constant
+marginal costs, the same geometry gives in closed form the smallest cross-firm cost
+difference that imposing Cournot requires; within a standard one-parameter conduct
+family, pairing that bound with a prior on average markups restricts the range of
+admissible conduct. While the HHI alone is not evidence of market power, combined with
+demand and cost bounds it can rule out Cournot without releasing individual firms' sales.
+Accompanying Python, R, and Stata packages implement the conditions.
 \end{abstract}
 \end{singlespace}
 \vspace{0.4cm}
@@ -106,11 +107,12 @@ to check these necessary conditions for Cournot before assuming it.
 \input{sections/09_practice}
 \input{sections/07_experiments}
 \input{sections/08_maize}
+\input{sections/05_inverse}
 \input{sections/06_simulations}
 \input{sections/10_conclusion}
 
 \bibliographystyle{aea}
-\bibliography{geometry_of_cournot}
+\bibliography{geometry_of_cournot,inverse_refs}
 
 \clearpage
 \appendix
@@ -124,6 +126,7 @@ to check these necessary conditions for Cournot before assuming it.
 \input{sections/C_data}
 \input{sections/F_extensions}
 \input{sections/H_simulations}
+\input{sections/G_additional}
 \input{sections/D_prompts}
 
 \end{document}

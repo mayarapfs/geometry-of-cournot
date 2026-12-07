@@ -1,3 +1,4 @@
 import CournotGeometry.Basic
 import CournotGeometry.Attainment
 import CournotGeometry.Subset
+import CournotGeometry.InverseBounds

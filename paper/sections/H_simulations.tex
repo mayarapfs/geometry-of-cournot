@@ -1,22 +1,22 @@
 \section{Simulations with measurement error and HHI rounding} \label{app:simulations}
 
-This appendix reports the simulations summarized in Section \ref{sec:simulations}.
+This appendix reports the common-cost simulations summarized in Section
+\ref{sec:simulations}.
 
 Consider four firms facing inverse demand $P=6.5-Q$, each with marginal cost $1+q/2$, so
 that in the Cournot equilibrium every firm sells one unit at a price of 2.5. I generate
 data under six conduct regimes: exact Cournot ($\lambda=1$ in $P-MC_i(q_i)=\lambda Bq_i$,
 with $B=1$), price taking ($\lambda=0$), joint profit maximization ($\lambda=4$), two
 moderate departures ($\lambda=0.8$ and $\lambda=1.2$), and an unequal-sales regime that
-preserves
-the exact Cournot price and total output while splitting sales unevenly (two firms sell
-0.9 and two sell 1.1). To capture empirical noise, I add measurement error to each firm's
-sales and to price, then aggregate the noisy sales into $Q$ and $H$.\footnote{Each firm's
-sales are observed with multiplicative lognormal measurement error (mean 1, standard
-deviation 5\%), and price with additive normal error (standard deviation 0.05). I
-evaluate two test statistics: the largest absolute marginal profit across firms,
+preserves the Cournot price and total output while splitting sales unevenly (two firms
+sell 0.9 and two sell 1.1). To capture empirical noise, I add measurement error to each
+firm's sales and to price, then aggregate the noisy sales into $Q$ and $H$.\footnote{Each
+firm's sales are observed with multiplicative lognormal measurement error (mean 1,
+standard deviation 5\%), and price with additive normal error (standard deviation 0.05).
+I evaluate two test statistics: the largest absolute marginal profit across firms,
 $\max_i|P-1-1.5\,q_i|$ (replaced in market-level data by its smallest value over
 consistent divisions, the counterpart of $G_L$ in Section \ref{sec:approx}), and a joint
-quadratic statistic in firms' marginal profits. Each test is calibrated to have a 5\%
+quadratic statistic in firms' marginal profits. Each test is calibrated to have 5\%
 nominal size using the 95th percentile across 9,999 simulated Cournot markets, and
 rejection rates are computed over 10,000 further simulations of each alternative.}
 
@@ -43,26 +43,26 @@ Unequal sales, Cournot price and total & 62.1 & 5.1 & 73.0 & 12.2 & 90.8 & 90.8 
 \begin{minipage}{0.97\linewidth}\footnotesize
 \vspace{4pt}
 \emph{Notes:} Each entry is the percentage of 10,000 simulated markets in which the test
-rejects Cournot. Tests are calibrated to reject in 5\% of 9,999 simulated Cournot markets.
-``Rounded $H$'' rounds the HHI to the nearest 100 points and considers every HHI that
-rounds to the reported figure. The joint statistic with $P,Q,H$ is the sum of the squared
-average marginal profit and the squared dispersion of marginal profits, each divided by
-its variance under Cournot.
+rejects Cournot. Tests are calibrated to reject in 5\% of 9,999 simulated Cournot
+markets. ``Rounded $H$'' rounds the HHI to the nearest 100 points and evaluates every HHI
+that rounds to the reported figure. The joint statistic with $P,Q,H$ is the sum of the
+squared average marginal profit and the squared dispersion of marginal profits, each
+divided by its variance under Cournot.
 \end{minipage}
 \end{table}
 
-Table \ref{tab:sim_common} highlights both the strength of the HHI and its vulnerability
-to coarse reporting. Whenever conduct shifts price and total sales, market-level data match
-or exceed firm-level power: price taking and joint profit maximization are rejected 100\%
-of the time, and intermediate departures ($\lambda=0.8, 1.2$) are rejected slightly more
-often from market-level data because summing sales averages out idiosyncratic measurement error.
-When conduct leaves price and total sales at their Cournot values while making sales
-unequal (final row), $(P,Q)$ stays at its 5\% nominal size, whereas adding the HHI raises
-rejection to 73.0\% (and to 90.8\% under the joint statistic, identical to firm-level
-data by equation \ref{eq:sumgains}).
+Table \ref{tab:sim_common} illustrates both when the HHI adds power and when coarse
+reporting removes it. In this simulation design, whenever conduct shifts price and total
+sales, market-level data match or exceed firm-level power: price taking and joint profit maximization are rejected 100\%
+of the time, and moderate departures ($\lambda=0.8, 1.2$) are rejected slightly more
+often from market-level data because summing sales averages out idiosyncratic measurement
+error. When conduct leaves price and total sales at their Cournot values while making
+sales unequal (final row), $(P,Q)$ remains at its 5\% nominal size, whereas adding the
+HHI raises rejection to 73.0\% (and to 90.8\% under the joint statistic, identical to
+firm-level data by equation \ref{eq:sumgains}).
 
 At the same time, this power depends on the departure being large relative to reporting
-bins and measurement noise. Rounding the HHI to the nearest 100 points drops rejection on
+bins and measurement noise. Rounding the HHI to the nearest 100 points reduces rejection on
 the unequal-sales alternative from 73.0\% to 12.2\%, because the true HHI shift (from
 0.25 to 0.2525) is smaller than the rounding bin. Likewise, when measurement errors are
 four times as large, rejection on that alternative falls to at most 11\% across all

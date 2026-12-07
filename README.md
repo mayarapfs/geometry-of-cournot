@@ -20,7 +20,8 @@ https://youtu.be/-tK-OqOs3CA.
 | `code/` | Python programs behind every number, table and figure (`geometry.py` holds the calculations of Sections 2 to 4) |
 | `data/` | Only `data/README.md`: where to download each input. No data from other papers is redistributed here |
 | `results/` | Outputs of the programs, as cited in the paper |
-| `lean/` | Lean 4 proofs: 60 theorems; `lean/VERIFICATION.md` maps each proposition to its theorems and lists what is not formalized |
+| `additional_analyses/inverse_bounds/` | Programs and results behind Section 8 (the test read backwards) |
+| `lean/` | Lean 4 proofs: 80 theorems; `lean/VERIFICATION.md` maps each proposition to its theorems and lists what is not formalized |
 | `packages/` | `cournotsphere` (provisional name) in Python, R and Stata |
 
 ## Reproducing everything
@@ -30,7 +31,7 @@ https://youtu.be/-tK-OqOs3CA.
 
 or one part at a time: `./run_all.sh code`, `packages`, `paper`, `lean`.
 
-- **Programs.** Two to three minutes in total. Random seeds are fixed. Rerun on December 2, 2026 (Python 3.13 and the versions in
+- **Programs.** Two to three minutes in total. Random seeds are fixed. Rerun on December 7, 2026 (Python 3.13 and the versions in
   `requirements.txt`), every file in `results/*.json` was reproduced byte for byte.
 - **Data.** None is included. `data/README.md` says where to download each input; a
   program whose inputs are missing is skipped, and the shipped `results/` stay in place.
@@ -38,8 +39,8 @@ or one part at a time: `./run_all.sh code`, `packages`, `paper`, `lean`.
 - **Paper.** `pdflatex`, `bibtex`, `pdflatex` twice, from `paper/`. The preamble uses
   `newtx` if installed and falls back to `txfonts`.
 - **Proofs.** `lean/README.md`. In short: install `elan`, then from `lean/` run
-  `lake exe cache get` and `./check_axioms.sh`. Rerun on December 2, 2026 with Lean 4.36.0:
-  60 theorems checked, none using `sorry`.
+  `lake exe cache get` and `./check_axioms.sh`. Rerun on December 7, 2026 with Lean 4.36.0:
+  80 theorems checked, none using `sorry`.
 
 ## What has and has not been verified
 

@@ -1,28 +1,26 @@
 \section{HHIs are high-dimensional spheres} \label{sec:geometry}
 
 In this section I establish what total sales and the HHI reveal about individual firms'
-sales. Everything here is a geometric property of the simplex and involves no
-economic assumptions; Sections \ref{sec:cournot} and \ref{sec:approx} bring in firms'
-profit-maximizing incentives. One structural distinction is worth noting upfront because
-it explains why higher dimensions are where the economics become meaningful. With two
-firms, total sales and the HHI leave only two mirror-image points, pinning down both
-individual shares up to firm labels; in two dimensions, market-level data are effectively
-equivalent to anonymous firm-level shares. With three or more firms, that equivalence
-breaks down: infinitely many share vectors sit on an $(n-2)$-dimensional sphere consistent
-with the same $(Q,H)$, so no individual share is identified. What makes the geometry
-economically useful in higher dimensions is that the sphere's extreme points still yield
-sharp, closed-form bounds on the largest firm's share and on share dispersion for any $n$,
-allowing us to test Cournot without observing any firm's share.
+sales. Everything here is a geometric property of the simplex and involves no economic
+assumptions; Sections \ref{sec:cournot} and \ref{sec:approx} introduce firms'
+profit-maximizing incentives. A basic distinction separates two firms from three or more.
+With two firms, total sales and the HHI leave only two mirror-image points, pinning down
+both shares up to firm labels; market-level data are effectively equivalent to anonymous
+firm-level shares. With three or more firms, that equivalence breaks down: infinitely
+many share vectors lie on an $(n-2)$-dimensional sphere consistent with the same
+$(Q,H)$, so no individual share is identified. Still, the sphere's extreme points yield
+sharp, closed-form bounds on the largest firm's share and on share dispersion for any
+$n$, making it possible to test necessary conditions for Cournot without observing any firm's
+sales.
 
-To build intuition, start with a market in which two firms together sell $Q$ units of a
+To build intuition, consider a market in which two firms together sell $Q$ units of a
 homogeneous good, with market shares $s_1$ and $s_2$. As shown in Figure
 \ref{fig:two_firms}, every possible division of the market lies on the line $s_1+s_2=1$.
 Because the HHI, $H=s_1^2+s_2^2$, is the squared distance of the share vector from the
 origin, all divisions with the same HHI lie on a circle. The line and the circle cross at
-two points that are mirror images of each other. An HHI of 0.625, for example, implies
-that one firm holds 75\% of the market and the other holds 25\%. With two firms, total
-sales and the HHI therefore pin down both firms' quantities, just not which firm sells
-which.
+two mirror-image points. An HHI of 0.625, for example, implies that one firm holds 75\%
+of the market and the other holds 25\%. With two firms, total sales and the HHI pin down
+both firms' quantities, leaving only their identities unknown.
 
 \begin{figure}[t]
 \centering
@@ -37,17 +35,16 @@ shares. An HHI of 0.625 is achieved at shares of 0.75 and 0.25, assigned to eith
 \end{figure}
 
 To see why this matters for testing conduct, suppose the two firms have the same constant
-marginal cost, demand is linear, and total sales happen to equal the Cournot prediction.
-With identical costs, Cournot requires the two firms to split the market equally
-($H=0.5$). If we instead observe an HHI of 0.625, the larger firm would gain by selling
-less and the smaller one by selling more, whichever firm is which, so the outcome cannot
-be a Cournot equilibrium. Price and total sales alone would never have revealed this
-violation.
+marginal cost, demand is linear, and total sales equal the Cournot prediction. With
+identical costs, Cournot requires the two firms to split the market equally ($H=0.5$). If
+instead the observed HHI is 0.625, the larger firm would gain by selling less and the
+smaller one by selling more, whichever firm is which, so the outcome cannot be a Cournot
+equilibrium. Price and total sales alone would not have revealed this violation.
 
-With three firms, the same picture requires three axes; with four or more, we can no
-longer draw it. The general $n$-firm case remains tractable because both geometric
-restrictions keep their exact form: adding up still defines a flat surface, and fixing
-the HHI still defines a sphere.
+With three firms, the same picture requires three axes; with four or more, the simplex
+can no longer be drawn. The general $n$-firm case remains tractable because both
+geometric restrictions retain their exact form: adding up defines a flat hyperplane, and
+fixing the HHI defines a sphere.
 
 Let there be $n\geq2$ firms with quantities $q_i\geq0$, total sales $Q=\sum_i q_i>0$, and
 shares $s_i=q_i/Q$. The share vector $s=(s_1,\ldots,s_n)$ belongs to the unit simplex
@@ -61,19 +58,19 @@ For every $s\in\Delta^{n-1}$,
 \begin{equation}
  H=\frac1n+\|s-u\|^2 . \label{eq:sphere}
 \end{equation}
-Hence, given $H$ and $n$, the share vector lies on the sphere of radius
-$\rho\equiv\sqrt{H-1/n}$ centered at $u$ within the plane $\sum_i s_i=1$, intersected with
-the simplex. I denote this set $\mathcal S_{n,H}$.
+Hence, given $H$ and $n$, the share vector lies on the sphere of radius $\sqrt{H-1/n}$
+centered at $u$ within the hyperplane $\sum_i s_i=1$, intersected with the simplex. I
+denote this set $\mathcal S_{n,H}$.
 \end{proposition}
 
-Equation \eqref{eq:sphere} is a variance decomposition: $H-1/n$ is $n$ times the variance
-of market shares across firms. The HHI fixes how far the market sits from an equal
-division and says nothing about the direction, that is, which firms are large and how
-inequality is spread among them. The set $\mathcal S_{n,H}$ has dimension $n-2$: two
+Equation \eqref{eq:sphere} is a variance decomposition: $H-1/n$ equals $n$ times the
+variance of market shares across firms. The HHI fixes how far the market sits from an
+equal division and says nothing about the direction---that is, which firms are large and
+how inequality is spread among them. The set $\mathcal S_{n,H}$ has dimension $n-2$: two
 points for two firms, a circle for three, an ordinary sphere for four, and a
 higher-dimensional sphere beyond that, with each additional firm adding a direction in
 which sales can be rearranged without changing total sales or the HHI. In quantity units,
-firms' sales sit at distance
+firms' sales sit at Euclidean distance
 \begin{equation}
  R\equiv Q\sqrt{H-1/n} \label{eq:radius}
 \end{equation}
@@ -81,16 +78,17 @@ from the equal division $(Q/n,\ldots,Q/n)$, so that $R/\sqrt n$ is the standard 
 of sales across firms. I refer to $R$ as the \emph{dispersion radius}.
 
 Panel A of Figure \ref{fig:three_firms} illustrates the three-firm case. The simplex is a
-triangle whose corners are the three monopoly outcomes, and each level of the HHI traces a
-circle around the equal-share center. For low values of the HHI, the entire circle sits
+triangle whose corners are the three monopoly outcomes, and each level of the HHI traces
+a circle around the equal-share center. For low values of the HHI, the entire circle sits
 inside the triangle. Once the HHI reaches $1/2$, the circle touches the edges where one
 firm sells nothing, and for higher values only the arcs near the corners remain. The next
-result generalizes these boundary properties to any number of firms.
+proposition generalizes these boundary properties to any number of firms.
 
 \begin{proposition}[Boundary and support] \label{prop:support}
 If $k$ firms have positive sales, then $H\geq1/k$. Consequently, at least
 $\lceil 1/H\rceil$ firms have positive sales, and the sphere in Proposition
-\ref{prop:sphere} lies entirely in the interior of the simplex if and only if $H<1/(n-1)$.
+\ref{prop:sphere} lies entirely in the interior of the simplex if and only if
+$H<1/(n-1)$.
 \end{proposition}
 
 Figure \ref{fig:tetrahedron} illustrates Proposition \ref{prop:support} for four firms,
@@ -98,7 +96,7 @@ the highest dimension in which the simplex can still be drawn. The simplex is a 
 tetrahedron whose vertices are the four monopoly outcomes, with equal shares at its
 center. At $H=0.28$, below $1/(4-1)=1/3$, the entire sphere lies strictly inside the
 tetrahedron so every firm has positive sales. At $H=0.36$, the sphere exceeds $1/3$ and
-is clipped by the four triangular faces where one firm sells nothing; by $H=0.50$, it
+is clipped by the four triangular faces where one firm sells nothing; at $H=0.50$, it
 reaches the edges where two firms sell nothing.
 
 \begin{figure}[t]
@@ -118,9 +116,9 @@ two firms sell nothing.
 \end{figure}
 
 The HHI thus bounds the number of active sellers from below: an HHI below $1/2$, for
-instance, requires at least three active firms. More useful for what follows is what the
-HHI implies about the largest firm, since under Cournot the largest firm has the strongest
-incentive to restrict its output.
+example, requires at least three active firms. More useful for testing conduct is what
+the HHI implies about the largest firm, since under Cournot the largest firm has the
+largest gap between price and marginal revenue.
 
 \begin{proposition}[The largest firm's share] \label{prop:largest}
 Let $j=\lfloor 1/H\rfloor$. For every $s\in\mathcal S_{n,H}$,
@@ -136,20 +134,20 @@ share $\smax(H,n)$ and the remaining $n-1$ firms split the rest equally). Moreov
 $\smin(H)\geq H$, with equality if and only if $1/H$ is an integer.
 \end{proposition}
 
-Two features of the lower bound $\smin(H)$ are useful for testing. First, it
-does not depend on the number of firms $n$: adding firms with zero sales changes neither
-the HHI nor the largest share, so $\smin(H)$ can be computed from the HHI alone and
-remains valid even when $n$ is unreported. Second, it is achieved by splitting the market
-as evenly as the HHI permits across as few firms as possible. With an HHI of 0.38, for
-example, $j=2$ and $\smin(0.38)=(1+\sqrt{0.07})/3\approx0.422$: some firm must hold at
-least 42.2\% of the market, achieved when two firms hold 42.2\% each and a third holds
-the remaining 15.7\%.\footnote{The weaker bound $\max_i s_i\geq H$ follows directly from
-$H=\sum_i s_i^2\leq\max_i s_i\sum_i s_i$.} The upper bound $\smax(H,n)$, by contrast,
-increases with $n$, because a large firm can coexist with a low HHI only if the rest of
-the market is split among many small firms. With three firms and an HHI of 0.38, the
-largest share is at most 51.0\%. Figure \ref{fig:largest} plots both bounds; the kinks in
-$\smin(H)$ at $H=1/2,1/3,\ldots$ mark the points where the minimum number of active firms
-needed to generate the HHI changes.
+Two features of the lower bound $\smin(H)$ are useful for testing. First, it does not
+depend on the number of firms $n$: adding firms with zero sales changes neither the HHI
+nor the largest share, so $\smin(H)$ can be computed from the HHI alone and remains valid
+even when $n$ is unreported. Second, it is achieved by splitting the market as evenly as
+the HHI permits across as few firms as possible. With an HHI of 0.38, for example, some
+firm must hold at least 42.2\% of the market, achieved when two firms hold 42.2\% each
+and a third holds the remaining 15.7\%.\footnote{With $H=0.38$, $j=\lfloor 1/0.38\rfloor=2$
+and $\smin(0.38)=(1+\sqrt{0.07})/3\approx0.422$. The weaker bound $\max_i s_i\geq H$
+follows directly from $H=\sum_i s_i^2\leq(\max_i s_i)\sum_i s_i$.} The upper bound
+$\smax(H,n)$, by contrast, increases with $n$, because a large firm can coexist with a
+low HHI only if the rest of the market is split among many small firms. With three firms
+and an HHI of 0.38, the largest share is at most 51.0\%. Figure \ref{fig:largest} plots
+both bounds; the kinks in $\smin(H)$ at $H=1/2,1/3,\ldots$ mark where the minimum number
+of active firms needed to generate the HHI changes.
 
 \begin{figure}[t]
 \centering
@@ -163,9 +161,9 @@ given the HHI and $n$ firms. The dotted line is the 45-degree line.
 \end{minipage}
 \end{figure}
 
-The lower bound can also be written directly as an upper bound on the HHI: if every
-firm's share is capped at $\kappa$, then the HHI cannot exceed the value it reaches when
-as many firms as possible sit right at the cap.
+Equivalently, the lower bound $\smin(H)$ can be stated as an upper bound on the HHI: if
+every firm's share is capped at $\kappa$, the HHI cannot exceed the value reached when as
+many firms as possible sit at the cap.
 
 \begin{proposition}[The HHI under a cap on shares] \label{prop:cap}
 Suppose $s\in\Delta^{n-1}$ and $s_i\leq\kappa$ for every $i$, with $1/n\leq\kappa\leq1$.
@@ -173,16 +171,16 @@ Then, with $m=\lfloor 1/\kappa\rfloor$,
 \begin{equation}
  H\;\leq\; m\kappa^2+(1-m\kappa)^2 . \label{eq:cap}
 \end{equation}
-Equality holds when $m$ firms have share $\kappa$ and one has the remainder. Equivalently,
-$s_i\leq\kappa$ for every $i$ is possible if and only if $\kappa\geq\smin(H)$.
+Equality holds when $m$ firms have share $\kappa$ and one has the remainder.
+Equivalently, $s_i\leq\kappa$ for every $i$ is possible if and only if
+$\kappa\geq\smin(H)$.
 \end{proposition}
 
-Panel B of Figure \ref{fig:three_firms} shows this visually with three firms and a cap of
+Panel B of Figure \ref{fig:three_firms} shows this geometry with three firms and a cap of
 0.4. The divisions respecting the cap form the shaded triangle, whose corners have an HHI
 of $0.4^2+0.4^2+0.2^2=0.36$. A circle with a lower HHI crosses the shaded region, so some
 divisions on it respect the cap. A circle with an HHI of 0.38 lies entirely outside:
-whatever the division of sales, some firm must hold more than 40\% of the
-market.\footnote{The proof of Proposition \ref{prop:cap}, in Appendix \ref{app:proofs}, is
-a short induction on the number of firms that extends to both upper and lower bounds on
-quantities, and is also what delivers the bounds for approximate Cournot in Section
-\ref{sec:approx}.}
+under every division of sales, some firm holds more than 40\% of the
+market.\footnote{Appendix \ref{app:proofs} proves all propositions. The proof of
+Proposition \ref{prop:cap} is a short induction on $n$ that extends to two-sided bounds
+on quantities and delivers the approximate-Cournot bounds in Section \ref{sec:approx}.}

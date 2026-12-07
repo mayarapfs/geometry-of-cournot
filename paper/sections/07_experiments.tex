@@ -2,24 +2,23 @@
 
 How much is lost by observing a market's total sales and HHI rather than each firm's
 individual quantity? Because the answer depends on which divisions of sales actually
-occur, it cannot be settled by theory or by simulations in which I specify conduct. In
-this section I measure what is lost using experiment-based data on quantity competition,
-where everything the test normally lacks is observed: each firm's quantity, the demand
-curve, and marginal costs. I first evaluate approximate Cournot using firms' actual
-quantities as a benchmark, then withhold those quantities, apply the market-level test of
-Section \ref{sec:approx}, and compare the two.\footnote{These experiment-based data are
-informative about the performance of the test, not about conduct in any real-world
-industry. Experimental subjects need not behave like firms, and many outcomes below are
-far from equilibrium, which makes them useful for measuring detection.}
+occur, it cannot be settled by theory or by simulations with specified conduct. In this
+section I measure what is lost using experimental data on quantity competition, where
+each firm's quantity, the demand curve, and marginal costs are observed. I first evaluate approximate Cournot using firms' actual quantities
+as a benchmark, then withhold those quantities, apply the market-level test of Section
+\ref{sec:approx}, and compare the two.\footnote{These experimental data evaluate the
+performance of the test, not conduct in any real-world industry. Experimental subjects
+need not behave like firms, and many outcomes below are far from equilibrium, which makes
+them useful for measuring detection.}
 
 \subsection{Three experiments and a firm-level benchmark}
 
 I use publicly available data from three experiments in which subjects in fixed groups
 repeatedly and simultaneously choose quantities of a homogeneous good under linear demand
 and constant marginal cost, giving 1,740 market-round outcomes across 45 markets: (i)
-\citet{HuckNormannOechssler2004} (the baseline, 600 outcomes across markets of two to five
-firms), (ii) \citet{ApesteguiaHuckOechsslerWeidenholzer2010} (an imitation design, 900
-outcomes across fifteen three-firm markets), and (iii) the unrestricted-adjustment
+\citet{HuckNormannOechssler2004} (the baseline, 600 outcomes across markets of two to
+five firms), (ii) \citet{ApesteguiaHuckOechsslerWeidenholzer2010} (an imitation design,
+900 outcomes across 15 three-firm markets), and (iii) the un\-re\-strict\-ed-ad\-just\-ment
 treatment of \citet{HuckNormannOechssler2002} (240 outcomes across six four-firm
 markets).\footnote{In the baseline \citep{HuckNormannOechssler2004}, six markets of each
 size $n\in\{2,3,4,5\}$ are observed over 25 rounds with $P=\max\{100-Q,0\}$, $c=1$, and
@@ -31,15 +30,16 @@ total of 90 and the competitive total of 120). In \citet{HuckNormannOechssler200
 four-firm markets are observed over 40 rounds under the baseline demand and cost; I
 exclude their random-adjustment treatment, in which firms cannot adjust in every round.}
 
-For each outcome, I compute each firm's deviation gain using actual quantities and the
-experiment's discrete menu, and fail the outcome under the firm-level benchmark if any
-firm could gain more than 5\% of
-one-period Cournot profit.\footnote{One-period Cournot profit per firm is $(99/(n+1))^2$
-in the baseline and third experiments, and 900 in the imitation experiment. Although these
-are repeated games, both the benchmark and the test evaluate static one-period incentives.
-To evaluate the market-level bounds $G_L$ and $G_U$ of Propositions \ref{prop:lower} and
-\ref{prop:upper}, I treat hidden quantities as continuous on the menu's range and add the
-discrete-grid allowance from Section \ref{sec:approx} before rejecting.} By this
+For each outcome, I compute every firm's deviation gain using actual quantities and the
+experiment's discrete action menu, and fail the outcome under the firm-level benchmark if
+any firm could gain more than 5\% of one-period Cournot profit.\footnote{One-period
+Cournot profit per firm is $(99/(n+1))^2$ in the baseline and third experiments, and 900
+in the imitation experiment. Although these are repeated games, both the benchmark and
+the test evaluate static one-period incentives. When quantities lie on a discrete grid
+with step $h$, the best grid deviation falls short of the continuous optimum by at most
+$(2B+d)h^2/8$; to compute the market-level bounds $G_L$ and $G_U$ of Propositions
+\ref{prop:lower} and \ref{prop:upper}, I treat hidden quantities as continuous on the
+menu's range and add this allowance before rejecting (Appendix \ref{app:data}).} By this
 benchmark, 1,420 of the 1,740 outcomes fail and 320 pass. I then withhold individual
 quantities and compute the market-level bounds $G_L$ and $G_U$ from $(P,Q,n,H)$, as well
 as from price and total sales alone for comparison.
@@ -47,12 +47,11 @@ as from price and total sales alone for comparison.
 Figure \ref{fig:lab_geometry} illustrates the geometry for a single outcome: round 2 of
 the sixth three-firm market in the baseline experiment. Total sales are 74, close to the
 Cournot total of 74.25, so under equal shares each firm's deviation gain would be 0.03
-against a Cournot profit of 613. Without the HHI, the market
-looks consistent with Cournot. The HHI, however, is 0.398, and the circle of
-consistent divisions lies entirely outside the shaded tolerance region: whatever the
-division, some firm can gain at least 44, or 7.2\% of Cournot profit. In the actual data,
-the three subjects chose 17, 17, and 40, leaving the firm selling 40 with a deviation gain
-of 56.
+against a Cournot profit of 613. Without the HHI, the market looks consistent with
+Cournot. The HHI, however, is 0.398, and the circle of consistent divisions lies entirely
+outside the shaded tolerance region: under every consistent division, some firm can gain
+at least 44, or 7.2\% of Cournot profit. In the actual data, the three subjects chose 17,
+17, and 40, leaving the firm selling 40 with a deviation gain of 56.
 
 \begin{figure}[t]
 \centering
@@ -74,12 +73,12 @@ changing its quantity.
 Table \ref{tab:detection} reports the main comparison. Of the 1,420 outcomes that fail
 with firm data, price and total sales alone detect 1,020 (71.8\%). Adding the HHI raises
 detection to 1,289 (90.8\%), leaving 131 failures undetected (9.2\%) with zero false
-rejections among the 320 passing outcomes. The HHI lowers the share of undetected failures
-in all three experiments: from 30.4\% to 13.2\% in the baseline, from 24.9\% to 4.8\% in
-the imitation experiment, and from 37.2\% to 19.4\% in the third.\footnote{Within the
-baseline experiment, the HHI test detects all 83 failures in two-firm markets, as it must,
-along with 98 of 103 in three-firm markets, 84 of 117 in four-firm markets, and 118 of 138
-in five-firm markets. Neither market-level test ever rejects a passing outcome by
+rejections by construction among the 320 passing outcomes. The HHI lowers the share of undetected
+failures in all three experiments: from 30.4\% to 13.2\% in the baseline, from 24.9\% to
+4.8\% in the imitation experiment, and from 37.2\% to 19.4\% in the third.\footnote{Within
+the baseline experiment, the HHI test detects all 83 failures in two-firm markets, as it
+must, along with 98 of 103 in three-firm markets, 84 of 117 in four-firm markets, and 118
+of 138 in five-firm markets. Neither market-level test ever rejects a passing outcome by
 construction whenever demand and cost parameters are exact, since the actual division is
 one of the divisions evaluated.}
 
@@ -114,76 +113,36 @@ frequencies. Data: \citet{HuckNormannOechssler2004},
 \end{minipage}
 \end{table}
 
-This advantage holds across tolerances and survives routine rounding. Figure
-\ref{fig:tolerance} plots detection rates for tolerances from 0\% to 25\% of Cournot
-profit: as the tolerance widens, price and total sales alone detect fewer failures (59.6\% at a 25\% tolerance), whereas $(P,Q,H)$ still detects 83.6\%.\footnote{At a
-tolerance of zero (exact Cournot), 1,727 of 1,740 outcomes fail with firm data; $(P,Q,H)$
-detects all 1,727 against 1,700 without the HHI. Restricting to the second half of each
-session, when subjects are more experienced, yields similar results: 687 of 882 outcomes
-fail with firm data, and the HHI test misses 75 (10.9\%) against 210 without it.} When
-the HHI is rounded to the nearest 100 points on the 10,000-point scale and the test
-conservatively evaluates every consistent HHI, undetected failures rise from 131 to 184
-(13.0\%).\footnote{Even rounding to the nearest 1,000 points leaves 291 undetected
-failures, below the 400 missed without concentration data.}
+This advantage persists across tolerances and under routine rounding in these data. As
+the tolerance widens from 0\% to 25\% of Cournot profit, price and total sales alone
+detect fewer failures (59.6\% at a 25\% tolerance), whereas $(P,Q,H)$ still detects
+83.6\% (Appendix \ref{app:additional}, Figure \ref{fig:tolerance}). When the HHI is
+rounded to the nearest 100 points on the 10,000-point scale and the test conservatively
+evaluates every consistent HHI, undetected failures rise from 131 (9.2\%) to 184
+(13.0\%).\footnote{At a tolerance of zero (exact Cournot), 1,727 of 1,740 outcomes fail
+with firm data; $(P,Q,H)$ detects all 1,727 against 1,700 without the HHI. Restricting to
+the second half of each session, when subjects are more experienced, yields similar
+results: 687 of 882 outcomes fail with firm data, and the HHI test misses 75 (10.9\%)
+against 210 without it. Rounding the HHI to the nearest 1,000 points leaves 291
+undetected failures, compared with 400 missed without concentration data.}
 
-\begin{figure}[t]
-\centering
-\caption{Share of firm-level failures detected, by tolerance}
-\label{fig:tolerance}
-\includegraphics[width=0.66\textwidth]{fig5_tolerance.pdf}
-\begin{minipage}{0.9\textwidth}\footnotesize
-\emph{Notes:} For each tolerance, the figure shows the percentage of outcomes failing the
-firm-level benchmark that are detected with market-level data, pooling the 1,740 outcomes
-of the three experiments.
-\end{minipage}
-\end{figure}
-
-The test also determines the \emph{direction} of failure in nearly every
-rejected outcome. Of the 1,289 rejections, 919 point in the more competitive direction
-(every consistent division has a firm gaining by selling less), 346 point in the less
-competitive direction (every division has a firm gaining by selling more), and 24
-are ambiguous. The more competitive direction dominates in the imitation experiment (695
-of 761 rejections), where total sales exceed Cournot, whereas the less competitive
-direction dominates in the baseline (233 of 383).
+In these experiments, the test also determines the direction of failure in most rejected
+outcomes. Of the 1,289 rejections, 919 point in the more competitive direction (every
+consistent division has a firm gaining by selling less), 346 point in the less
+competitive direction (every division has a firm gaining by selling more), and 24 are
+ambiguous.\footnote{The more competitive direction accounts for most rejections in the
+imitation experiment (695 of 761), where total sales exceed Cournot, whereas the less
+competitive direction accounts for a majority in the baseline (233 of 383).}
 
 \subsection{What does a non-rejection mean?}
 
-An outcome that does not fail is either a pass or inconclusive, and Table
-\ref{tab:pass} shows how adding the HHI changes that classification. With price and
-total sales alone, 70 outcomes pass (all in the imitation experiment, where the
-narrow $[20,40]$ menu limits inequality), leaving 650 inconclusive. Adding the HHI raises
-the number of passing outcomes to 281 and cuts the inconclusive group from 650 to 170,
-resolving 480 outcomes in total (269 moved to fail and 211 to pass). Among the 451 outcomes
-that $(P,Q,H)$ does not reject, at least 281 (62.3\%) are guaranteed to satisfy
-approximate Cournot, compared with 70 of 720 (9.7\%) without the
-HHI.\footnote{The true shares passing with firm data are 71.0\% and 44.4\%. A data
-custodian auditing inconclusive outcomes would therefore need to inspect only 170
-outcomes rather than 650.}
-
-\begin{table}[t]
-\centering
-\caption{Classification of outcomes by the market-level test}
-\label{tab:pass}
-\small
-\begin{tabular}{lrrrr}
-\toprule
- & & & \multicolumn{2}{c}{Inconclusive} \\
- \cmidrule(lr){4-5}
-Market-level data & Fail & Pass & All & Pass with firm data \\
-\midrule
-Price and total sales & 1,020 & 70 & 650 & 250 \\
-Price, total sales, and HHI & 1,289 & 281 & 170 & 39 \\
-\quad HHI rounded to 100 points & 1,236 & 238 & 266 & 82 \\
-\quad HHI rounded to 1,000 points & 1,129 & 140 & 471 & 180 \\
-\bottomrule
-\end{tabular}
-\begin{minipage}{0.86\linewidth}\footnotesize
-\vspace{4pt}
-\emph{Notes:} The table classifies the 1,740 outcomes of the three experiments at a
-tolerance of 5\% of one-period Cournot profit. An outcome fails if every division of
-sales consistent with the data leaves some firm a gain above the tolerance, passes if no
-division does, and is inconclusive otherwise. The last column reports how many
-inconclusive outcomes pass the firm-level benchmark. All passing outcomes pass it and all
-failing outcomes fail it.
-\end{minipage}
-\end{table}
+An outcome that does not fail is either a pass or inconclusive, and adding the HHI shifts
+that classification (Appendix \ref{app:additional}, Table \ref{tab:pass}). With price and total sales alone, 70
+outcomes pass (all in the imitation experiment, where the narrow $[20,40]$ menu limits
+inequality), leaving 650 inconclusive. Adding the HHI raises the number of passing
+outcomes to 281 and reduces the inconclusive group from 650 to 170, resolving 480 outcomes
+in total (269 moved to fail and 211 to pass). Among the 451 outcomes that $(P,Q,H)$ does
+not reject, at least 281 (62.3\%) are guaranteed to satisfy approximate Cournot, compared
+with 70 of 720 (9.7\%) without the HHI.\footnote{The true shares passing with firm data
+are 71.0\% and 44.4\%. A data custodian auditing inconclusive outcomes would therefore
+need to inspect 170 outcomes rather than 650.}

@@ -54,6 +54,24 @@ on markups (products) as opposed to labor for this test, so that we can leverage
 international trade data to go about testing things
 \endgroup
 
+\subsection*{Directions explored but not included}
+
+Several of the requests summarized below led to analyses that are not in this paper. I
+record them here so that readers can see everything that was tried, not only what is
+reported: when a paper shows a selected subset of the analyses that were run, readers
+cannot tell whether the reported results are representative. After each such request, a
+short note marked \textit{Set aside} states why the analysis was left out. The code and
+write-ups for these analyses are preserved.
+
+In most cases the reason was not that the results were unfavorable to the test, but that
+they could not be checked against a known answer. In field applications such as the coffee
+market or mineral exporters, true conduct and costs are not observed, so neither a
+rejection nor a pass can be verified. Other analyses were set aside because they departed
+from the main argument or proved less useful. This paper evaluates the test where the
+answer is known: in published quantity-competition experiments and in the Kenyan maize
+markets, where \citet{BergquistDinerstein2020} estimate conduct using randomized
+interventions. I leave the other applications to follow-up work.
+
 \subsection*{Summary of subsequent requests on content}
 
 \emph{To OpenAI Codex (November 13--18, 2026).}
@@ -67,17 +85,29 @@ market aggregates, and distinguish what geometry can test from what it can ident
 problem. Examine whether exogenous policy changes reveal changes in conduct
 when levels cannot be identified, and test the proposed results on simulated
 data.
+\par\textit{Set aside, in part.} Only the comparison of two dates around a policy change
+remains (Appendix~\ref{sec:twodates}). The identification results require maintained
+exclusions on how policy moves relative costs, and I could check them only on simulated data.
 \item Under known or maintained Cournot conduct, examine what prices,
 quantities, and baseline comparative advantage reveal about changes in
 concentration or market power when concentration itself is unavailable.
+\par\textit{Set aside.} The changes in concentration are recovered only when Cournot conduct
+and aligned costs are maintained, and I could check this only in simulations.
 \item Seek published price-setting applications, especially in developing
 countries, whose data allow comparison with existing conduct findings.
 Consider public international-trade data while maintaining the distinction
 between firms and country origins.
+\par\textit{Set aside.} The field settings assembled at this stage (coffee, vitamins, oil,
+electricity) are not in the paper: true conduct is not observed in them, so they could not
+validate the test.
 \item Construct the international coffee panel and compare aggregate tests
 with Igami's findings, including the statistical uncertainty of any estimated
 conduct change. Investigate tariff changes and actual quota regimes when
 pooled coffee data violate stable relative costs.
+\par\textit{Set aside.} The coffee data recovered the direction of the change in conduct
+after the quotas of the International Coffee Agreement ended, but the stable-cost restriction
+failed and inference robust to serial dependence did not reject no change (block-bootstrap
+$p=0.12$). Since true conduct in coffee is not observed, it could not validate the test.
 \item Clarify what changes between the two-firm derivation and the
 high-dimensional case, and isolate the contribution of concentration beyond
 standard aggregate conduct equations.
@@ -87,6 +117,9 @@ econometric tests rather than serve only as geometric intuition. Define
 randomness through primitive shocks in an atomistic benchmark and hold the
 shock law fixed across the atomistic and strategic economies, including
 normal or other distributions.
+\par\textit{Set aside.} This led to a section, in earlier drafts, that ranked inconclusive
+markets by the uniform measure on the sphere. I removed it on December 2, 2026, because I
+could not give that ranking a clear economic meaning.
 \item Center the research question on whether HHI geometry imposes enough
 restrictions on market-level equilibrium prices and quantities to derive
 necessary tests of Cournot. If geometry alone is insufficient, identify the
@@ -100,10 +133,16 @@ statistical power, and identification of conduct.
 behavior or distinguish Cournot under explicit assumptions. Find downloadable
 data from published conduct experiments and compare aggregate tests with the
 incentive information in firm outputs.
+\par\textit{Set aside, in part.} The experiments are in the paper
+(Section~\ref{sec:experiments}). The further restrictions developed here are not, because no
+public experiment matches their designs, so I could check them only on simulated data.
 \item Compare firm-level and aggregate tests in simulations where conduct
 is assigned and measurement errors are controlled. Study power as the number
 of firms or independent observations grows. Use WITS to focus the trade
 application on the best documented commodity.
+\par\textit{Set aside, in part.} The simulations are in Section~\ref{sec:simulations}. The
+trade application survives only as footnote~\ref{fn:india} (see the third request to Claude
+below).
 \end{enumerate}
 
 \emph{To Claude (November 22--25, 2026).}
@@ -112,21 +151,31 @@ application on the best documented commodity.
 in line with the goals of the prompts above, without overclaiming.
 \item Write the proofs in Lean so that their correctness can be checked.
 \item Carry forward one of the analyses of trade policy that had been started.
+\par\textit{Set aside.} The analysis of India's import duty cut survives only as
+footnote~\ref{fn:india}. The cut was smaller than routine changes, so the data cannot
+distinguish the prediction from no change, and I did not find the results useful.
 \item Find the papers on international trade in the leading general-interest journals
 that assume Cournot competition in a homogeneous good, and use the data in their
 replication packages to establish which markets pass the test, which fail, and which
 it cannot say anything about. Present the test as one to run on market-level data
 before assuming Cournot. If no good trade application is found, drop the trade angle
 and focus the paper on the test itself.
+\par\textit{Set aside.} The trade papers that assume Cournot use differentiated goods, so no
+clean application was found, and I dropped the trade angle.
 \item Argue the practical value of the test: when firm-level data are confidential,
 market-level data that include the HHI can still be informative about conduct.
 \item Establish whether a rejection of Cournot is in favor of more competitive or
 less competitive conduct, and whether the data can tell.
 \item Explore an application to the global markets for critical minerals.
+\par\textit{Set aside.} I asked to leave the actual test aside at the time; the minerals work
+continued under the last request below.
 \item Describe how the test can be implemented and the data it requires, and write
 packages in R, Python, and Stata that implement it.
 \item Find an application in a market of greater interest than the vitamin cartels,
 preferably in a developing country or a global market.
+\par\textit{Set aside.} The vitamin-cartel analysis of earlier drafts, based on
+\citet{IgamiSugaya2022}, is not in the paper: I wanted a market in a developing country, and
+its rejections disappear once firm-specific cost trends are allowed.
 \item Use the Kenyan maize markets of \citet{BergquistDinerstein2020} as the
 application, in place of the vitamin cartels.
 \item Extend the formal verification in Lean, and state in the appendix which results
@@ -135,6 +184,11 @@ are machine-checked and which are checked numerically only.
 against how the industrial organization literature treats the question.
 \item Find use cases in which public market-level data can be used to reject Cournot
 in specific markets, focusing on mineral exporters in developing countries.
+\par\textit{Set aside, in part.} Only the extension to a subset of sellers remains
+(Appendix~\ref{sec:subset}). The analyses of the Exporter Dynamics Database and U.S.\
+meatpacking, and a Chilean lithium example that was in the draft from November 25 to
+December 2, 2026, were removed to keep the paper on applications whose true answer is known:
+in these markets conduct, costs, and elasticities are not observed.
 \end{enumerate}
 
 \emph{To Gemini (November 24, 2026).}
@@ -151,10 +205,24 @@ distributed shares. Assuming firm productivities follow a Fr\'echet distribution
 derive and simulate the distribution of shares under perfect competition, monopolistic
 competition, and Cournot competition for a homogeneous good, and ask how likely it is
 that the data fit Cournot better than the other forms of conduct.
+\par\textit{Set aside.} Under Fr\'echet productivity, Cournot and price taking generate
+identical data once marginal-cost slopes are matched, and the classification relied on known
+parameters. I dropped the exercise as not good enough.
 \end{enumerate}
 
 \emph{To Claude (December 2, 2026).}
 \begin{enumerate}[leftmargin=*]
 \item Check Codex's analysis of shares under Fr\'echet productivity for correctness,
 evaluate it, and incorporate it accordingly.
+\par\textit{Set aside.} After this check I dropped the exercise, for the reasons in the note
+above, and moved the section on inconclusive markets out of the paper with it.
 \end{enumerate}
+
+\emph{To Claude (December 5, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Turn the test around to ask what cross-firm cost bounds are required for Cournot to
+be admissible at a given HHI, derive the HHI frontier when the HHI is unobserved, show
+how accounting ratios can bound average markups, verify the resulting bounds in Lean, and
+disclose in this appendix the analyses explored earlier and set aside.
+\end{enumerate}
+

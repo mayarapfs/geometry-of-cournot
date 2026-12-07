@@ -1,45 +1,49 @@
 \section{Conclusion} \label{sec:conclusion}
 
-Can market-level statistics alone tell us whether firms are competing \`a la Cournot? This
-paper shows that, in suitable settings, they can rule Cournot out once the
-Herfindahl--Hirschman index is read as geometric information about the unobserved shares
-behind a market total rather than as a standalone measure of market power. Because shares
-sum to one, fixing the HHI places the share vector on a sphere around equal shares (two
-points with two firms, a circle with three, and a high-dimensional sphere beyond). Testing
-Cournot from market-level data amounts to asking whether any point on that sphere leaves
-every firm unwilling to adjust its quantity. With a floor on marginal costs, the condition
-compares the demand elasticity against the smallest possible share of the largest firm,
-$\smin(H)$. With known linear demand and common or bounded costs, sharp closed-form
-bounds on the largest deviation gain classify markets as fail, pass, or inconclusive, and
-often identify whether conduct is more or less competitive than Cournot.
-When only cross-seller cost dispersion is bounded, the HHI gives the smallest difference
-in marginal costs consistent with Cournot.
+Can market-level statistics rule out Cournot competition? In suitable settings, they can,
+once the Herfindahl--Hirschman index is read as geometric information about the
+unobserved shares behind a market total rather than as a standalone measure of market
+power. Because shares sum to one, fixing the HHI places the share vector on a
+high-dimensional sphere around equal shares, and testing Cournot reduces to checking
+whether any point on that sphere respects the share bounds implied by Cournot first-order
+conditions and restrictions on marginal costs. Depending on what is known about costs,
+this geometry yields closed-form conditions under a cost floor, sharp bounds on deviation
+gains classifying markets as fail, pass, or inconclusive under a cost band, and a sharp
+lower bound on required cross-firm cost dispersion when cost levels are unobserved.
 
-The empirical evaluation yields three main results: (i) in experiment-based data, adding
-the HHI raises detection of firm-level Cournot failures from 72\% to 91\% with zero false
-rejections, recovering roughly two-thirds of the failures missed by price and total sales
-alone and cutting inconclusive outcomes from 650 to 170 out of 1,740; (ii) in Kenyan
-maize markets, where field experiments point to joint profit maximization, market-level
-data with the HHI reject Cournot in 46\% of market-weeks if traders' marginal costs
-differ by at most 15\% of price, whereas market-level data without the HHI reject Cournot
-in none; and (iii) in simulated markets with measurement error, the HHI detects
-departures from Cournot that change how unequally sales are divided, while remaining
-blind to permutations that only reassign quantities across firms with different costs.
+Evaluating the screen in settings where individual sellers' quantities are observed
+yields three findings. First, in experimental quantity-competition data, adding the HHI
+raises detection of firm-level Cournot failures from 72\% to 91\% with zero false
+rejections by construction and reduces inconclusive outcomes from 650 to 170 out of 1,740.
+Second, in Kenyan maize markets where randomized experiments point to joint profit
+maximization, market-level data with the HHI reject Cournot in 46\% of market-weeks
+given estimated demand slopes and a 15\% bound on cross-trader cost differences, against
+zero rejections without the HHI. Third, in simulated markets with measurement error, the
+HHI detects departures from Cournot that alter sales inequality by more than measurement
+noise and reporting bins, while remaining blind to permutations that only reassign
+quantities across firms with different costs.
 
-These findings have two implications. First, they provide a cross-sectional screen
-that researchers can run before imposing Cournot in homogeneous-good markets such as
-cement, electricity, or grain trading, without exogenous cost shocks or direct cost
-records, using standard firm-level first-order conditions when individual sales are
-observed and high-dimensional sphere geometry on $(P,Q,n,H)$ when they are not.
-Second, they clarify the confidentiality trade-off facing statistical agencies,
-regulators, and private holders of firm records: publishing the number of sellers and
-their HHI alongside price and total sales discloses only an explicit interval for any
-individual firm's sales, yet preserves most of the conduct information in the underlying
-firm records, even after routine rounding.
+These findings have three implications. First, they provide a cross-sectional screen
+that can be run before imposing Cournot in homogeneous-good markets such as cement,
+electricity, or grain trading, without exogenous cost shocks or direct cost records,
+using standard firm-level first-order conditions when individual sales are observed and
+sphere geometry on $(P,Q,n,H)$ when they are not. Second, they clarify the
+confidentiality trade-off facing statistical agencies, regulators, and data providers:
+publishing seller counts and HHIs alongside price and total sales discloses only an
+explicit interval for any individual firm's sales when $n\geq3$, while retaining most of
+the firm-level rejections in the empirical benchmarks studied here (even under 100-point
+HHI rounding), though it remains blind to reallocations across heterogeneous-cost firms
+and rejects less often when HHI shifts are smaller than rounding bins. Third, read backwards
+under constant marginal costs, the same geometry states what imposing Cournot on
+market-level data implies for unobserved costs: a closed-form minimum difference in
+marginal costs across firms, comparable to the average markup Cournot itself implies when the HHI
+is 0.4 or above, and, within a standard conduct family paired with a prior on average
+markups, a restricted range of admissible conduct. Empirical studies that assume conduct
+to map concentration into markups or markdowns can report these bounds alongside their
+calibrations and check them against outside evidence on costs and markups.
 
-Two questions remain for further research. First, extending the geometry to differentiated
-products, where firms' prices differ and revenue shares no longer coincide with quantity
-shares, would cover most manufactured goods, open-economy markup models, and labor
-markets with firm-specific amenities. Second, developing a full inferential framework that
-carries sampling uncertainty in estimated demand slopes and cost bounds directly into the
-test would strengthen empirical applications.
+Two questions merit further research: extending the sphere geometry to differentiated
+products and labor markets, where prices or wages differ across firms and revenue or
+payroll shares no longer coincide with quantity shares; and developing an inferential
+framework that propagates sampling uncertainty in estimated demand slopes and cost bounds
+directly into the screen.

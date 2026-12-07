@@ -3,81 +3,84 @@
 Section \ref{sec:geometry} established which divisions of sales are consistent with total
 sales and the HHI. To test Cournot, I now ask whether any of those divisions can
 represent mutual best responses. In this section I lay out the Cournot setup, show why
-some restriction on costs is required, and derive the test implied by the weakest
-cost restriction I consider: a floor on marginal costs.
+some restriction on costs is required, and derive the test implied by the weakest cost
+restriction I consider: a floor on marginal costs.
 
 \subsection{Cournot competition and market shares}
 
 A market consists of $n$ firms selling a homogeneous good at a common price. Inverse
 demand is $P(Q)$, decreasing and differentiable, with local slope $B\equiv-P'(Q)>0$ and
 absolute demand elasticity $\eta\equiv P/(BQ)$ at the observed total sales $Q$. Firm $i$
-has a differentiable cost function with marginal cost $MC_i(q)$, and chooses its quantity
-$q_i$ to maximize profit, $P(Q)q_i-C_i(q_i)$, taking its rivals' quantities as given. At a
-Cournot equilibrium, every active firm satisfies the first-order condition
+has a differentiable cost function $C_i(q_i)$ with marginal cost $MC_i(q_i)$ and chooses
+quantity $q_i$ to maximize profit, $P(Q)q_i-C_i(q_i)$, taking its rivals' quantities as
+given. At a Cournot equilibrium, every active firm satisfies the first-order condition
 \begin{equation}
  P-MC_i(q_i)=B\,q_i . \label{eq:foc}
 \end{equation}
-Equation \eqref{eq:foc} reflects the familiar Cournot trade-off: each firm's markup
-over marginal cost equals the price drop it inflicts on its existing sales by selling one
-more unit. Dividing by price gives firm $i$'s price-cost margin (its Lerner index) as $s_i/\eta$, so
-larger firms must have larger price-cost margins. Multiplying \eqref{eq:foc} by $s_i$ and summing across firms
-recovers the \citet{CowlingWaterson1976} identity linking the share-weighted
-average price-cost margin to the HHI:
+Equation \eqref{eq:foc} captures the standard Cournot trade-off: each firm's markup over
+marginal cost equals the price reduction it inflicts on its existing sales by selling an
+additional unit. Dividing by price gives firm $i$'s price-cost margin (its Lerner index)
+as $s_i/\eta$, so larger firms have larger price-cost margins. Multiplying equation
+\eqref{eq:foc} by $s_i$ and summing across firms recovers the
+\citet{CowlingWaterson1976} identity linking the share-weighted average price-cost margin
+to the HHI:
 \begin{equation}
  \sum_i s_i\,\frac{P-MC_i(q_i)}{P}=\frac{H}{\eta}. \label{eq:cw}
 \end{equation}
 
 Equation \eqref{eq:cw} is a statement about an average. Cournot requires something
-stronger: equation \eqref{eq:foc} must hold for \emph{every} firm at the same time. The
+stronger: equation \eqref{eq:foc} must hold for every firm simultaneously. The
 researcher observes price $P$, total sales $Q$, the number of firms $n$, and the HHI,
 along with some information on demand and costs, but does not observe individual
 quantities $q_i$. The question is whether there exists any division of $Q$ with HHI equal
-to $H$ at which \eqref{eq:foc} holds for every firm.\footnote{Because I rely on
-first-order conditions, the resulting condition is necessary for Cournot; when each firm's
-profit is concave in its own quantity (as with linear demand and weakly increasing
-marginal costs), first-order conditions are also sufficient for mutual best responses. To
-compare Cournot with alternative forms of conduct, it is common to write the first-order
-condition as $P-MC_i(q_i)=\lambda Bq_i$, with $\lambda=1$ under Cournot and $\lambda=0$
-under price taking. I use this parameterization in Sections \ref{sec:approx} and
-\ref{sec:simulations}, noting that intermediate values need not correspond to an
-equilibrium of a well-defined game \citep{corts1999}.}
+to $H$ at which equation \eqref{eq:foc} holds for every firm.\footnote{Because the tests
+rely on first-order conditions, they are necessary for Cournot; when each firm's profit
+is concave in its own quantity (as with linear demand and weakly increasing marginal
+costs), first-order conditions are also sufficient for mutual best responses. To compare
+Cournot with alternative conduct, I write the first-order condition as
+$P-MC_i(q_i)=\lambda Bq_i$, with $\lambda=1$ under Cournot and $\lambda=0$ under price
+taking, in Sections \ref{sec:approx}, \ref{sec:inverse}, and \ref{sec:simulations},
+noting that intermediate values need not correspond to an equilibrium of a well-defined
+game \citep{corts1999}.}
 
 Suppose the researcher knows the slope of demand but knows nothing about costs. Does
 Cournot impose any restriction on the data? It does not.
 
 \begin{proposition}[No restriction without cost information] \label{prop:nocost}
 Fix $P>0$, $Q>0$, $B>0$, and any division of sales $q$ with $\sum_i q_i=Q$. The constant
-marginal costs $a_i=P-Bq_i$ satisfy the first-order condition \eqref{eq:foc} for every firm.
-The same holds for any conduct coefficient $\lambda\geq0$, with $a_i=P-\lambda Bq_i$.
+marginal costs $c_i=P-Bq_i$ satisfy the first-order condition \eqref{eq:foc} for every
+firm. The same holds for any conduct coefficient $\lambda\geq0$, with
+$c_i=P-\lambda Bq_i$.
 \end{proposition}
 
-One can always rationalize any division of sales by assigning low
-marginal costs to large firms and high marginal costs to small ones. Without a
-restriction on costs, any price, total sales, and HHI are consistent with Cournot, and
-equally consistent with price taking or any conduct in between.\footnote{The same holds
-with firm-level data, which is why revealed-preference tests of Cournot rely on
-restricting how costs behave across observations \citep{carvajal2013}. Observing more
-markets does not resolve this if costs are unrestricted across them.}
+Any division of sales can be rationalized by assigning low marginal costs to large firms
+and high marginal costs to small ones. Without a restriction on costs, any price, total
+sales, and HHI are consistent with Cournot, and equally consistent with price taking or
+any conduct in between.\footnote{The same holds with firm-level data, which is why
+revealed-preference tests of Cournot restrict how costs vary across observations
+\citep{carvajal2013}. Observing more markets does not resolve this if costs are
+unrestricted across them.}
 
-At the same time, Proposition \ref{prop:nocost} shows what cost information
-buys us. The implied marginal cost $P-Bq_i$ becomes small, and eventually negative, when
-a firm is large and demand is steep. Any restriction that rules out such low marginal
-costs rules out the divisions of sales that require them.
+At the same time, Proposition \ref{prop:nocost} clarifies what cost information delivers.
+The implied marginal cost $P-Bq_i$ becomes small, and eventually negative, when a firm is
+large and demand is steep. Any restriction that rules out such low marginal costs rules
+out the divisions of sales that require them.
 
 \subsection{Comparing the demand elasticity with the HHI}
 
 Suppose that every firm's marginal cost at its observed quantity is at least
-$\cfloor\geq0$. This floor may be zero (ruling out negative marginal costs), or a
-tighter bound such as the price of an input used in fixed proportions. Equation
-\eqref{eq:foc} then places a ceiling on every firm's market share:
+$\cfloor\geq0$. This floor may be zero (ruling out negative marginal costs) or a tighter
+bound, such as the price of an input used in fixed proportions. Equation \eqref{eq:foc}
+then caps every firm's market share:
 \begin{equation}
  MC_i(q_i)=P-BQs_i\geq\cfloor
  \quad\Longleftrightarrow\quad
- s_i\leq\kappa\equiv\frac{P-\cfloor}{BQ}=\eta\Big(1-\frac{\cfloor}{P}\Big). \label{eq:sharecap}
+ s_i\leq\kappa\equiv\frac{P-\cfloor}{BQ}=\eta\Big(1-\frac{\cfloor}{P}\Big).
+ \label{eq:sharecap}
 \end{equation}
 Any firm with a share above $\kappa$ would have marginal revenue below the cost floor and
 would gain by selling less. Whether every firm can stay below this cap given the observed
-HHI is answered directly by Proposition \ref{prop:cap}.
+HHI follows directly from Proposition \ref{prop:cap}.
 
 \begin{proposition}[Cournot with a cost floor] \label{prop:test}
 Suppose the observed outcome is a Cournot equilibrium at which every firm's marginal cost
@@ -85,54 +88,54 @@ is at least $\cfloor$. Then
 \begin{equation}
  \smin(H)\;\leq\;\eta\Big(1-\frac{\cfloor}{P}\Big). \label{eq:test}
 \end{equation}
-Conversely, if \eqref{eq:test} holds, there exist a division of sales with total $Q$ and
-HHI equal to $H$, and marginal costs of at least $\cfloor$, that satisfy the first-order
-condition \eqref{eq:foc} for every firm with positive sales.
+Conversely, if condition \eqref{eq:test} holds, there exist a division of sales with
+total $Q$ and HHI equal to $H$, and marginal costs of at least $\cfloor$, that satisfy
+the first-order condition \eqref{eq:foc} for every firm with positive sales.
 \end{proposition}
 
-The test rejects Cournot whenever \eqref{eq:test} fails. Its inputs are the HHI, the
-demand elasticity, and the ratio of the cost floor to the price; with a floor of zero,
-the HHI and the elasticity alone suffice.\footnote{Because Cournot first-order conditions
-hold firm by firm, both this cost-floor condition and the cost-dispersion condition of
-Section \ref{sec:range} extend directly to any observed subset of sellers (such as one
-country's exporters on a world market) once their combined market share $S$ is known;
-Appendix \ref{sec:subset} states and proves this extension (Proposition \ref{prop:subset}).}
-By the converse, the condition is sharp: no test based on the same information can reject
-more often without sometimes rejecting a valid Cournot outcome.
+The test rejects Cournot whenever condition \eqref{eq:test} fails. Its inputs are the
+HHI, the demand elasticity, and the ratio of the cost floor to price; with a floor of
+zero, the HHI and the elasticity alone suffice.\footnote{Because Cournot first-order
+conditions hold firm by firm, both this cost-floor condition and the cost-dispersion
+condition of Section \ref{sec:range} extend directly to any observed subset of sellers
+(such as one country's exporters on a world market) once their combined market share $S$
+is known; Appendix \ref{sec:subset} states and proves this extension (Proposition
+\ref{prop:subset}).} By the converse, the condition is sharp: no test based on the same
+information can reject more often without sometimes rejecting a valid Cournot outcome.
 
-Condition \eqref{eq:test} has four properties. First, it is strictly stronger than
-the bound implied by the average price-cost margin. Because marginal costs are at least $\cfloor$,
-equation \eqref{eq:cw} implies $H\leq\eta(1-\cfloor/P)$; Proposition \ref{prop:test}
-replaces $H$ with $\smin(H)$, which is strictly larger unless $1/H$ is an integer.
-Returning to the example of Section \ref{sec:geometry}, with an HHI of 0.38 and a zero
-cost floor, the average-margin condition requires an elasticity of at least 0.38, whereas
-condition \eqref{eq:test} requires 0.422. An elasticity of 0.40 passes the former and
-fails the latter: the average price-cost margin is below one, yet whichever firm is largest must
-hold at least 42.2\% of the market and therefore faces negative marginal revenue.
+Condition \eqref{eq:test} has four properties. First, whenever $1/H$ is not an integer,
+it is strictly tighter than the bound implied by the average price-cost margin. Because
+marginal costs are at least $\cfloor$, equation \eqref{eq:cw} implies
+$H\leq\eta(1-\cfloor/P)$; Proposition \ref{prop:test} replaces $H$ with $\smin(H)$, which
+exceeds $H$ unless $1/H$ is an integer. Returning to the example of Section \ref{sec:geometry}, with an HHI of 0.38 and
+a zero cost floor, the average-margin condition requires an elasticity of at least 0.38,
+whereas condition \eqref{eq:test} requires 0.422. An elasticity of 0.40 passes the former
+and fails the latter: the average price-cost margin is below one, yet whichever firm is
+largest must hold at least 42.2\% of the market and therefore faces negative marginal
+revenue.
 
 Second, the test applies to a single market observed once, requiring neither comparisons
 across markets nor stability of costs over time. It does require the demand elasticity at
-the observed outcome (or a credible upper bound on its absolute value).\footnote{When the
-elasticity is estimated, the test can be evaluated over a confidence region for $\eta$,
-rejecting only if \eqref{eq:test} fails throughout it.}
+the observed outcome, or a credible upper bound on its absolute value.\footnote{When the
+elasticity is estimated, sampling uncertainty can be incorporated by rejecting only when
+condition \eqref{eq:test} fails throughout a confidence region for $\eta$.}
 
 Third, the test cannot reject when demand is elastic. Since $\smin(H)\leq1$, condition
 \eqref{eq:test} holds automatically whenever $\eta(1-\cfloor/P)\geq1$. Rejections occur
-only where concentration is high relative to the elasticity of demand, pushing the largest
-firm's marginal revenue below $\cfloor$, and a higher cost floor makes the test more
-demanding.
+only where concentration is high relative to the elasticity of demand, pushing the
+largest firm's marginal revenue below $\cfloor$, and a higher cost floor tightens the
+bound.
 
 Fourth, a rejection goes in only one direction. With a cost floor alone, the test detects
 that some firm sells too much to be best-responding to its rivals' quantities, pointing
-to conduct more competitive than Cournot (under price taking, for instance, firms equate
+to static incentives more competitive than Cournot (under price taking, for instance, firms equate
 price rather than marginal revenue to marginal cost, so nothing stops a firm's share from
-exceeding $\eta$). By contrast, the test cannot detect collusion, because a high enough
-marginal cost rationalizes any small output. Detecting underproduction requires an upper
-bound on costs, to which I turn next.\footnote{Two points are worth noting. First,
-binding capacity constraints do not invalidate condition \eqref{eq:test}: a firm
-constrained at capacity would prefer to sell more, so its marginal revenue remains at
-least its marginal cost and its share remains capped by $\eta(1-\cfloor/P)$. Second, a
-rejection is a joint rejection of Cournot first-order conditions, the assumed demand
-elasticity, the cost floor, and the seller-level HHI; conversely, a pass means only that
-the joint hypothesis cannot be ruled out, not that Cournot holds, since other forms of
-conduct (including price taking) can generate data satisfying \eqref{eq:test}.}
+exceeding $\eta$). By contrast, the test cannot detect collusion, because a sufficiently
+high marginal cost rationalizes any small output. Detecting underproduction requires an
+upper bound on costs, to which I turn next.\footnote{Binding capacity constraints do not
+invalidate condition \eqref{eq:test}: a firm constrained at capacity would prefer to sell
+more, so its marginal revenue remains at least its marginal cost and its share remains
+capped by $\eta(1-\cfloor/P)$. More broadly, any rejection is a joint rejection of
+Cournot first-order conditions, the assumed demand elasticity, the cost floor, and the
+seller-level HHI; a pass means only that the joint hypothesis cannot be ruled out, since
+other forms of conduct (including price taking) can satisfy condition \eqref{eq:test}.}

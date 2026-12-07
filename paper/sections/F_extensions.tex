@@ -1,10 +1,12 @@
 \section{Extensions and step-by-step implementation} \label{app:extensions}
 
-This appendix collects three extensions and implementation details referenced in the main
-text: the extension of the cost-floor and cost-dispersion conditions to an observed subset
-of sellers (Appendix \ref{sec:subset}), the symmetric version of the test for buyers of a
-homogeneous good (Appendix \ref{sec:buyers}), and the step-by-step calculation formulas
-implemented in the accompanying software (Appendix \ref{app:steps}).
+This appendix collects the extensions and implementation details referenced in the main
+text: an observed subset of sellers (Appendix \ref{sec:subset}), buyers of a homogeneous
+good (Appendix \ref{sec:buyers}), bounding average markups from accounting data
+(Appendix \ref{sec:accounting}), step-by-step calculation formulas implemented in the
+accompanying software (Appendix \ref{app:steps}), two-date comparisons (Appendix
+\ref{sec:twodates}), and a survey of empirical settings suited to each version (Table
+\ref{tab:applications}).
 
 \subsection{A subset of sellers} \label{sec:subset}
 
@@ -28,7 +30,8 @@ $H_c=\sum_i (q_i/Q_c)^2$.
   \smin(H_c)\,S\;\leq\;\eta\Big(1-\frac{\cfloor}{P}\Big). \label{eq:subset_floor}
  \end{equation}
  \item \emph{Cost dispersion.} If every seller in the subset has marginal cost
- $a_i+dq_i$ with $a_i\in[a,a+w]$ for some unknown $a$ and satisfies $P-a_i=(B+d)q_i$, then
+ $c_i+dq_i$ with $c_i\in[c_0,c_0+w]$ for some unknown $c_0$ and satisfies
+ $P-c_i=(B+d)q_i$, then
  \begin{equation}
   w\;\geq\;2(B+d)\,Q_c\sqrt{\frac{H_c-1/n_c}{n_c}}, \label{eq:subset_range}
  \end{equation}
@@ -46,100 +49,138 @@ share $S$. When $S=1$, Proposition \ref{prop:subset} reduces to Propositions
 
 The results in the main text are stated for sellers, but they apply equally to buyers
 competing in quantities for a homogeneous good, such as traders or mills buying crops
-from farmers. Let buyer $i$ purchase $q_i$ at a common price $W$, which rises with total
-purchases $Q$ along an inverse supply curve of slope $S>0$ at the observed outcome, and
-let buyer $i$'s marginal value be $b_i-dq_i$ with $d\geq0$. Under Cournot, each buyer
-chooses purchases taking rivals' purchases as given, yielding the first-order condition
+from farmers. Let buyer $i$ purchase $q_i$ at a common input price $P$, which rises with
+total purchases $Q$ along an inverse supply curve of local slope $B_s>0$ at the observed
+outcome, and let buyer $i$'s marginal value be $v_i-dq_i$ with $d\geq0$. Under Cournot,
+each buyer chooses purchases taking rivals' purchases as given, yielding the first-order
+condition
 \[
- b_i-W=(S+d)\,q_i .
+ v_i-P=(B_s+d)\,q_i .
 \]
-This is identical to the sellers' condition $P-a_i=(B+d)q_i$, with the gap between
+This is identical to the sellers' condition $P-c_i=(B+d)q_i$, with the gap between
 marginal value and input price replacing the gap between output price and marginal cost,
-and the slope of supply replacing the slope of demand. Deviation gains take the same form,
-$(b_i-W-(S+d)q_i)^2/(2(2S+d))$, so every result in Sections \ref{sec:cournot} and
-\ref{sec:approx} holds for buyers with the HHI computed from purchase shares.
+and the slope of inverse supply replacing the slope of inverse demand. Deviation gains
+take the same form, $(v_i-P-(B_s+d)q_i)^2/(2(2B_s+d))$, so every result in Sections
+\ref{sec:cournot}, \ref{sec:approx}, and \ref{sec:inverse} holds for buyers with the HHI
+computed from purchase shares.
 
-Three points of interpretation change. First, the floor on marginal cost becomes a ceiling
-$\bar v$ on marginal value (for an intermediary, a natural ceiling is its resale price):
-with $d=0$, no buyer's share can exceed $\varepsilon(\bar v/W-1)$, where
-$\varepsilon=W/(SQ)$ is the elasticity of supply, and a rejection points to conduct more
-competitive than Cournot. Second, with a band for marginal values, a buyer below
+Three points of interpretation change. First, the floor on marginal cost becomes a
+ceiling $\bar v$ on marginal value (for an intermediary, a natural ceiling is its resale
+price): with $d=0$, no buyer's share can exceed $\varepsilon(\bar v/P-1)$, where
+$\varepsilon=P/(B_sQ)$ is the elasticity of supply, and a rejection points to conduct
+more competitive than Cournot. Second, with a band for marginal values, a buyer below
 $\ell_\tau$ would gain by buying more (pointing to conduct less competitive than Cournot,
-such as buyer collusion to hold down $W$), whereas a buyer above $u_\tau$ would gain by
+such as buyer collusion to depress $P$), whereas a buyer above $u_\tau$ would gain by
 buying less (conduct more competitive than Cournot). Third, when the level of marginal
 values is unknown, Proposition \ref{prop:range} implies that buyers' marginal values must
-differ by at least $2(S+d)Q\sqrt{(H-1/n)/n}$. I do not apply the buyers' version in this
-paper.
+differ by at least $2(B_s+d)Q\sqrt{(H-1/n)/n}$. I do not apply the buyers' version in
+this paper.
+
+\subsection{Bounding average markups from accounting data} \label{sec:accounting}
+
+Section \ref{sec:inverse} shows that pairing the cost-dispersion bound with a prior on
+the sales-weighted Lerner index $\bar L$ restricts the range of admissible conduct.
+Industry-level accounting ratios---such as those reported in economic censuses and
+industry surveys---can supply that prior once the relationship between marginal and
+average variable cost is bounded.
+
+Accounting records report average rather than marginal costs. Let firm $i$'s variable
+cost have output elasticity $\gamma_i$ at the observed output, so that
+$MC_i=\gamma_i\,AVC_i$ and $L_i=1-\gamma_iv_i$, where $v_i=V_i/R_i$ is variable cost
+divided by revenue. With a common elasticity $\gamma$, summing over firms weighted by
+revenue shares gives the sales-weighted Lerner index directly in terms of industry
+totals:
+\begin{equation}
+ \bar L=1-\gamma\,\frac{\sum_iV_i}{\sum_iR_i}. \label{eq:accounting}
+\end{equation}
+If only the industry operating margin $\pi/R$ is observed, then $v=1-\pi/R-f$, where $f$
+is the fixed-cost share of revenue. Bounding $\gamma\in[\gamma_{\mathrm{lo}},\gamma_{\mathrm{hi}}]$
+and $f\in[f_{\mathrm{lo}},f_{\mathrm{hi}}]$ implies
+\[
+ \bar L\;\in\;\Big[1-\gamma_{\mathrm{hi}}(1-\pi/R-f_{\mathrm{lo}}),\;
+ 1-\gamma_{\mathrm{lo}}(1-\pi/R-f_{\mathrm{hi}})\Big].
+\]
+For example, with a 20\% operating margin, a fixed-cost share between 0\% and 5\%, and
+$\gamma$ between 0.95 and 1.05, $\bar L$ lies between 16\% and 29\%. Uncertainty in $\gamma$ accounts for most of this width: each 0.1 change in $\gamma$
+moves $\bar L$ by about $0.1\,v$, or 8 to 9 percentage points when variable costs are
+80--90\% of revenue. Equation
+\eqref{eq:accounting} is exact (and verified in Lean; Table \ref{tab:leaninverse}); its
+empirical content rests on which accounting costs are variable at the margin, on a common
+or bounded $\gamma$, and on accounting costs measuring economic costs.
 
 \subsection{The test step by step} \label{app:steps}
 
-Let $P$, $Q$, $n$, and $H\in(0,1]$ denote the price, total sales, number of sellers, and
+Let $P$, $Q$, $n$, and $H\in(0,1]$ denote price, total sales, the number of sellers, and
 their HHI.
 
 \emph{Cost-floor version.} Let $\eta$ be an upper bound on the absolute demand elasticity
 and $\cfloor/P\in[0,1)$ a lower bound on the ratio of marginal cost to price. Compute
 $j=\lfloor 1/H\rfloor$ and $\smin(H)=\big(1+\sqrt{((j+1)H-1)/j}\,\big)/(j+1)$, and reject
 Cournot if $\eta<\smin(H)/(1-\cfloor/P)$. Reporting the threshold $\smin(H)/(1-\cfloor/P)$
-is useful because readers can compare it directly against their own priors on $\eta$.
+allows readers to compare it directly against their own priors on $\eta$.
 
-\emph{Cost-band version.} Let $B$ be the absolute slope of inverse demand ($B=P/(\eta Q)$ when
-elasticity is given), let seller $i$'s marginal cost be $a_i+dq_i$ with
-$a_i\in[\underline a,\bar a]$, and fix a profit tolerance $\tau\geq0$:
+\emph{Cost-band version.} Let $B$ be the local absolute slope of inverse demand
+($B=P/(\eta Q)$ when elasticity is given), let seller $i$'s marginal cost be $c_i+dq_i$
+with $c_i\in[\underline c,\overline c]$, and fix a profit tolerance $\tau\geq0$:
 \begin{enumerate}
 \item Compute the tolerance interval $[\ell_\tau,u_\tau]$:
 \[
- \ell_\tau=\max\Big\{0,\frac{P-\bar a-\sqrt{2(2B+d)\tau}}{B+d}\Big\},\qquad
- u_\tau=\frac{P-\underline a+\sqrt{2(2B+d)\tau}}{B+d}.
+ \ell_\tau=\max\Big\{0,\frac{P-\overline c-\sqrt{2(2B+d)\tau}}{B+d}\Big\},\qquad
+ u_\tau=\frac{P-\underline c+\sqrt{2(2B+d)\tau}}{B+d}.
 \]
 A seller below $\ell_\tau$ gains more than $\tau$ by expanding, and one above $u_\tau$ by
-contracting.\footnote{The expression for $u_\tau$ applies when $P\geq\underline a$. When
+contracting.\footnote{The expression for $u_\tau$ applies when $P\geq\underline c$. When
 price is below the lowest marginal cost, a small seller gains most by shutting down, and
-$u_\tau$ solves $(\underline a-P)u+du^2/2=\tau$ when that solution lies below
-$(\underline a-P)/B$. The accompanying software handles this case.}
+$u_\tau$ solves $(\underline c-P)u+du^2/2=\tau$ when that solution lies below
+$(\underline c-P)/B$. The accompanying software handles this case.}
 \item Reject Cournot if $Q<n\ell_\tau$, if $Q>nu_\tau$, or if $Q^2H$ exceeds the
 right-hand side of \eqref{eq:boxmax}.
-\item If the market does not fail, compute the range of quantities any single seller
-can have, $Q/n\pm Q\sqrt{(H-1/n)(n-1)/n}$, truncated to $[0,Q]$. Classify the market as a
+\item If the market does not fail, compute the range of quantities any single seller can
+have, $Q/n\pm Q\sqrt{(H-1/n)(n-1)/n}$, truncated to $[0,Q]$. Classify the market as a
 pass if this range lies inside $[\ell_\tau,u_\tau]$, and as inconclusive otherwise.
 \item If the market fails, repeat step 2 on $[\ell_\tau,Q]$ and then on $[0,u_\tau]$.
 Failure on the first alone indicates conduct less competitive than Cournot; failure on
-the second alone indicates conduct more competitive than Cournot; if both or neither fail,
-the direction is not determined.
+the second alone indicates conduct more competitive than Cournot; if both or neither
+fail, the direction is not determined.
 \item Report $G_L$ (found by bisection on step 2) and $G_U$ (the larger gain at the
 endpoints of step 3), which show how far the market lies from the thresholds.
 \end{enumerate}
-Every step is a closed-form expression or a one-dimensional search. Running step 2 without
-the HHI (checking only $n\ell_\tau\leq Q\leq nu_\tau$) isolates what the HHI contributes.
+Every step is a closed-form expression or a one-dimensional search. Running step 2
+without the HHI (checking only $n\ell_\tau\leq Q\leq nu_\tau$) isolates what the HHI
+contributes.
 
-\emph{Cost-dispersion version.} Given a maximum allowable cost difference $w$ and $W=w/(B+d)$,
-reject Cournot if \eqref{eq:costrange} fails, or if no admissible position of the interval
-in the second part of Proposition \ref{prop:range} satisfies \eqref{eq:boxmax}. Reporting
-the smallest consistent $w$ (found by bisection) as a share of price allows readers to
-judge how much cost heterogeneity Cournot requires.
+\emph{Cost-dispersion version and inverse bounds.} Given a maximum allowable cost
+difference $w$ and $W=w/(B+d)$, reject Cournot if \eqref{eq:costrange} fails, or if no
+admissible position of the interval in the second part of Proposition \ref{prop:range}
+satisfies \eqref{eq:boxmax}. Equivalently, compute the closed-form minimum share spread
+$\Delta(n,H)$ of Proposition \ref{prop:inverse}: Cournot requires a cost spread of at
+least $(B+d)Q\,\Delta(n,H)$ (equal to $\rho^*=\Delta(n,H)/\eta$ as a share of price when
+$d=0$). Reporting this threshold allows readers to judge how much cost heterogeneity
+Cournot requires.
 
 \emph{When firm-level sales are observed.} If individual quantities $(q_1,\ldots,q_n)$
 are observed without exogenous cost shocks or direct cost records, the researcher can
-skip the sphere projection and evaluate the exact firm-level first-order conditions
-directly: checking $\max_i s_i \leq \eta(1-\cfloor/P)$ under a cost floor, checking that
-every $q_i$ lies in $[\ell_\tau,u_\tau]$ under a cost band (with known costs, that
-$\max_i \phi_Q(q_i) \leq \tau$), or checking $(B+d)(\max_i q_i - \min_i q_i) \leq w$
-under an unknown cost level. These firm-level inequalities use a single cross-section,
-the local demand slope, and the same cost restriction, and are sharper than the
-market-level bounds.
+skip the sphere projection and evaluate the firm-level first-order conditions directly:
+checking $\max_i s_i\leq\eta(1-\cfloor/P)$ under a cost floor, checking that every $q_i$
+lies in $[\ell_\tau,u_\tau]$ under a cost band (with known costs, that
+$\max_i \phi_Q(q_i)\leq\tau$), or checking $(B+d)(\max_i q_i-\min_i q_i)\leq w$ under an
+unknown cost level. These firm-level inequalities use a single cross-section, the local
+demand slope, and the same cost restriction, and are sharper than the market-level
+bounds.
 
 \subsection{Testing Cournot across two dates} \label{sec:twodates}
 
-A single cross-section requires assumptions on the level or dispersion of costs. Because
-market-level data are often available at multiple dates, restrictions on how costs
-\emph{changed} between two dates $t=0,1$ can take the place of cross-sectional cost
-bounds. Suppose the same $n$ sellers are observed at both dates with marginal costs
-$a_{it}+dq_{it}$, where intercepts $a_{it}$ may vary arbitrarily across firms and dates,
-and conduct satisfies $P_t-a_{it}-dq_{it}=\lambda B_tq_{it}$, with $k_t=d+\lambda B_t$
-and average intercept $\bar a_t$. Subtracting the cross-firm average gives
-$a_{it}-\bar a_t=-k_t(q_{it}-Q_t/n)$, and summing squares links cost dispersion directly
+A single cross-section requires assumptions on the level or dispersion of costs. When
+market-level data are available at two dates $t=0,1$, restrictions on how costs changed
+can take the place of cross-sectional cost bounds. Suppose the same $n$
+sellers are observed at both dates with marginal costs $c_{it}+dq_{it}$, where intercepts
+$c_{it}$ may vary arbitrarily across firms and dates, and conduct satisfies
+$P_t-c_{it}-dq_{it}=\lambda B_tq_{it}$, with $k_t=d+\lambda B_t$ and average intercept
+$\bar c_t$. Subtracting the cross-firm average gives
+$c_{it}-\bar c_t=-k_t(q_{it}-Q_t/n)$, and summing squares links cost dispersion directly
 to the dispersion radius $R_t$:
 \begin{equation}
- \sum_i(a_{it}-\bar a_t)^2=k_t^2\,R_t^2 ,\qquad R_t=Q_t\sqrt{H_t-1/n}. \label{eq:dispersion}
+ \sum_i(c_{it}-\bar c_t)^2=k_t^2\,R_t^2 ,\qquad R_t=Q_t\sqrt{H_t-1/n}. \label{eq:dispersion}
 \end{equation}
 
 \begin{proposition}[Common cost changes and the dispersion of sales] \label{prop:policy}
@@ -147,7 +188,7 @@ Suppose the first-order conditions above hold at both dates with $k_0=k_1=k>0$. 
 every seller's cost intercept changes by the same amount between the two dates, then
 $R_1=R_0$. (ii) In general, the change in sellers' relative costs satisfies
 \begin{equation}
- \sqrt{\sum_i\big[(a_{i1}-\bar a_1)-(a_{i0}-\bar a_0)\big]^2}\;\geq\;k\,|R_1-R_0| .
+ \sqrt{\sum_i\big[(c_{i1}-\bar c_1)-(c_{i0}-\bar c_0)\big]^2}\;\geq\;k\,|R_1-R_0| .
  \label{eq:costchange}
 \end{equation}
 \end{proposition}
@@ -167,11 +208,11 @@ active at both dates.}
 
 A proportional cost shock, such as a common ad valorem tax or tariff at rate $t_t$, yields
 a parallel scaling rule: each seller receives $P_t/(1+t_t)$ per unit and satisfies
-$P_t-(1+t_t)a_i=B_tq_{it}$ under constant marginal costs.
+$P_t-(1+t_t)c_i=B_tq_{it}$ under constant marginal costs.
 
 \begin{corollary}[A common ad valorem tax] \label{cor:advalorem}
 Suppose marginal costs are constant, all sellers pay the same ad valorem tax, and
-$P_t-(1+t_t)a_i=Bq_{it}$ holds at both dates with the same costs $a_i$ and demand slope
+$P_t-(1+t_t)c_i=Bq_{it}$ holds at both dates with the same costs $c_i$ and demand slope
 $B$. Then centered sales scale with the tax factor, and
 \begin{equation}
  \frac{R_1}{R_0}=\frac{1+t_1}{1+t_0}. \label{eq:advalorem}
@@ -194,9 +235,8 @@ informative when cost shocks are large or vary across sellers by known amounts.
 Table \ref{tab:applications} surveys empirical settings in which the four suitability
 conditions of Section \ref{sec:practice} are most likely to hold, the version of the test
 suited to each, and the practical considerations that limit its reach. Beyond the
-experiment-based data and Kenyan maize markets examined in Sections
-\ref{sec:experiments} and \ref{sec:maize}, I leave applications in these settings to
-future work.
+experimental data and Kenyan maize markets examined in Sections \ref{sec:experiments} and
+\ref{sec:maize}, I leave applications in these settings to future work.
 
 \begin{landscape}
 \begin{table}[H]
@@ -210,9 +250,9 @@ future work.
 Setting & Why the model and data may fit & Practical limitations & Version \\
 \midrule
 Mineral and chemical commodities & Markets often feature few sellers of a nearly homogeneous good and demand that is inelastic within a year \citep{ShojaeddiniEtAl2025}. Exporter counts and HHIs by origin and product are published from customs records \citep{FernandesFreundPierola2016}. & Several minerals are by-products whose output follows a primary commodity rather than an independent quantity choice; short-run capacity is often fixed, exporters may be intermediaries or affiliates of a single group, and national releases cover only one origin. & Cost floor, subset of sellers (Appendix \ref{sec:subset}) \\ \addlinespace[6pt]
-Electricity, cement, and other energy-intensive goods & Cournot is a standard modeling benchmark in these industries \citep{BushnellMansurSaravia2008,Ryan2012,FowlieReguantRyan2016}, and fuel or engineering estimates can supply a credible cost floor or band. & Researchers in these industries frequently observe firm-level output, in which case the firm-level conditions apply directly and the HHI adds no further restriction; peak capacity constraints may also bind. & Cost floor and cost band \\ \addlinespace[6pt]
+Electricity, cement, and other energy-intensive goods & Cournot is a standard modeling benchmark in these industries \citep{BushnellMansurSaravia2008,Ryan2012,FowlieReguantRyan2016}, and fuel or engineering estimates can supply a credible cost floor or band. & Researchers in these industries frequently observe firm-level output, in which case the firm-level conditions apply directly and the HHI adds no further restriction; peak capacity constraints may also bind. & Cost floor, cost band, inverse bounds \\ \addlinespace[6pt]
 Local agricultural markets in developing countries & Small numbers of traders or mills trade a single crop as sellers or as buyers \citep{BergquistDinerstein2020}; Section \ref{sec:maize} applies the test to Kenyan maize markets. & Working-capital and storage constraints can generate unequal sales without unequal costs, demand facing an individual local market may be elastic, and seller HHIs are rarely collected independently of trader-level sales. & Cost dispersion; buyers \\ \addlinespace[6pt]
-Studies that infer markups from published concentration & The \citet{CowlingWaterson1976} identity is applied to published HHIs without firm-level shares \citep{Census2006}. The cost-floor condition checks whether the largest share implied by the HHI is itself feasible. & Published industry aggregates rarely correspond to homogeneous goods, the condition does not bind where demand is elastic, and some concentration releases cover only the largest firms. & Cost floor \\ \addlinespace[6pt]
+Studies that infer markups from published concentration & The \citet{CowlingWaterson1976} identity is applied to published HHIs without firm-level shares \citep{Census2006}. The cost-floor condition and inverse bounds check whether the implied shares and cost spread are feasible. & Published industry aggregates rarely correspond to homogeneous goods, the cost-floor condition does not bind where demand is elastic, and some concentration releases cover only the largest firms. & Cost floor; inverse bounds \\ \addlinespace[6pt]
 Trade in homogeneous commodities & Strategic trade models assume Cournot competition in an identical good \citep{BranderKrugman1983}, and tariff or tax changes enable two-date comparisons (Appendix \ref{sec:twodates}). & For most products, a single origin's exporters represent a small share of the world market, so the test rarely rejects; trade classifications also group goods that are not strictly identical. & Cost floor; two dates \\
 \bottomrule
 \end{tabular}
