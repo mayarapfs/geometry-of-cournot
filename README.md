@@ -20,7 +20,7 @@ https://youtu.be/-tK-OqOs3CA.
 | `code/` | Python programs behind every number, table and figure (`geometry.py` holds the calculations of Sections 2 to 4) |
 | `data/` | Only `data/README.md`: where to download each input. No data from other papers is redistributed here |
 | `results/` | Outputs of the programs, as cited in the paper |
-| `additional_analyses/inverse_bounds/` | Programs and results behind Section 8 (the test read backwards) |
+| `additional_analyses/inverse_bounds/` | Programs and results behind Section 8 (costs implied by Cournot) |
 | `lean/` | Lean 4 proofs: 80 theorems; `lean/VERIFICATION.md` maps each proposition to its theorems and lists what is not formalized |
 | `packages/` | `cournotsphere` (provisional name) in Python, R and Stata |
 

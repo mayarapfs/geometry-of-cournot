@@ -2,7 +2,7 @@
 
 `CournotGeometry/Basic.lean` (36 theorems), `CournotGeometry/Attainment.lean`
 (21 theorems), `CournotGeometry/Subset.lean` (3 theorems) and
-`CournotGeometry/InverseBounds.lean` (20 theorems, the test read backwards) formalize the paper's results. `VERIFICATION.md` maps each proposition to
+`CournotGeometry/InverseBounds.lean` (20 theorems, Section 8: costs implied by Cournot) formalize the paper's results. `VERIFICATION.md` maps each proposition to
 its theorems and says what is not formalized. All four files were compiled with Lean 4.36.0
 and Mathlib v4.36.0, most recently on December 5, 2026: no errors, no `sorry`, and every theorem depends
 only on the standard axioms `propext`, `Classical.choice`, `Quot.sound`

@@ -33,7 +33,7 @@ run_code() {
     else echo "Bergquist-Dinerstein package not found in data/: skipping 10, 11 (see data/README.md)"; fi
     if [ $lab = 1 ]; then $PY 04_figures.py > ../results/log_04_figures.txt; fi
   )
-  # Section 8 (the test read backwards): checks need no data; the tables need the maize market-weeks
+  # Section 8 (costs implied by Cournot): checks need no data; the tables need the maize market-weeks
   ( cd additional_analyses/inverse_bounds/code
     $PY 00_checks.py > /dev/null
     if [ -f ../../../data/maize/market_weeks.csv ]; then $PY 01_inverse_bounds.py > /dev/null
