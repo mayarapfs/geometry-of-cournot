@@ -1,12 +1,15 @@
+module
 /-
   Proposition on a subset of sellers: the tests applied to a subset of the sellers in a market,
   for example the exporters of one origin country selling on a world market.  The data are
   the subset's total sales `Qc`, its number of firms and its HHI (computed within the
   subset), together with the market's price `P`, total sales `Q`, and demand slope `B`.
 -/
-import CournotGeometry.Attainment
+public import CournotGeometry.Attainment
 
 open Finset BigOperators
+
+@[expose] public section
 
 namespace CournotGeometry
 

@@ -22,6 +22,7 @@
 \usepackage{alphalph}
 
 \onehalfspacing
+\setlength{\emergencystretch}{1em}
 \definecolor{darkblue}{rgb}{0,0,0.4}
 \hypersetup{colorlinks=true,linkcolor=darkblue,citecolor=darkblue,urlcolor=darkblue,
  pdfborder={0 0 0},pdfauthor={Mayara Felix},
@@ -44,24 +45,30 @@
 \newcommand{\cfloor}{\underline{c}}
 \newcommand{\lean}[1]{\texttt{#1}}
 
-\title{The Geometry of Cournot Competition\thanks{\scriptsize First draft: November 2021.
-Email: mayara.felix@yale.edu. I am thankful to Seth Blumberg and Arnaud Costinot for
-detailed feedback on the original 2021 manuscript (which studied labor market
-concentration in a two-sector small open economy), and to David Atkin, Dave Donaldson,
-Ben Olken, and participants at Princeton's International Economics Section lunch in 2022
-for helpful comments on that same idea. The step from two-dimensional results, which
-build geometric intuition but have limited empirical reach, to the $n$-dimensional
-results needed for empirical applications
-was made possible by iterative work with AI systems (OpenAI Codex, November 13--18, 2026;
-Claude Fable 5.2 and Claude Opus 5.5, Anthropic, November 22--25, 2026) and formal proof verification in
-Lean 4. Codex and Claude assisted with derivations, code,
-simulations, figures, formal verification, and drafting; this draft was revised for style,
-consistency, and clarity with Gemini (November 24--December 7, 2026). A Claude-generated video that accompanies the
-paper is available at \url{https://youtu.be/-tK-OqOs3CA}. The research prompts are recorded in Appendix
-\ref{app:prompts}, and the machine-checked Lean 4 proofs are listed in Appendix
-\ref{app:lean}. All errors are my own.}}
+% Version of December 14, 2026: Pellegrino comments (REVISION_NOTE_2026-12-13.md) and
+% Lean audit (REVISION_NOTE_2026-12-14.md). Earlier versions are in _superseded/.
+% Gemini's rewrite of December 14 checked and adopted; appendices reordered (evidence first,
+% proofs and Lean last before the prompts).
+
+\title{The Geometry of Cournot Competition\thanks{\scriptsize Email: mayara.felix@yale.edu. I thank Bruno Pellegrino and Diego Jim\'enez-Hern\'andez for detailed comments. I am
+also thankful to Seth Blumberg and Arnaud Costinot for detailed feedback on the original
+2021 manuscript (which studied labor market concentration in a two-sector small open
+economy), and to David Atkin, Dave Donaldson, Ben Olken, and participants at Princeton's
+International Economics Section lunch in 2022 for helpful comments on that same idea. The
+step from two-dimensional results, which build geometric intuition but have limited
+empirical reach, to the $n$-dimensional results needed for empirical applications was made
+possible by iterative work with AI systems and formal proof verification in Lean 4. OpenAI
+Codex (November 13--18, 2026) and Anthropic's Claude Fable 5.2 and Claude Opus 5.5
+(November 22--December 14, 2026) assisted with derivations, code, simulations, figures,
+formal verification, and drafting; Duet assisted with the December 2026 revision; Gemini
+assisted with style, consistency, and clarity (November 24--December 14, 2026); and OpenAI
+Astra checked the Lean statements against the English proofs (December 13, 2026). All 90
+theorems listed in Appendices \ref{app:proofs} and \ref{app:lean} are machine-verified in
+Lean 4. A Claude-generated video that accompanies the paper is available at
+\url{https://youtu.be/-tK-OqOs3CA}, and the research prompts are recorded in Appendix
+\ref{app:prompts}. All errors are my own.}}
 \author{Mayara Felix\\[5.78pt]\textit{Yale University and NBER}}
-\date{\vspace{5.8pt}December 8, 2026}
+\date{\vspace{5.8pt}December 14, 2026}
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -77,17 +84,15 @@ confine the unobserved share vector to a high-dimensional sphere centered at equ
 shares, fixing sales inequality without identifying individual firms. Under Cournot,
 bounds on marginal costs translate into bounds on every firm's share; whenever no point
 on the HHI sphere satisfies those bounds, the data reject Cournot jointly with the
-maintained demand and cost assumptions. In experimental data, adding the HHI raises
-detection of firm-level failures from 72\% to 91\% (with zero false rejections by
-construction). In Kenyan maize markets, given estimated demand slopes and assuming
-traders' marginal costs differ by at most 15\% of price, the screen rejects Cournot in
-46\% of market-weeks, against none without the HHI. The same geometry also answers a
-different question: what does assuming Cournot require of firms' costs? With constant
-marginal costs, it gives in closed form the smallest difference in marginal costs across
-firms that is consistent with Cournot, given the number of firms, the HHI, and the demand
-elasticity. Adding a range for the average markup then indicates whether conduct is more
-or less competitive than Cournot. While the HHI alone is not evidence of market power, combined with
-demand and cost bounds it can rule out Cournot without releasing individual firms' sales.
+maintained demand and cost assumptions. In Kenyan maize markets, given estimated demand
+slopes and assuming traders' marginal costs differ by at most 15\% of price, the screen
+rejects Cournot in 46\% of market-weeks, against none without the HHI. Under constant marginal costs, the same geometry also gives in closed form the smallest
+cross-firm cost difference that Cournot requires, given the number of firms, the HHI, and
+the demand elasticity. Pairing a cost-difference bound with a range for the average
+markup can then indicate whether conduct is more or less competitive than Cournot. While the HHI alone does not measure market power,
+combining it with demand and cost bounds can rule out Cournot---the conduct typically
+assumed by concentration-based merger screens and markup calibrations---without releasing
+individual firms' sales.
 \end{abstract}
 \end{singlespace}
 \vspace{0.4cm}
@@ -105,14 +110,12 @@ demand and cost bounds it can rule out Cournot without releasing individual firm
 \input{sections/03_cournot}
 \input{sections/04_approximate}
 \input{sections/09_practice}
-\input{sections/07_experiments}
 \input{sections/08_maize}
 \input{sections/05_inverse}
-\input{sections/06_simulations}
 \input{sections/10_conclusion}
 
 \bibliographystyle{aea}
-\bibliography{geometry_of_cournot,inverse_refs}
+\bibliography{geometry_of_cournot,inverse_refs,pellegrino_refs}
 
 \clearpage
 \appendix
@@ -121,12 +124,13 @@ demand and cost bounds it can rule out Cournot without releasing individual firm
 \counterwithin{figure}{section}
 \renewcommand{\thetable}{\thesection.\arabic{table}}
 \renewcommand{\thefigure}{\thesection.\arabic{figure}}
-\input{sections/A_proofs}
-\input{sections/B_lean}
-\input{sections/C_data}
-\input{sections/F_extensions}
+\input{sections/07_experiments}
 \input{sections/H_simulations}
 \input{sections/G_additional}
+\input{sections/C_data}
+\input{sections/F_extensions}
+\input{sections/A_proofs}
+\input{sections/B_lean}
 \input{sections/D_prompts}
 
 \end{document}

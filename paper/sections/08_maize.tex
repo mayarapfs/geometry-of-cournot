@@ -1,8 +1,8 @@
 \section{Application to maize markets in Kenya} \label{sec:maize}
 
-Experimental data provide known demand and costs, but experimental subjects are not
-firms. In this section I apply the test to actual markets in a developing country, with
-few sellers and no cost records. \citet{BergquistDinerstein2020} study maize traders in
+To evaluate how much is lost by observing market-level aggregates rather than individual
+sellers' quantities, I apply the test to field data from markets with few sellers and no
+cost records. \citet{BergquistDinerstein2020} study maize traders in
 60 open-air markets in western Kenya, running randomized experiments that shift traders'
 costs and consumers' prices to estimate demand and conduct; they reject Cournot and
 conclude that traders behave in a way consistent with joint profit maximization. Because
@@ -55,9 +55,9 @@ If marginal costs differ by at most 15\% of price, no two shares can differ by m
 $2.5\times15\%=37.5$ percentage points. Panel (a) shows two divisions with this HHI. In
 the first, the largest and smallest traders are 49 percentage points apart, requiring a
 cost difference of 19.6\% of price under Cournot. Market-level data do not reveal which
-division occurred, so the test evaluates the one with the smallest widest gap consistent
-with the HHI: two traders tied at the top and two at the bottom, 38.9 points apart,
-requiring a cost difference of 15.6\%. Because this division exceeds the 15\% bound,
+division occurred, so the test evaluates the one with the smallest spread between the
+largest and smallest trader consistent with the HHI: two traders tied at the top and two
+at the bottom, 38.9 points apart, requiring a cost difference of 15.6\%. Because this division exceeds the 15\% bound,
 Cournot is rejected. Panel (b) shows the same comparison in the tetrahedron of Figure
 \ref{fig:tetrahedron}. Divisions with this HHI form a sphere around equal shares, while
 divisions in which no two shares differ by more than 37.5 points form a solid bounded by
@@ -110,9 +110,8 @@ price (the size of the larger subsidy in the authors' experiment), market-level 
 reject Cournot in 275 of 592 market-weeks (46\%), recovering 84.1\% of the 327 rejections
 obtained with traders' sales. At a 10\% bound, market-level data reject in 370
 market-weeks, and at a 25\% bound, in 156. Without the HHI, the test rejects Cournot in
-zero market-weeks at every bound: because equal sales are always feasible given price,
-total sales, and the number of traders and require zero cost dispersion, every rejection
-from market-level data comes from the HHI.
+zero market-weeks at every bound: because equal sales are always feasible given $(P,Q,n)$
+and require zero cost dispersion, every market-level rejection comes from the HHI.
 
 \begin{table}[t]
 \caption{Market-weeks in which Cournot is rejected} \label{tab:maize}
@@ -188,3 +187,14 @@ median standard deviation of traders' average prices is around 4\% of price), an
 traders not monitored by enumerators would cause the HHI to overstate
 concentration.\footnote{Each enumerator monitored between one and four traders, and the
 592 market-week observations are clustered within 59 markets.}
+
+Additional evidence from three published quantity-competition experiments
+\citep{HuckNormannOechssler2004,ApesteguiaHuckOechsslerWeidenholzer2010,HuckNormannOechssler2002},
+where demand, costs, and every firm's quantity are known, is reported in Appendix
+\ref{app:experiments}. Evaluating the cost-band version of Section \ref{sec:approx}
+across 1,740 market-round outcomes confirms the same pattern: adding the HHI to price and
+total sales raises detection of firm-level failures from 72\% to 91\% with zero false
+rejections by construction, cuts inconclusive outcomes from 650 to 170, and determines
+the direction of failure in almost all rejected outcomes. Appendix \ref{app:simulations}
+complements these empirical benchmarks with simulations under measurement error, HHI
+rounding, and quantity reassignments across heterogeneous-cost firms.

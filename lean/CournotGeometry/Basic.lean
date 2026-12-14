@@ -1,3 +1,4 @@
+module
 /-
   The Geometry of Cournot Competition — machine-checked proofs.
 
@@ -5,9 +6,22 @@
   `q i` is firm i's quantity, `s i` its share, `Q = ∑ q i` total sales and
   `H = ∑ s i ^ 2` the Herfindahl-Hirschman index.
 -/
-import Mathlib
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
 
 open Finset
+
+@[expose] public section
 
 namespace CournotGeometry
 

@@ -36,22 +36,6 @@ that is consistent with Cournot. Cournot is rejected if costs are known to diffe
 A rejection of this kind has no direction. This is the version used for the Kenyan maize
 markets in the paper.
 
-## Buyers
-
-The same functions apply to buyers that compete in quantities for a homogeneous good
-(Section 4.4 of the paper). Use the buyers' shares of purchases for the HHI, total
-purchases for the quantity, and the slope of inverse supply for the slope. With `W` the
-price of the good and buyers' marginal values between `v_low` and `v_high`:
-
-- **Band test:** enter `price = v_high`, `cost_low = W`, `cost_high = W + (v_high - v_low)`,
-  and `slope =` the slope of supply. A failure labelled "less competitive" means that at
-  every division some buyer would gain by buying more, as when buyers hold down the
-  price they pay; "more competitive" means some buyer would gain by buying less.
-- **Smallest difference in marginal values:** `min_cost_gap` with the slope of supply.
-- **Ceiling on marginal value:** Cournot is rejected if `smallest_largest_share(hhi)`
-  exceeds `elasticity_of_supply * (v_high / W - 1)`. `floor_test` is written for sellers
-  and does not take these inputs directly.
-
 ## Status
 
 `test_cases.csv` holds 300 markets with the Python results. The Python package passes its

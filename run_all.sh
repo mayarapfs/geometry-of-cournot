@@ -13,9 +13,8 @@ PY="${PYTHON:-python3}"
 have() { for f in "$@"; do [ -f "data/$f" ] || return 1; done; }
 run_code() {
   mkdir -p results paper/figures data/maize
-  local lab=1 wits=1 maize=1
+  local lab=1 maize=1
   have hno2004_data_two_are_few.tab ahow2010_data.dta hno2002_data.xlsx || lab=0
-  have india_phosphate_wits_annual.csv india_phosphate_wits_historical_2006_2009.csv || wits=0
   have "Berquist and Dinerstein (2020)/temp/trader_analysis_data_trim.csv" || maize=0
   ( cd code
     $PY 03_simulations.py > ../results/log_03_simulations.txt
@@ -25,15 +24,13 @@ run_code() {
       $PY 01_experiments.py      > ../results/log_01_experiments.txt
       $PY 06_checks.py           > ../results/log_06_checks.txt
     else echo "Experimental data not found in data/: skipping 01, 04, 06 (see data/README.md)"; fi
-    if [ $wits = 1 ]; then $PY 07_policy.py > ../results/log_07_policy.txt
-    else echo "WITS extracts not found in data/: skipping 07 (see data/README.md)"; fi
     if [ $maize = 1 ]; then
       $PY 10_maize.py            > ../results/log_10_maize.txt
       $PY 11_maize_robustness.py > ../results/log_11_maize_robustness.txt
     else echo "Bergquist-Dinerstein package not found in data/: skipping 10, 11 (see data/README.md)"; fi
     if [ $lab = 1 ]; then $PY 04_figures.py > ../results/log_04_figures.txt; fi
   )
-  # Section 8 (costs implied by Cournot): checks need no data; the tables need the maize market-weeks
+  # Section 7 (costs implied by Cournot): checks need no data; the tables need the maize market-weeks
   ( cd additional_analyses/inverse_bounds/code
     $PY 00_checks.py > /dev/null
     if [ -f ../../../data/maize/market_weeks.csv ]; then $PY 01_inverse_bounds.py > /dev/null

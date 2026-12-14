@@ -1,118 +1,130 @@
-# What is machine-checked, and what is not
+# The Geometry of Cournot Competition • verification record
 
-80 theorems in four files, compiled with Lean 4.36.0 and Mathlib v4.36.0. No `sorry`; every
-theorem depends only on `propext`, `Classical.choice` and `Quot.sound` (see
-`axioms_report.txt`, produced by `./check_axioms.sh`).
+December 13, 2026 • Master manuscript `paper/geometry_of_cournot_2026-12-13.tex`
 
-- `CournotGeometry/Basic.lean` (36 theorems, November 22-23, 2026): the identities and
-  inequalities behind each proposition.
-- `CournotGeometry/Attainment.lean` (21 theorems, November 24 and December 2, 2026): the bounds are
-  attained, the converse directions, the zero-price region and the shutdown case, the
-  direction of a failure, the test with an unknown level of costs, buyers, and the
-  ad valorem first-order condition.
-- `CournotGeometry/Subset.lean` (3 theorems, November 24 and December 2, 2026): the cost-floor and
-  cost-dispersion conditions for a subset of the sellers in a market.
-- `CournotGeometry/InverseBounds.lean` (20 theorems, December 5, 2026): the test read
-  backwards (Section `sec:inverse`): the HHI ceiling for shares within a spread, its
-  attainment, the smallest band of marginal costs under Cournot, the conduct plane, and the
-  accounting markup identities.
+The fresh build checks 90 named theorems. The original 80 declarations and proof bodies match the working Dropbox snapshot after ignoring comments and whitespace. Four more proofs come from the handoff. Six additional proofs appear in Applications.lean. The script regenerates Axioms.lean and axioms_report.txt. It rejects unknown axioms, duplicate names, missing outputs and unexpected output. The line numbers below refer to this release.
 
-Proposition numbers are those of the draft of November 23, 2026; Proposition `prop:inverse`
-was added on December 5, 2026.
+## Scope of the results
 
-| Result in the paper | Lean theorems | Still not formalized |
-|---|---|---|
-| Prop. `prop:sphere` (HHI is a radius) | `hhi_radius`, `sum_sq_centered`, `hhi_ge_inv_card` | none |
-| Prop. `prop:support` (boundary and support) | `hhi_support`; **new** `boundary_attained` | none |
-| Lemma `lem:capped` (capped sums) | `capped_sum`, `extremal_attains` | none |
-| Prop. `prop:largest` (largest share) | `exists_share_ge_hhi`, `exists_share_ge_closed_form`, `share_le_upper`, `share_le_upper_sqrt`; **new** `smin_solves`, `smin_range`, `smin_attained`, `smax_attained` (December 2: the upper bound is attained with nonnegative shares), `quantity_range_attained` | the equality case of s_min(H) >= H (equality iff 1/H is an integer); checked numerically |
-| Prop. `prop:cap` (cap on shares) | `hhi_le_of_cap`, `exists_share_gt_cap`, `extremal_attains` | none |
-| Prop. `prop:nocost` (no cost information) | `rationalize_any` | none |
-| Prop. `prop:test` (cost-floor test) | `cournot_share_cap`, `cournot_markup_bound`, `cournot_cost_floor_test`, `cost_floor_sufficient`; **new** `cost_floor_converse`, `cournot_cost_floor_smin` (December 2: necessity in the form stated in the paper) | none |
-| Prop. `prop:gains` (deviation gains) | `gain_le`, `gain_eq`, `sum_gains_identity`; **new** `best_response_trunc`, `shutdown_best_response`, `shutdown_gain` | the capacity `K` is assumed not to bind, as in the text |
-| Direction of a failure (Section 4.2) | **new** `deviation_direction`, `conduct_direction` | none (the classification itself applies Prop. `prop:lower` to one-sided intervals) |
-| Prop. `prop:lower` (lower bound on the gain) | `box_total`, `box_sum_sq`, `sum_sq_ge`, `box_intermediate`, `extremal_attains` | convexity of the gain in own quantity outside the region of Prop. `prop:gains` (used to say that the admissible quantities form an interval) |
-| Prop. `prop:upper` (upper bound on the gain) | `quantity_range`, `convex_le_max_endpoints`; **new** `quantity_range_attained` | none beyond the convexity item above |
-| Prop. `prop:permute` (reassignment) | `permute_invariant` | the statement about distributions |
-| Prop. `prop:policy` (common cost changes) | `dispersion_identity`, `required_cost_change`, `required_cost_change_general` | none |
-| Cor. `cor:advalorem` (ad valorem tax) | `centered_foc`, `ad_valorem_scaling`; **new** `advalorem_foc_optimal` | none |
-| Prop. `prop:range` (costs at an unknown level) | `range_dispersion_bound`, `cournot_cost_range`; **new** `cournot_cost_range_hhi`, `quantities_in_interval`, `interval_rationalized`, `two_point_dispersion`; **new December 5** `sumsq_ceiling` (only the positions l = Q/n - kW/n and the interval with its bottom at zero need to be checked, for nonnegative quantities) | quantities are not required to be nonnegative in `interval_rationalized` |
-| Prop. `prop:inverse` (smallest cost difference; December 5) | **new** `sumsq_ceiling`, `hhi_ceiling`, `hhi_ceiling_spread` (the ceiling H-bar(n, delta)); `range_dispersion_sharp`, `hhi_spread_sharp`, `int_mul_sub_le_half` (the bound with floor(n/2) ceil(n/2)); `two_point_attains`, `zero_floor_attains` (the ceiling is attained); `cournot_min_cost_range`, `cournot_cost_gap` (under Cournot) | solving the ceiling for delta to get the closed form Delta(n, H) (monotonicity step); checked numerically in `additional_analyses/inverse_bounds/code/00_checks.py` |
-| Conduct plane and accounting markups (Section `sec:inverse`) | **new** `conduct_cost_gap_cv`, `conduct_cost_gap_pw`, `conduct_lerner_cv`, `conduct_lerner_pw`, `accounting_lerner`, `accounting_lerner_weighted`, `accounting_band` | none |
-| Prop. `prop:subset` (a subset of sellers) | **new** `subset_cost_floor`, `subset_cost_range` | the exact interval characterization for the subset (same step as in Prop. `prop:range`); the remark that binding capacity leaves the cost-floor condition valid is argued in the text only |
-| Buyers (Section 4.4) | **new** `buyer_payoff`, `buyer_gain_le` | none (the rest is the sellers' results under a change of notation) |
-| Two firms (Section 2) | `two_firms_identified` | none |
+- **Costs and equilibrium.** Propositions 6, 10 and 11 distinguish necessity, first-order rationalization and global best responses. Under truncated demand an unrestricted negative intercept can make producing at zero price profitable. For example, take P(Q)=max(3−Q,0), Q=2.5, H=1/2, n=2, d=0.25 and K=10. The first-order conditions require intercepts −1.0625. Both firms sell 1.25 and earn 1.7578125, but a deviation to 4.25 earns 2.2578125. This is a counterexample to the unrestricted equilibrium converse, even when capacity is slack. The revised statement concerns the equalities.
+- **Sharpness.** For positive spread, the ceiling, feasible candidate formulas and interpolation are checked. The equivalence explicitly assumes a feasible candidate attaining a bound on both families. The manuscript selects the maximum and inverts it. The zero-spread theorem treats the lower endpoint without dividing by the spread.
+- **Boundary conditions.** Pairwise identities apply to firms satisfying equalities. The inactive proxy is an existence construction. The buyer bound becomes exact for a feasible unconstrained optimizer. Tax scaling is multiplicative and permits zero baseline dispersion.
+- **What remains analytic.** Selection and inversion of the ceiling, floor-index substitutions and edge constructions, the reciprocal-integer equality criterion, convexity of the full gain function, assembly of the gain extrema, constrained endpoint feasibility, disclosure projection, the distributional reassignment argument, and economic conditions guaranteeing global optimality. The appendix distinguishes these steps from numerical checks. No empirical program was rerun as part of the proof build.
 
-## How the unformalized statements are checked
+## Theorem map
 
-Numerically, in `code/06_checks.py` (distribution of a share against simulation; attainment
-of the bounds by brute force), in the assertions inside `code/01_experiments.py` and
-`code/10_maize.py` (no market that passes with firm-level data is ever rejected with
-market-level data, and none that fails is certified), in
-`packages/python/tests/test_core.py` (the exact smallest cost gap against brute force), and
-in `additional_analyses/inverse_bounds/code/00_checks.py` (the closed form Delta(n, H) against
-the paper's search over interval positions and against random share vectors).
-These are tests on examples, not proofs.
+### Basic.lean · 36
 
-## What a reader should and should not conclude
+| Line | Theorem | Scope in the manuscript |
+|---:|---|---|
+| 33 | `sum_sq_centered` | Centered second moment, with positive firm count. |
+| 48 | `hhi_radius` | Exact HHI decomposition. |
+| 55 | `hhi_ge_inv_card` | Lower HHI bound from unit sum. |
+| 63 | `hhi_support` | Cauchy bound on any supporting set. Apply to positive shares. |
+| 79 | `exists_share_ge_hhi` | Witness for max share ≥ H. |
+| 92 | `share_le_upper` | Squared upper bound on each share. |
+| 113 | `share_le_upper_sqrt` | Explicit upper bound. |
+| 129 | `capped_sum` | Capped inequality for every integer, including negative m. |
+| 156 | `hhi_le_of_cap` | Cap bound for any integer. Choose the floor in prose. |
+| 170 | `exists_share_gt_cap` | Contrapositive witness for cap violation. |
+| 180 | `box_sum_sq` | Shifted square bound, algebraically equivalent to the box expression. |
+| 203 | `rationalize_any` | Set d=0. Substitution only, as in the proposition. |
+| 210 | `cournot_share_cap` | Quantity cap under all-firm FOCs. Divide by BQ. |
+| 217 | `cournot_markup_bound` | Weighted necessary inequality from equality FOCs. |
+| 227 | `cournot_cost_floor_test` | Cap inequality for normalized quantities. Requires all-firm FOCs. |
+| 242 | `cost_floor_sufficient` | Constructs costs for given capped quantities. |
+| 254 | `gain_le` | Quadratic upper bound for untruncated profit. |
+| 263 | `gain_eq` | Quadratic equality at the unconstrained optimizer. |
+| 274 | `sum_gains_identity` | Sum of squared residuals. Substitute a=P−c and k=B+d, then divide. |
+| 288 | `box_total` | Necessary total in the box. |
+| 296 | `sum_sq_ge` | Lower second moment at fixed total. |
+| 306 | `box_intermediate` | Existence of every intermediate second moment in the same box. |
+| 363 | `quantity_range` | Squared version of the quantity range. |
+| 396 | `convex_le_max_endpoints` | Requires convexity as a hypothesis. |
+| 405 | `permute_invariant` | Preserves total and second moment. No probability statement. |
+| 411 | `dispersion_identity` | Squared dispersion identity conditional on common-slope FOCs. |
+| 431 | `required_cost_change` | Reverse triangle inequality in a normed space. Use Euclidean norm. |
+| 442 | `exists_share_ge_closed_form` | Lower witness for any admissible j. The floor selection is external. |
+| 479 | `extremal_sum` | Summation helper for the cap construction. |
+| 503 | `extremal_attains` | Feasible unshifted extremizer for m&lt;n. Shift and handle m=n separately. |
+| 519 | `two_firms_identified` | Identification up to swapping, given both moments. |
+| 534 | `centered_foc` | Centered identity with multiplier m=1+t. |
+| 553 | `ad_valorem_scaling` | The cross-multiplied coordinate rule feeds tax_radius_scaling. |
+| 571 | `required_cost_change_general` | Reverse triangle inequality with different nonnegative slopes. |
+| 581 | `range_dispersion_bound` | Midpoint bound on centered squares. |
+| 616 | `cournot_cost_range` | Squared cost-band inequality under all-firm FOCs. |
 
-Lean checks that each theorem, as stated in the `.lean` files, follows from its
-hypotheses. It does not check that the statements are the right formalization of the
-paper's prose, that the paper's assumptions (linear demand at the observed point, the cost
-function) fit a given market, or anything about the data and the code. The table above is
-the place to compare each formal statement with the paper.
+### Attainment.lean · 21
 
-## In the paper
+| Line | Theorem | Scope in the manuscript |
+|---:|---|---|
+| 22 | `smin_solves` | Quadratic identity for the lower endpoint. |
+| 36 | `smin_range` | Bounds on the remainder, equivalent to the displayed range for positive j. |
+| 64 | `smin_attained` | Requires j&lt;n. At H=1/n take j=n−1 in the weak hypotheses. |
+| 90 | `boundary_attained` | Requires j+2≤n. Covers n≥3 with an appropriate j. The n=2 case needs (1,0). |
+| 103 | `cost_floor_converse` | Constructs quantities and FOC costs. Use j=n−1 at equality. No optimization claim. |
+| 132 | `oneLarge_sum` | Summation helper for one exceptional firm. |
+| 146 | `quantity_range_attained` | Signed R gives both constructions. The theorem omits membership in [0,K]. |
+| 180 | `smax_attained` | Upper share attainment including nonnegativity for n=m+1≥2. |
+| 225 | `profitTrunc_eq` | Truncated and linear profits coincide at nonnegative raw price. |
+| 234 | `best_response_trunc` | Global optimum over y≥0. Only weak price positivity follows. |
+| 266 | `shutdown_best_response` | Zero is optimal when the numerator is nonpositive. |
+| 281 | `shutdown_gain` | Linear-price identity. Substitute observed truncated price separately if raw price is negative. |
+| 290 | `deviation_direction` | Unconstrained change in output, before clipping. |
+| 300 | `conduct_direction` | Sign equivalences conditional on positive output and the conduct FOC. |
+| 326 | `quantities_in_interval` | Maps a cost band into an interval. Its lower endpoint can be negative. |
+| 337 | `interval_rationalized` | Constructs real intercepts satisfying FOCs. No sign or optimality guarantee. |
+| 350 | `cournot_cost_range_hhi` | Exact displayed necessary inequality under all-firm FOCs. |
+| 376 | `two_point_dispersion` | Dispersion identity for two levels. Specialize to an even split. |
+| 407 | `buyer_payoff` | Exact payoff identity for affine inverse supply. |
+| 414 | `buyer_gain_le` | Upper bound for every deviation under affine inverse supply. See buyer_gain_attained. |
+| 431 | `advalorem_foc_optimal` | FOC implies optimality for untruncated affine demand and positive tax factor. |
 
-Appendix B of the paper has the same lists: Tables "Results verified in Lean" and "Results
-of Section `sec:inverse` verified in Lean", and Table "Statements not verified in Lean", the
-latter with the way each statement is checked. Two numerical checks
-were added to `code/06_checks.py` on November 24, 2026 for that table: convexity of the
-deviation gain in own quantity, and the equality case of the smallest largest share.
+### Subset.lean · 3
 
-## Check of December 2, 2026
+| Line | Theorem | Scope in the manuscript |
+|---:|---|---|
+| 23 | `subset_cost_floor` | Subset quantity bound before division by market Q. |
+| 47 | `subset_cost_range` | Subset inequality only. Exact interval equivalence requires further argument. |
+| 60 | `cournot_cost_floor_smin` | Full-market normalized floor inequality under all-firm FOCs. |
 
-All three files were rebuilt from source against Mathlib v4.36.0 and `check_axioms.sh` was
-run again: 60 theorems, no `sorry`, standard axioms only. Each Lean statement was read
-against the proposition it supports in the current draft. Findings:
+### InverseBounds.lean · 24
 
-- Proposition numbers in four Lean comments were out of date after the paper was
-  reorganized (the converse of the cost-floor test belongs to Proposition 6). Comments
-  corrected; results outside Propositions 1 to 10 are now cited by label, not number, so
-  later reordering does not make them stale. No statement changed.
-- Proposition 3 claims the upper bound on the largest share is attained on the simplex.
-  `quantity_range_attained` gave the division but did not assert nonnegative shares.
-  `smax_attained` now does, for `1/n ≤ H ≤ 1`.
-- Proposition 6 states necessity as `smin(H) ≤ η(1 − c/P)`. Lean had it in two equivalent
-  forms (`cournot_cost_floor_test`, and `subset_cost_floor` with the subset equal to all
-  sellers). `cournot_cost_floor_smin` now states it directly.
-- The attainment theorems `smin_attained` and `cost_floor_converse` require `j < n`. When
-  `H = 1/n` exactly the paper's `j = ⌊1/H⌋` equals `n`; the theorems apply with `j = n − 1`,
-  at which the closed form takes the same value `1/n`. More generally, at `H = 1/j` the
-  closed form is the same at `j` and `j − 1`.
-- Two sanity checks of the toolchain: a false strengthening of `cournot_cost_range_hhi`
-  (constant 3 in place of 2) is rejected by Lean, and `exists_share_ge_closed_form`
-  instantiates correctly at three firms and `H = 0.38`.
-- An independent replay of the compiled files with `leanchecker` could not be completed
-  on this machine (it ran out of memory loading Mathlib).
+| Line | Theorem | Scope in the manuscript |
+|---:|---|---|
+| 42 | `int_mul_sub_le_half` | Integer maximum attained at floor(n/2). |
+| 68 | `chord_core` | Chord inequality for the quadratic between transitions. |
+| 85 | `centered_from_floor` | Translation identity for centered dispersion. |
+| 101 | `floor_box_bound` | Shifted box bound with integer m. |
+| 116 | `range_dispersion_sharp` | Positive width and a supplied integer upper bound K. |
+| 170 | `hhi_spread_sharp` | Sharp coefficient for positive spread without imposing nonnegativity. |
+| 195 | `sumsq_ceiling` | Upper bound given domination of both candidate families, W>0. |
+| 325 | `hhi_ceiling` | Unit-sum specialization for a supplied interval, δ>0. |
+| 336 | `hhi_ceiling_spread` | Derives the interval from pairwise differences, δ>0. |
+| 355 | `two_point_attains` | Moment identities for the proposed shares. See two_point_feasible for the feasibility restrictions. |
+| 384 | `zero_floor_attains` | Full zero-floor construction for m&lt;n under the floor inequalities. |
+| 395 | `two_point_feasible` | Adds nonnegativity and all pairwise spread inequalities to the two-level moments under kδ≤1 and δ≥0. |
+| 415 | `hhi_intermediate_spread` | From any feasible allocation, realizes every H between 1/n and its HHI inside the same spread bound. Uses the interval starting at the minimum share. |
+| 435 | `hhi_feasible_iff_of_ceiling_witness` | For δ>0, given a feasible maximizer and a ceiling dominating both candidate families, H is feasible iff H≤B for H≥1/n. Selection of the maximizing branch is analytic. |
+| 456 | `cournot_foc_cost_band_witness` | Assigns real costs satisfying the equalities with all ordered cost gaps ≤ρP. Does not impose a cost floor or global optimality. |
+| 475 | `cournot_min_cost_range` | Ceiling necessity for positive band width given FOCs and candidate bounds. See foc_band_iff_spread for the fixed-share converse. |
+| 515 | `cournot_cost_gap` | Pairwise normalized gap under FOC equality for both firms. |
+| 529 | `conduct_cost_gap_cv` | Pairwise scaling conditional on the lower conduct branch. |
+| 540 | `conduct_cost_gap_pw` | Pairwise scaling conditional on the upper conduct branch. |
+| 549 | `conduct_lerner_cv` | Weighted Lerner identity from normalized lower-branch FOCs. |
+| 558 | `conduct_lerner_pw` | Weighted Lerner identity from upper-branch FOCs and unit sum. |
+| 571 | `accounting_lerner` | Firm identity given γ times AVC and nonzero price. |
+| 577 | `accounting_lerner_weighted` | Weighted algebra for arbitrary unit-sum weights. See accounting_totals for the revenue cancellation. |
+| 586 | `accounting_band` | Band with nonnegative lower elasticity and nonnegative minimum variable share. |
 
-## Check of December 5, 2026
+### Applications.lean · 6
 
-`CournotGeometry/InverseBounds.lean` added (20 theorems), and the "positions" step of
-Proposition `prop:range`, previously checked numerically only, is now `sumsq_ceiling`.
-All four files were compiled against Mathlib v4.36.0: 80 theorems, no `sorry`, standard
-axioms only (`axioms_report.txt`). The precompiled Mathlib download was not reachable from
-the machine used, so for this check `import Mathlib` was replaced by the Mathlib modules the
-proofs use (real square roots, floors, convexity, normed spaces, the big-operator order
-lemmas, and `Mathlib.Tactic`), which avoids compiling all of Mathlib. The files in this
-folder are unchanged and still `import Mathlib`; running `./check_axioms.sh` after
-`lake exe cache get` repeats the check with the full import.
+| Line | Theorem | Scope in the manuscript |
+|---:|---|---|
+| 12 | `zero_spread_hhi` | Unit sum and zero spread imply every share equals 1/n and HHI equals 1/n. Uniform shares give the converse directly. |
+| 34 | `foc_band_iff_spread` | For P,η positive and fixed shares, existence of unrestricted FOC costs with ordered gaps ≤ρP is equivalent to all share gaps ≤ηρ. Includes ρ=0. |
+| 48 | `inactive_band_proxy` | Given a positive-output firm, positive slope, active equalities, shutdown inequalities and a cost band, produces equality proxies in the same band preserving all active intercepts. |
+| 67 | `tax_radius_scaling` | Derives the cross-multiplied radius law from the coordinate identity and nonnegative Euclidean radii. Allows zero radii. |
+| 77 | `accounting_totals` | Aggregates firm margins using positive firm revenues and common elasticity. The economic relation between marginal and average cost is assumed. |
+| 94 | `buyer_gain_attained` | Given the affine-supply optimizer inside [0,K], a feasible deviation achieves the upper bound. Strict concavity gives necessity on paper. |
 
-## Check of December 7, 2026
-
-The four files were built again from scratch with Lean 4.36.0 and `./check_axioms.sh` was
-run again: 80 theorems, no `sorry`, standard axioms only; the axioms report is identical to
-the one of December 5. The statements in `InverseBounds.lean` were read against Section 8
-of the paper. The closed form for the smallest spread (the inversion of the ceiling, which
-is not formalized) was also checked against a constrained numerical minimization for three
-to six firms, with no difference above 1e-12.

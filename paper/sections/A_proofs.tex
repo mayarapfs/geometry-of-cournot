@@ -1,7 +1,6 @@
 \section{Proofs} \label{app:proofs}
 
-Throughout, $\sum_i$ denotes a sum over the $n$ firms. Statements marked [L] are
-machine-checked in Lean 4; Appendix \ref{app:lean} gives the exact correspondence.
+Throughout, $\sum_i$ denotes a sum over the $n$ firms. An [L] marker identifies the specific identity, inequality, or construction checked in Lean 4, not every implication in the surrounding argument; Appendix \ref{app:lean} gives the exact correspondence.
 
 \paragraph{Proof of Proposition \ref{prop:sphere}.}
 Decompose $s=u+(s-u)$. Because $\sum_i(s_i-1/n)=0$, the vectors $u$ and $s-u$ are
@@ -15,7 +14,7 @@ $1=(\sum_i s_i)^2\leq k\sum_i s_i^2=kH$ [L], so at least $1/H$ firms have positi
 If any share is zero, then $k\leq n-1$ and $H\geq1/(n-1)$; hence $H<1/(n-1)$ guarantees
 all shares are positive. Conversely, allocations with one zero share and the remaining
 $n-1$ firms splitting the market attain every $H\in[1/(n-1),1]$ by continuity along the
-segment from $n-1$ equal shares to monopoly.
+segment from $n-1$ equal shares to monopoly. For the finite construction when $n\geq3$, take $j=\min\{\lfloor1/H\rfloor,n-2\}$; for $n=2$ the only boundary HHI is $1$ and $(1,0)$ suffices.
 
 \begin{lemma}[Capped sums] \label{lem:capped}
 Let $x_1,\ldots,x_n\in[0,b]$ with $\sum_i x_i=T$. For every integer $m$,
@@ -23,7 +22,7 @@ Let $x_1,\ldots,x_n\in[0,b]$ with $\sum_i x_i=T$. For every integer $m$,
  \sum_i x_i(b-x_i)\;\geq\;(T-mb)\big((m+1)b-T\big). \label{eq:capped}
 \end{equation}
 Equivalently, $\sum_i x_i^2\leq mb^2+(T-mb)^2$ for every integer $m$, and in particular
-for $m=\lfloor T/b\rfloor$.
+for $m=\lfloor T/b\rfloor$ when $b>0$. If $b=0$, all entries and $T$ are zero.
 \end{lemma}
 
 \begin{proof}
@@ -41,7 +40,7 @@ Finally, $\sum_i x_i^2=bT-\sum_i x_i(b-x_i)\leq bT-(T-mb)((m+1)b-T)=mb^2+(T-mb)^
 \end{proof}
 
 \noindent The right-hand side of \eqref{eq:capped} is nonpositive unless
-$m=\lfloor T/b\rfloor$, so the bound has content only at that integer; stating it for all
+$m=\lfloor T/b\rfloor$ when $b>0$, so the bound has content only at that integer; stating it for all
 integers makes the induction close. Equality is attained by $m$ entries equal to $b$, one
 equal to $T-mb$, and the rest zero, provided $0\leq T-mb\leq b$ and $n>m$ [L].
 
@@ -57,7 +56,7 @@ $H=\sum_i s_i^2\leq x\sum_i s_i=x$ [L]. Since every share is at most $x$, Lemma
 \ref{lem:capped} with $b=x$, $T=1$, and $m=j$ gives $H\leq jx^2+(1-jx)^2$, or
 $(j+1)H-1\leq j\big((j+1)x-1\big)^2$. Because $j=\lfloor1/H\rfloor$ implies $H>1/(j+1)$,
 we have $(j+1)x-1\geq(j+1)H-1>0$; taking square roots yields $x\geq\smin(H)$ [L].
-\emph{Attainment.} Set $x=\smin(H)$. By construction $jx^2+(1-jx)^2=H$, with
+\emph{Attainment.} At $H=1/n$ use equal shares directly (or $j=n-1$ under the weak Lean hypotheses). Otherwise set $x=\smin(H)$. By construction $jx^2+(1-jx)^2=H$, with
 $1/(j+1)\leq x\leq1/j$ (since $H\leq1/j$), so $1-jx\in[0,x]$. Assigning $j$ firms share
 $x$ and one firm share $1-jx$ produces a valid share vector with HHI equal to $H$ and
 largest share $x$ (requiring $j+1$ firms, or $j$ if $1-jx=0$, both at most $n\geq1/H$).
@@ -66,7 +65,7 @@ $H\geq s_i^2+(1-s_i)^2/(n-1)$, which rearranges to $(ns_i-1)^2\leq(n-1)(nH-1)$ [
 hence $s_i\leq\smax(H,n)$ [L], with equality when the other $n-1$ shares are equal.
 \emph{Comparison with $H$.} Since $\max_i s_i\geq H$ everywhere, $\smin(H)\geq H$. If
 $\smin(H)=H$, then $\sum_i s_i^2=x\sum_i s_i$ at the attaining vector, forcing every
-share to be $0$ or $x$, so $k$ firms share the market equally and $H=1/k$.
+share to be $0$ or $x$, so $k$ firms share the market equally and $H=1/k$. Conversely, for $H=1/k$, equal shares on $k$ firms attain a largest share of $H$.
 
 \paragraph{Proof of Proposition \ref{prop:nocost}.}
 Substituting $c_i=P-\lambda Bq_i$ into $P-c_i=\lambda Bq_i$ yields an identity [L].
@@ -79,13 +78,16 @@ $\smin(H)\leq\kappa$, take the division attaining $\smin(H)$ in Proposition
 \ref{prop:largest}, where every share is at most $\smin(H)\leq\kappa$. Assign active
 firms constant marginal cost $P-BQs_i\geq P-BQ\kappa=\cfloor$ (satisfying \eqref{eq:foc}
 [L]), and assign inactive firms marginal cost $P\geq\cfloor$, at which zero output is
-optimal.
+optimal under the concavity conditions in the text. For the necessary floor inequality,
+imposing the first-order equality on an inactive firm using the proxy cost $P$ preserves
+the floor---since any active firm satisfying the equality has marginal cost strictly below
+$P$---without making a claim about the inactive firm's actual cost.
 
 \paragraph{Proof of Proposition \ref{prop:gains}.}
 Let $q_{-i}=Q-q_i$ be rivals' output. Where price is positive, firm $i$'s profit from
 selling $y$ is $y(A-B(q_{-i}+y))-cy-dy^2/2$, a strictly concave quadratic maximized at
 $y^*=(A-c-Bq_{-i})/(2B+d)$. Since $A-c-Bq_{-i}=P-c+Bq_i\geq0$, we have $y^*\geq0$; price
-at $y^*$ is positive because $A-Bq_{-i}\geq P\geq0$ and $c\geq0$; and $y^*\leq K$ by
+at $y^*$ is nonnegative because $A-Bq_{-i}\geq P\geq0$ and $c\geq0$; and $y^*\leq K$ by
 assumption. Deviations yielding zero price earn at most zero, which cannot exceed profit
 at $y^*$. Thus $g_i=\tfrac12(2B+d)(y^*-q_i)^2$, and substituting
 $(2B+d)(y^*-q_i)=P-c-(B+d)q_i$ yields \eqref{eq:gain} [L]. Summing over firms and
@@ -107,7 +109,7 @@ $x_i=q_i-\ell_\tau\in[0,b]$ with $T=r$ yields $\sum_i(q_i-\ell_\tau)^2\leq
 mb^2+(r-mb)^2$ [L]. Adding $2\ell_\tau Q-n\ell_\tau^2=n\ell_\tau^2+2\ell_\tau r$ to both
 sides produces \eqref{eq:boxmax}. \emph{Sufficiency.} The allocation $q^{\max}$ placing
 $m$ firms at $u_\tau$, one at $\ell_\tau+r-mb$, and the rest at $\ell_\tau$ lies in the
-box, sums to $Q$, and attains the right-hand side of \eqref{eq:boxmax} [L]. Equal
+box, sums to $Q$, and attains the right-hand side of \eqref{eq:boxmax} when $b>0$ and $m<n$ [L]. At $m=n$ set every quantity to $u_\tau$; at $b=0$ require $Q=n\ell_\tau$ and $H=1/n$. Equal
 division also lies in the box with sum $Q$ and sum of squares $Q^2/n\leq Q^2H$. By
 convexity, the convex combinations $Q/n+t(q^{\max}-Q/n)$ ($t\in[0,1]$) stay in the box,
 sum to $Q$, and have sum of squares $Q^2/n+t^2\|q^{\max}-Q/n\|^2$, which sweeps
@@ -124,13 +126,16 @@ $Q/n+R\sqrt{(n-1)/n}$ and the rest at $Q/n-R/\sqrt{n(n-1)}$ lies in $\mathcal A(
 attains $q_+$, while its mirror image attains $q_-$.
 
 \paragraph{Proof of Proposition \ref{prop:range}.}
-Under Cournot, $q_i=(P-c_i)/(B+d)$, so all quantities lie in $[\ell,\ell+W]$ with
+Under the Cournot equalities, $q_i=(P-c_i)/(B+d)$. For necessity when inactive firms are
+present, replacing their intercepts by $P$ keeps all intercepts in the same band---since
+an inactive firm's actual intercept is at least $P$ by the shutdown inequality while an
+active firm's intercept is below $P$ [L]---without identifying inactive firms' actual
+costs. Thus all quantities lie in $[\ell,\ell+W]$ with
 $\ell=(P-c_0-w)/(B+d)$ and $W=w/(B+d)$. Every $q_i$ lies within $W/2$ of the interval
 midpoint $\bar q$, and because the sample mean minimizes squared deviations,
 $\sum_i(q_i-Q/n)^2\leq\sum_i(q_i-\bar q)^2\leq nW^2/4$ [L]. Substituting
 $\sum_i(q_i-Q/n)^2=Q^2(H-1/n)$ gives \eqref{eq:costrange}. For the exact
-characterization, a division is consistent with Cournot for some $c_0$ if and only if all
-$q_i$ lie in some $[\ell,\ell+W]$ with $\ell\geq0$ (setting $c_i=P-(B+d)q_i$ satisfies
+characterization, the first-order equalities with unrestricted intercepts are feasible for some $c_0$ if and only if all $q_i$ lie in some $[\ell,\ell+W]$ with $\ell\geq0$ (setting $c_i=P-(B+d)q_i$ satisfies
 the first-order conditions within a band of width $w$). By Proposition \ref{prop:lower},
 such an interval contains a division with total $Q$ and HHI $H$ if and only if
 $n\ell\leq Q\leq n(\ell+W)$ and \eqref{eq:boxmax} holds. Between consecutive values of
@@ -138,41 +143,32 @@ $\ell$ where $(Q-n\ell)/W$ is an integer, $m$ is constant and the right-hand sid
 \eqref{eq:boxmax} is a convex quadratic in $\ell$ (leading coefficient $n(n-1)>0$), so
 its maximum over the admissible range is attained at one of those integer-transition
 points or at an endpoint. Without the HHI, equal division $q_i=Q/n$ lies in an interval
-of width zero.
+of width zero. Pairwise identities for actual costs require the first-order equality to
+hold for both sellers; binding capacity constraints require one-sided optimality
+conditions (so the dispersion necessity is not claimed in that case), and demand kinks
+similarly require one-sided conditions rather than the differentiable equality.
 
 \paragraph{Proof of Proposition \ref{prop:inverse}.}
-\emph{HHI ceiling.} Let $s\in\Delta^{n-1}$ satisfy $\max_i s_i-\min_i s_i\leq\delta$, so
+\emph{HHI ceiling.} If $\delta=0$, only equal shares are possible and $H=1/n$ [L]. For $\delta>0$, let $s\in\Delta^{n-1}$ satisfy $\max_i s_i-\min_i s_i\leq\delta$, so
 $s_i\in[\ell,\ell+\delta]$ for some $\ell\in[\max\{0,1/n-\delta\},1/n]$. By Proposition
 \ref{prop:range} applied to shares ($Q=1$, $W=\delta$), the maximum of $\sum_i s_i^2$
 over $\ell$ is attained either at an integer-transition point $\ell=1/n-k\delta/n$
 ($k\in\{0,\dots,n\}$ with $k\delta\leq1$, ensuring $\ell\geq0$) or at the boundary
 $\ell=0$ (when $n\delta\geq1$, so $m=\lfloor1/\delta\rfloor$ satisfies $m+1\leq n$, or
-$m=n$ which coincides with $k=0$). At $\ell=1/n-k\delta/n$, placing $k$ shares at
+$m=n$ which gives the same HHI as $k=0$). At $\ell=1/n-k\delta/n$, placing $k$ shares at
 $\ell+\delta$ and $n-k$ at $\ell$ yields $H=1/n+k(n-k)\delta^2/n$ [L]; at $\ell=0$ with
 $m+1\leq n$, placing $m$ shares at $\delta$, one at $1-m\delta$, and the rest at zero
 yields $H=m\delta^2+(1-m\delta)^2$ [L]. Hence $H\leq\bar H(n,\delta)$ [L], and both
-candidate expressions are attained by valid share vectors in $\Delta^{n-1}$ [L].
-\emph{Minimum share spread.} Since $\bar H(n,\delta)$ is continuous and nondecreasing in
-$\delta$, $\max_i s_i-\min_i s_i\leq\delta$ is feasible on $\mathcal S_{n,H}$ if and
-only if $\bar H(n,\delta)\geq H$. For each $k\in\{1,\dots,n-1\}$, the branch
-$1/n+k(n-k)\delta^2/n\geq H$ holds if and only if $\delta\geq\delta_k\equiv
-\sqrt{(nH-1)/(k(n-k))}$, subject to feasibility $k\delta_k\leq1$; for the zero-floor
-branch, Proposition \ref{prop:cap} gives $m\delta^2+(1-m\delta)^2\geq H$ if and only if
-$\delta\geq\smin(H)$. Taking the smallest feasible threshold across branches gives
-$\Delta(n,H)$ in \eqref{eq:Delta}. \emph{Cournot implication.} Under Cournot with
-constant marginal costs, $(MC_j-MC_i)/P=(s_i-s_j)/\eta$ [L], so costs differ by at most
-$\rho P$ if and only if shares have spread at most $\eta\rho$, which is feasible on
-$\mathcal S_{n,H}$ if and only if $H\leq\bar H(n,\eta\rho)$ [L], equivalently
-$\rho\geq\Delta(n,H)/\eta=\rho^*(n,H,\eta)$.
+candidate expressions are attained by valid share vectors in $\Delta^{n-1}$ [L]: in the first construction $\ell=(1-k\delta)/n\geq0$ and the two values differ by at most $\delta$. When $m=n$ at $\delta=1/n$, the zero-floor allocation is uniform and the $k=0$ candidate already attains its value.
+\emph{Intermediate HHIs and inversion.} With a maximizing vector $s^*$ and uniform vector $u$, $u+t(s^*-u)$ sums to one, remains nonnegative, and has spread at most $t\delta$ for $t\in[0,1]$. Its HHI is $1/n+t^2(\bar H-1/n)$. Thus, given the maximizing vector, a division with spread at most $\delta$ exists for every $H$ between $1/n$ and $\bar H$ [L]. If $H=1/n$, the minimum spread is zero. Otherwise, each admissible two-level threshold $\delta_k$ with $k\delta_k\leq1$ yields a witness at that threshold. The minimum-largest-share vector also has spread at most $\smin(H)$. Conversely, if spread $\delta$ is feasible, a ceiling candidate reaches at least $H$. A two-level candidate requires $\delta\geq\delta_k$ and $k\delta_k\leq k\delta\leq1$; a zero-floor candidate implies $\delta\geq\smin(H)$ by Proposition \ref{prop:cap}. Taking the smallest of the witness bounds gives \eqref{eq:Delta}, without assuming any one candidate remains admissible as $\delta$ increases.
+\emph{Cournot implication.} For two sellers subject to the first-order equalities, $(MC_j-MC_i)/P=(s_i-s_j)/\eta$ [L]. Necessity follows from the share ceiling; sufficiency for the equalities follows by assigning unrestricted costs $MC_i=P(1-s_i/\eta)$ to a feasible division. For any fixed share vector, such costs exist if and only if all share differences are at most $\eta\rho$ [L], yielding $\rho^*=\Delta(n,H)/\eta$. It does not establish global best responses.
 
 \paragraph{Proof of Proposition \ref{prop:permute}.}
 Sums and sums of squares are permutation-invariant [L], so $q$ and $q'$ share identical
-$(P,Q,H)$. If measured sales are $\tilde q_i=f(q_i,\varepsilon_i)$ with exchangeable
-$(\varepsilon_1,\ldots,\varepsilon_n)$ and price noise independent of the ordering, then
+$(P,Q,H)$. If measured sales are $\tilde q_i=f(q_i,\varepsilon_i)$ using the same rule $f$ for every firm and with the joint law of the sales errors and price noise invariant under permutations of the sales errors alone, then
 measured $(Q,H)$ are symmetric functions of $\{(q_i,\varepsilon_i)\}_{i=1}^n$. Permuting
 $q$ while fixing $\varepsilon$ induces the same distribution as fixing $q$ and permuting
-$\varepsilon$, leaving the joint distribution across any number of independent
-observations unchanged.
+$\varepsilon$, leaving the joint distribution across any number of independent observations unchanged. Exchangeable sales errors independent of the price noise are sufficient.
 
 \paragraph{Proof of Proposition \ref{prop:subset}.}
 (1) Apply Proposition \ref{prop:largest} to the within-subset shares $q_i/Q_c$, giving a
@@ -184,17 +180,15 @@ only the first-order conditions of the firms in the subset and never requires th
 to be all sellers in the market; applying it with $(Q_c,n_c,H_c)$ yields
 \eqref{eq:subset_range} [L] and the exact interval characterization.
 
-\paragraph{Proof of Proposition \ref{prop:policy}.}
-Averaging $P_t-c_{it}=k_tq_{it}$ and subtracting yields $c_{it}-\bar c_t=-k_t(q_{it}-Q_t/n)$;
-squaring and summing gives \eqref{eq:dispersion} [L]. (i) A uniform cost shift leaves
-$c_{it}-\bar c_t$ unchanged, so $kR_1=kR_0$. (ii) Writing $x_t$ for centered intercepts
-and $y_t$ for centered quantities ($x_t=-ky_t$, $\|y_t\|=R_t$), the reverse triangle
-inequality gives $\|x_1-x_0\|=k\|y_1-y_0\|\geq k\,|\|y_1\|-\|y_0\||=k|R_1-R_0|$ [L]
-(and $\|x_1-x_0\|\geq|k_1R_1-k_0R_0|$ when $k_0\neq k_1$ [L]).
-
-\paragraph{Proof of Corollary \ref{cor:advalorem}.}
-Under an ad valorem tax $t_t$, profit is $(P_t(Q)/(1+t_t)-c_i)q_i$, with first-order
-condition $P_t-(1+t_t)c_i=Bq_{it}$. Centering gives
-$B(q_{it}-Q_t/n)=-(1+t_t)(c_i-\bar c)$ [L], whence
-$(1+t_0)(q_{i1}-Q_1/n)=(1+t_1)(q_{i0}-Q_0/n)$ [L]; taking norms yields
-\eqref{eq:advalorem}.
+\paragraph{Lean-verified results.} The following 90 theorems in the Lean 4 project
+\lean{CournotGeometry} compile with no \lean{sorry} and depend only on Lean's three
+standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). The [L] markers above refer to these theorems, and
+Tables \ref{tab:lean} and \ref{tab:leaninverse} in Appendix
+\ref{app:lean} map them to the results in the text. Fourteen of the 90 theorems concern extensions that are not part of this paper; Appendix \ref{app:lean} lists them.
+{\footnotesize\raggedright\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \lean{Basic.lean} (36): \lean{sum\_\allowbreak{}sq\_\allowbreak{}centered}, \lean{hhi\_\allowbreak{}radius}, \lean{hhi\_\allowbreak{}ge\_\allowbreak{}inv\_\allowbreak{}card}, \lean{hhi\_\allowbreak{}support}, \lean{exists\_\allowbreak{}share\_\allowbreak{}ge\_\allowbreak{}hhi}, \lean{share\_\allowbreak{}le\_\allowbreak{}upper}, \lean{share\_\allowbreak{}le\_\allowbreak{}upper\_\allowbreak{}sqrt}, \lean{capped\_\allowbreak{}sum}, \lean{hhi\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}cap}, \lean{exists\_\allowbreak{}share\_\allowbreak{}gt\_\allowbreak{}cap}, \lean{box\_\allowbreak{}sum\_\allowbreak{}sq}, \lean{rationalize\_\allowbreak{}any}, \lean{cournot\_\allowbreak{}share\_\allowbreak{}cap}, \lean{cournot\_\allowbreak{}markup\_\allowbreak{}bound}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}floor\_\allowbreak{}test}, \lean{cost\_\allowbreak{}floor\_\allowbreak{}sufficient}, \lean{gain\_\allowbreak{}le}, \lean{gain\_\allowbreak{}eq}, \lean{sum\_\allowbreak{}gains\_\allowbreak{}identity}, \lean{box\_\allowbreak{}total}, \lean{sum\_\allowbreak{}sq\_\allowbreak{}ge}, \lean{box\_\allowbreak{}intermediate}, \lean{quantity\_\allowbreak{}range}, \lean{convex\_\allowbreak{}le\_\allowbreak{}max\_\allowbreak{}endpoints}, \lean{permute\_\allowbreak{}invariant}, \lean{dispersion\_\allowbreak{}identity}, \lean{required\_\allowbreak{}cost\_\allowbreak{}change}, \lean{exists\_\allowbreak{}share\_\allowbreak{}ge\_\allowbreak{}closed\_\allowbreak{}form}, \lean{extremal\_\allowbreak{}sum}, \lean{extremal\_\allowbreak{}attains}, \lean{two\_\allowbreak{}firms\_\allowbreak{}identified}, \lean{centered\_\allowbreak{}foc}, \lean{ad\_\allowbreak{}valorem\_\allowbreak{}scaling}, \lean{required\_\allowbreak{}cost\_\allowbreak{}change\_\allowbreak{}general}, \lean{range\_\allowbreak{}dispersion\_\allowbreak{}bound}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}range}.
+\item \lean{Attainment.lean} (21): \lean{smin\_\allowbreak{}solves}, \lean{smin\_\allowbreak{}range}, \lean{smin\_\allowbreak{}attained}, \lean{boundary\_\allowbreak{}attained}, \lean{cost\_\allowbreak{}floor\_\allowbreak{}converse}, \lean{oneLarge\_\allowbreak{}sum}, \lean{quantity\_\allowbreak{}range\_\allowbreak{}attained}, \lean{smax\_\allowbreak{}attained}, \lean{profitTrunc\_\allowbreak{}eq}, \lean{best\_\allowbreak{}response\_\allowbreak{}trunc}, \lean{shutdown\_\allowbreak{}best\_\allowbreak{}response}, \lean{shutdown\_\allowbreak{}gain}, \lean{deviation\_\allowbreak{}direction}, \lean{conduct\_\allowbreak{}direction}, \lean{quantities\_\allowbreak{}in\_\allowbreak{}interval}, \lean{interval\_\allowbreak{}rationalized}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}range\_\allowbreak{}hhi}, \lean{two\_\allowbreak{}point\_\allowbreak{}dispersion}, \lean{buyer\_\allowbreak{}payoff}, \lean{buyer\_\allowbreak{}gain\_\allowbreak{}le}, \lean{advalorem\_\allowbreak{}foc\_\allowbreak{}optimal}.
+\item \lean{Subset.lean} (3): \lean{subset\_\allowbreak{}cost\_\allowbreak{}floor}, \lean{subset\_\allowbreak{}cost\_\allowbreak{}range}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}floor\_\allowbreak{}smin}.
+\item \lean{InverseBounds.lean} (24): \lean{int\_\allowbreak{}mul\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}half}, \lean{chord\_\allowbreak{}core}, \lean{centered\_\allowbreak{}from\_\allowbreak{}floor}, \lean{floor\_\allowbreak{}box\_\allowbreak{}bound}, \lean{range\_\allowbreak{}dispersion\_\allowbreak{}sharp}, \lean{hhi\_\allowbreak{}spread\_\allowbreak{}sharp}, \lean{sumsq\_\allowbreak{}ceiling}, \lean{hhi\_\allowbreak{}ceiling}, \lean{hhi\_\allowbreak{}ceiling\_\allowbreak{}spread}, \lean{two\_\allowbreak{}point\_\allowbreak{}attains}, \lean{zero\_\allowbreak{}floor\_\allowbreak{}attains}, \lean{two\_\allowbreak{}point\_\allowbreak{}feasible}, \lean{hhi\_\allowbreak{}intermediate\_\allowbreak{}spread}, \lean{hhi\_\allowbreak{}feasible\_\allowbreak{}iff\_\allowbreak{}of\_\allowbreak{}ceiling\_\allowbreak{}witness}, \lean{cournot\_\allowbreak{}foc\_\allowbreak{}cost\_\allowbreak{}band\_\allowbreak{}witness}, \lean{cournot\_\allowbreak{}min\_\allowbreak{}cost\_\allowbreak{}range}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}gap}, \lean{conduct\_\allowbreak{}cost\_\allowbreak{}gap\_\allowbreak{}cv}, \lean{conduct\_\allowbreak{}cost\_\allowbreak{}gap\_\allowbreak{}pw}, \lean{conduct\_\allowbreak{}lerner\_\allowbreak{}cv}, \lean{conduct\_\allowbreak{}lerner\_\allowbreak{}pw}, \lean{accounting\_\allowbreak{}lerner}, \lean{accounting\_\allowbreak{}lerner\_\allowbreak{}weighted}, \lean{accounting\_\allowbreak{}band}.
+\item \lean{Applications.lean} (6): \lean{zero\_\allowbreak{}spread\_\allowbreak{}hhi}, \lean{foc\_\allowbreak{}band\_\allowbreak{}iff\_\allowbreak{}spread}, \lean{inactive\_\allowbreak{}band\_\allowbreak{}proxy}, \lean{tax\_\allowbreak{}radius\_\allowbreak{}scaling}, \lean{accounting\_\allowbreak{}totals}, \lean{buyer\_\allowbreak{}gain\_\allowbreak{}attained}.
+\end{itemize}}

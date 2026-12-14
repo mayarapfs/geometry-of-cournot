@@ -1,3 +1,4 @@
+module
 /-
   The Geometry of Cournot Competition — the test read backwards (inverse bounds).
 
@@ -25,9 +26,11 @@
                               `(1 - |y|)` times the Cournot gap; the sales-weighted Lerner index.
   * `accounting_lerner_*`     the accounting markup identity and its band.
 -/
-import CournotGeometry.Attainment
+public import CournotGeometry.Attainment
 
 open Finset BigOperators
+
+@[expose] public section
 
 namespace CournotGeometry
 
@@ -387,11 +390,88 @@ theorem zero_floor_attains (n m : ℕ) (hmn : m < n) (δ : ℝ) (hδ : 0 ≤ δ)
 
 /-! ## 5. Cournot: the smallest band of marginal costs -/
 
+/-- The two-level moment construction is a feasible nonnegative share vector
+whenever the width is nonnegative and the lower level is nonnegative. -/
+theorem two_point_feasible [DecidableEq ι] (S : Finset ι) (δ : ℝ)
+    (hn : 0 < Fintype.card ι) (hδ : 0 ≤ δ) (hk : (S.card : ℝ) * δ ≤ 1) :
+    let b := (1 - (S.card : ℝ) * δ) / (Fintype.card ι : ℝ)
+    let s : ι → ℝ := fun i => if i ∈ S then b + δ else b
+    (∀ i, 0 ≤ s i) ∧ (∀ i j, s i - s j ≤ δ) ∧
+    ∑ i, s i = 1 ∧ ∑ i, s i ^ 2 =
+      1 / (Fintype.card ι : ℝ) + (S.card : ℝ) * ((Fintype.card ι : ℝ) - S.card) *
+        δ ^ 2 / (Fintype.card ι : ℝ) := by
+  intro b s
+  have hb : 0 ≤ b := div_nonneg (sub_nonneg.mpr hk) (by positivity)
+  refine ⟨?_, ?_, two_point_attains S δ hn⟩
+  · intro i
+    change 0 ≤ (if i ∈ S then b + δ else b)
+    split_ifs <;> linarith
+  · intro i j
+    change (if i ∈ S then b + δ else b) - (if j ∈ S then b + δ else b) ≤ δ
+    split_ifs <;> linarith
+
+/-- All HHIs between the uniform division and a feasible witness are attainable
+with the same spread constraint. This includes the zero-width case. -/
+theorem hhi_intermediate_spread [Nonempty ι] (p : ι → ℝ) (hp : ∑ i, p i = 1)
+    (h0 : ∀ i, 0 ≤ p i) (δ H : ℝ) (hspread : ∀ i j, p i - p j ≤ δ)
+    (hHlo : 1 / (Fintype.card ι : ℝ) ≤ H) (hHhi : H ≤ ∑ i, p i ^ 2) :
+    ∃ s : ι → ℝ, (∀ i, 0 ≤ s i) ∧ (∀ i j, s i - s j ≤ δ) ∧
+      ∑ i, s i = 1 ∧ ∑ i, s i ^ 2 = H := by
+  obtain ⟨i₀, _, hi₀⟩ := Finset.exists_min_image Finset.univ p Finset.univ_nonempty
+  have hlo : ∀ i, p i₀ ≤ p i := fun i => hi₀ i (Finset.mem_univ i)
+  have hhi : ∀ i, p i ≤ p i₀ + δ := by
+    intro i
+    linarith [hspread i i₀]
+  obtain ⟨s, hslo, hshi, hsum, hsq⟩ :=
+    box_intermediate p (p i₀) (p i₀ + δ) H Fintype.card_pos hlo hhi
+      (by simpa [hp] using hHlo) hHhi
+  refine ⟨s, fun i => le_trans (h0 i₀) (hslo i), ?_, hsum.trans hp, hsq⟩
+  intro i j
+  linarith [hshi i, hslo j]
+
+/-- Positive-width feasibility is equivalent to the ceiling inequality, given
+a feasible maximizing witness and a ceiling dominating both candidate families.
+This does not select a maximizing candidate or invert the frontier. -/
+theorem hhi_feasible_iff_of_ceiling_witness [Nonempty ι] (p : ι → ℝ) (hp : ∑ i, p i = 1)
+    (h0 : ∀ i, 0 ≤ p i) (δ H B : ℝ) (hδ : 0 < δ)
+    (hspread : ∀ i j, p i - p j ≤ δ) (hB : ∑ i, p i ^ 2 = B)
+    (hHlo : 1 / (Fintype.card ι : ℝ) ≤ H)
+    (hB1 : ∀ k : ℕ, k ≤ Fintype.card ι → (k : ℝ) * δ ≤ 1 →
+        1 / (Fintype.card ι : ℝ) + k * ((Fintype.card ι : ℝ) - k) * δ ^ 2 / Fintype.card ι ≤ B)
+    (hB2 : ∀ m : ℕ, m < Fintype.card ι → (m : ℝ) * δ ≤ 1 → 1 < ((m : ℝ) + 1) * δ →
+        (m : ℝ) * δ ^ 2 + (1 - m * δ) ^ 2 ≤ B) :
+    (∃ s : ι → ℝ, (∀ i, 0 ≤ s i) ∧ (∀ i j, s i - s j ≤ δ) ∧
+      ∑ i, s i = 1 ∧ ∑ i, s i ^ 2 = H) ↔ H ≤ B := by
+  constructor
+  · rintro ⟨s, hs0, hsd, hsum, hsq⟩
+    rw [← hsq]
+    exact hhi_ceiling_spread s hsum hs0 δ B hδ hsd hB1 hB2
+  · intro h
+    exact hhi_intermediate_spread p hp h0 δ H hspread hHlo (by simpa [hB] using h)
+
+omit [Fintype ι] in
+/-- Feasible shares give unrestricted real costs satisfying the Cournot
+first-order equalities with cost differences at most ρP, not necessarily a
+global equilibrium or costs above any independent floor. -/
+theorem cournot_foc_cost_band_witness (P η ρ : ℝ) (hP : 0 < P) (hη : 0 < η)
+    (s : ι → ℝ) (hs : ∀ i j, s i - s j ≤ η * ρ) :
+    ∃ mc : ι → ℝ, (∀ i, P - mc i = P * s i / η) ∧
+      (∀ i j, mc j - mc i ≤ ρ * P) := by
+  refine ⟨fun i => P - P * s i / η, fun i => by ring, ?_⟩
+  intro i j
+  have h := mul_le_mul_of_nonneg_left (hs i j) hP.le
+  have h' : P * (s i - s j) / η ≤ ρ * P := by
+    apply (div_le_iff₀ hη).2
+    nlinarith only [h]
+  calc
+    (P - P * s j / η) - (P - P * s i / η) = P * (s i - s j) / η := by ring
+    _ ≤ ρ * P := h'
+
+
 /-- **Minimum cost bound.**  Under Cournot with demand elasticity `η` (Lerner index of firm `i`
 equal to `s i / η`, i.e. `P - mc i = P s i / η`), marginal costs in a band `[a₀, a₀ + w]`
 force the shares into a spread `δ = η w / P`, so `H ≤ H̄(n, η w / P)`.  Read backwards: if
-the observed `H` exceeds `H̄(n, δ)`, costs must differ by more than `P δ / η`; the smallest
-admissible band is `ρ* = Δ(n, H) / η` (Proposition `prop:inverse`) in units of price. -/
+the observed `H` exceeds `H̄(n, δ)`, costs must differ by more than `P δ / η`. This lemma proves positive-width necessity; the paper's closed-form inversion is separate. -/
 theorem cournot_min_cost_range (P η a₀ w B : ℝ) (hP : 0 < P) (hη : 0 < η) (hw : 0 < w)
     (s mc : ι → ℝ) (hs : ∑ i, s i = 1) (h0 : ∀ i, 0 ≤ s i)
     (hfoc : ∀ i, P - mc i = P * s i / η)

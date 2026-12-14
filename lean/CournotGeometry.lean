@@ -1,4 +1,6 @@
-import CournotGeometry.Basic
-import CournotGeometry.Attainment
-import CournotGeometry.Subset
-import CournotGeometry.InverseBounds
+module
+public import CournotGeometry.Basic
+public import CournotGeometry.Attainment
+public import CournotGeometry.Subset
+public import CournotGeometry.InverseBounds
+public import CournotGeometry.Applications

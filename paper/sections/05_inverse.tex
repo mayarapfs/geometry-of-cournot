@@ -5,9 +5,8 @@ reject Cournot. In studies of homogeneous-good industries and markup calibration
 on concentration, researchers often work in the reverse direction: they observe
 market-level statistics, estimate or calibrate demand, and \emph{impose} Cournot conduct
 to map concentration into average markups through the \citet{CowlingWaterson1976}
-identity $\bar L=H/\eta$. In these settings the natural question is less ``is Cournot
-rejected?'' than ``what must one believe about costs for Cournot to be consistent with
-the data?''
+identity $\bar L=H/\eta$. In these settings, the relevant question is not only whether Cournot is rejected, but
+what one must believe about unobserved costs for Cournot to be consistent with the data.
 
 The same geometry answers that question under constant marginal costs. Taking Cournot
 as given, the cost-dispersion condition of Proposition \ref{prop:range} gives in closed form, for
@@ -15,19 +14,20 @@ any reported $(n,H)$ and demand elasticity $\eta$, both the smallest cross-firm
 difference in marginal costs that Cournot requires and, for any bound on cost
 differences, the largest HHI that Cournot admits. Both expressions require only $(n,H)$
 and $\eta$. In this section I derive these inverse bounds, show how a prior on average
-markups restricts admissible conduct within a standard one-parameter family, and evaluate
-both steps in the Kenyan maize markets of Section \ref{sec:maize}.
+markups restricts admissible conduct within a standard one-parameter family, evaluate
+both steps in the Kenyan maize markets of Section \ref{sec:maize}, and discuss their use
+in concentration-based merger screening.
 
 \subsection{The smallest cost difference that Cournot requires}
 
-Under Cournot with constant marginal costs, firm $i$'s Lerner index is $s_i/\eta$, so the
+For active, unconstrained Cournot sellers with constant marginal costs and $P,\eta>0$, firm $i$'s Lerner index is $s_i/\eta$, so the
 gap between two firms' marginal costs as a share of price equals the gap in their shares
 divided by the demand elasticity:
 \[
  \frac{MC_j-MC_i}{P}=\frac{s_i-s_j}{\eta}.
 \]
 A bound $\rho$ on cross-firm cost differences (as a share of price) is therefore a bound
-$\eta\rho$ on the spread of shares, and Cournot is consistent with $(n,H)$ if and only if
+$\eta\rho$ on the spread of shares, and the Cournot first-order equalities with unrestricted real costs are feasible at $(n,H)$ if and only if
 some division on the HHI sphere has spread at most $\eta\rho$. The smallest such spread
 admits a closed form.
 
@@ -45,10 +45,14 @@ Equivalently, the largest HHI among nonnegative shares with spread at most $\del
  \Big(\frac1n+\frac{k(n-k)}{n}\,\delta^2\Big)\Big\},\qquad m=\lfloor1/\delta\rfloor,
  \label{eq:Hbar}
 \end{equation}
-where the first term is included only if $m+1\leq n$. Under Cournot with constant
-marginal costs and demand elasticity $\eta$, marginal costs that differ by at most $\rho$
-of price are consistent with $(n,H)$ if and only if $H\leq\bar H(n,\eta\rho)$, and the
-smallest such bound is
+for $\delta>0$, with the first term included only if $m+1\leq n$, and with
+$\bar H(n,0)=1/n$. For $\rho\geq0$ and $P,\eta>0$, unrestricted constant marginal costs
+differing by at most $\rho P$ are compatible with the Cournot first-order equalities at
+$(n,H)$ if and only if $H\leq\bar H(n,\eta\rho)$. This condition is necessary for Cournot
+equilibrium and is sufficient under conditions that ensure global optimality (Section
+\ref{sec:range}); at zero shares it assigns $MC_i=P$ as a feasible value rather than
+identifying inactive firms' actual costs. The smallest cost-dispersion bound compatible
+with the equalities is
 \begin{equation}
  \rho^*(n,H,\eta)=\frac{\Delta(n,H)}{\eta}. \label{eq:rhostar}
 \end{equation}
@@ -63,9 +67,8 @@ minimum occurs at $k=\lfloor n/2\rfloor$ and
 $\Delta(n,H)=\sqrt{(nH-1)/(\lfloor n/2\rfloor\lceil n/2\rceil)}$; for even $n$ this
 equals twice the standard deviation of shares, so $\rho^*$ equals twice the cross-firm
 standard deviation of Cournot Lerner indices and equation \eqref{eq:costrange} holds with
-equality. With linear marginal cost slope $d>0$, the same closed form applies with
-$P/((B+d)Q)$ in place of $\eta$. The HHI ceiling $H\leq\bar H(n,\delta)$ and its
-attainment are verified in Lean (Appendix \ref{app:lean}).}
+equality. With linear marginal cost slope $d>0$, the same closed form for the dispersion of cost intercepts applies with
+$P/((B+d)Q)$ in place of $\eta$. Appendix \ref{app:lean} identifies the machine-checked ceiling, attainment and interpolation steps and the analytic inversion.}
 
 Table \ref{tab:inverse} evaluates $\rho^*$ at $\eta=2.5$, the median elasticity in the
 maize data; for any other elasticity, multiply by $2.5/\eta$. Two patterns appear in the
@@ -77,8 +80,8 @@ $\eta$ is not, Cournot implies $\eta=H/\bar L$ and hence $\rho^*=\bar L\,\Delta(
 For HHIs of 0.4 or above and three or more firms, the ratio $\Delta(n,H)/H$ lies between
 roughly 0.8 and 1.2 (equaling one at $H=0.5$), falling toward zero as $H$ approaches
 $1/n$. A calibration that imposes Cournot under constant marginal costs in a homogeneous
-good to obtain an average markup of 20\% at these concentration levels is therefore also
-implying that firms' marginal costs differ by at least roughly 16 to 24\% of price.
+good to obtain a 20\% average markup at these concentration levels therefore implies that
+firms' marginal costs differ by at least roughly 16 to 24\% of price.
 
 \begin{table}[htb]
 \caption{Smallest difference in marginal costs consistent with Cournot (percent of price)}
@@ -126,12 +129,15 @@ rejections in Table \ref{tab:maize}.\footnote{Every HHI is admissible ($\bar H=1
 Within a one-parameter conduct family, a bound on cost differences constrains conduct on
 both sides of Cournot. Consider the conduct index $y\in[-1,1]$ joining two standard
 families at Cournot ($y=0$): the conduct coefficient $\lambda=1+y$ below Cournot and the
-weight $y$ on rivals' profits above it (Section \ref{sec:range}):
+weight $y$ on rivals' profits above it (Section \ref{sec:range}). Imposing the
+corresponding first-order equalities on the included sellers gives
 \begin{equation}
  P-MC_i=\begin{cases}(1+y)\,B\,q_i, & y\in[-1,0]\quad(\text{price taking at } y=-1),\\
- B\,\big(q_i+y\,(Q-q_i)\big), & y\in[0,1]\quad(\text{joint profit maximization at } y=1).\end{cases}
+ B\,\big(q_i+y\,(Q-q_i)\big), & y\in[0,1]\quad(\text{joint profit maximization at } y=1),\end{cases}
  \label{eq:conductfamily}
 \end{equation}
+where, as before, these equalities represent static first-order restrictions rather than
+an equilibrium of an underlying game.
 In both families (under constant marginal costs), cross-firm cost differences scale with
 $1-|y|$, and the sales-weighted Lerner index is a known function of the HHI:
 \begin{equation}
@@ -152,9 +158,9 @@ that may exclude Cournot on a known side.
 For instance, with four traders, the median maize elasticity ($\eta=2.5$), costs within
 15\% of price, and no HHI, an average Lerner index between 20\% and 30\% excludes Cournot
 within the family \eqref{eq:conductfamily} and admits only less competitive conduct
-($y\in[0.12,0.66]$).\footnote{Under the same parameters, an average Lerner index between
-10\% and 15\% admits $y\in[-0.75,0.16]$ (including Cournot at $H\in[0.25,0.37]$), while a
-band of 30\% to 40\% narrows admissible conduct to $y\in[0.42,0.99]$.} Across the 592
+($y$ from approximately $0.1202$ to $2/3$).\footnote{Under the same parameters, an average Lerner index between
+10\% and 15\% admits $y\in[-3/4,1/6]$ (including Cournot at $H\in[0.25,0.375]$), while a
+band of 30\% to 40\% narrows admissible conduct to $y$ from approximately $0.4230$ to $1$. These bounds allow zero shares. For $|y|<1$, substitute $H=1/4$ and $H=\bar H(4,0.375/(1-|y|))$ into \eqref{eq:conductplane} to obtain the two endpoints of the feasible markup interval. At $y=1$ the markup is $1/\eta=0.4$ regardless of shares.} Across the 592
 maize market-weeks, Cournot at a 15\% cost bound allows average Lerner indices only
 between $1/(n\eta)$ and $\bar H(n,\eta\rho)/\eta$, with medians of 9.4\% and 15.2\%. At
 the observed HHI, Cournot implies a median Lerner index of 15.8\%, whereas
@@ -167,14 +173,15 @@ establish.
 Where might a prior on $\bar L$ come from? Under additional assumptions on which
 accounting costs are variable at the margin and on the output elasticity of variable
 cost, industry-level accounting ratios from economic censuses or industry surveys can
-provide a band for $\bar L$, though uncertainty in that elasticity widens the band
-(Appendix \ref{sec:accounting}). Because the maize replication package contains no trader
+provide a band for $\bar L$, though uncertainty in that elasticity widens the band.
+Because the maize replication package contains no trader
 cost records, I do not apply that accounting step here.
 
 \subsection{Implications for research that assumes conduct}
 
 These bounds make a maintained conduct assumption and its implications for
-unobserved costs explicit and checkable. Three uses follow.
+unobserved costs explicit and checkable. Two uses in research follow, and a third, in
+merger screening, is developed in Section \ref{sec:mergers}.
 
 First, in homogeneous-good industries where Cournot is imposed to recover markups or
 evaluate policy---such as cement, electricity, or grain trading---$\rho^*$ states the
@@ -186,19 +193,81 @@ provide an additional empirical comparison where homogeneous-good markets can be
 isolated.
 
 Second, in homogeneous-good special cases of open-economy markup models and labor-market
-oligopsony models---and for buyers of a homogeneous input (Appendix
-\ref{sec:buyers})---the same bounds apply with the supply elasticity facing buyers in
+oligopsony models, the same bounds apply with the supply elasticity facing buyers in
 place of $\eta$ and differences in marginal revenue products in place of cost
 differences: an assumed Cournot markdown at a reported HHI requires a minimum dispersion
 of marginal revenue products, while a prior on typical markdowns plays the role of
 $\bar L$. (Extending the geometry to differentiated products or jobs remains open;
 Section \ref{sec:conclusion}.)
 
-Third, in antitrust screening, where merger-guideline HHI thresholds rest on the Cournot
-link between concentration and average margins
-\citep{MergerGuidelines2023,CowlingWaterson1976}, $\rho^*$ states how asymmetric firms'
-costs must be for that reading to hold. Agencies that already publish $(n,H)$ can also
-report $\rho^*$ or $\bar H$ across benchmark elasticities without disclosing anything
-beyond what $(n,H)$ already reveal (Section \ref{sec:practice}). None of these uses
-estimates conduct; as with the forward test, they make the conduct assumption and its
-cost implications transparent and checkable.
+\subsection{Concentration-based merger screens} \label{sec:mergers}
+
+Merger screening is a central policy setting in which a conduct model is imposed on
+aggregate statistics and substantive conclusions depend on it. Concentration thresholds in
+merger guidelines rest on the Cournot link between concentration and average margins
+\citep{MergerGuidelines2023,CowlingWaterson1976}, and \citet{NockeWhinston2022} derive
+such thresholds from first principles within homogeneous-good Cournot (as well as within
+two models of price competition with differentiated products). Their starting point is
+the condition of \citet{FarrellShapiro1990}: with constant marginal costs, a merger of
+firms $j$ and $k$ leaves price, and hence consumer surplus, unchanged if and only if the
+merged firm's marginal cost $\bar c_M$ satisfies
+\begin{equation}
+ P-\bar c_M=(P-MC_j)+(P-MC_k). \label{eq:fs}
+\end{equation}
+Substituting the Cournot first-order condition $(P-MC_i)/P=s_i/\eta$, the merged firm
+must earn a Lerner index of $(s_j+s_k)/\eta$, and the proportional cost reduction it
+needs, relative to the merging firms' share-weighted average marginal cost, is
+\begin{equation}
+ \frac{\Delta H}{s_M(\eta-s_M)+\Delta H},\qquad s_M=s_j+s_k,\quad \Delta H=2s_js_k
+ \label{eq:nwsynergy}
+\end{equation}
+\citep[Corollary 1]{NockeWhinston2022}. Because this required efficiency depends on the
+merging firms' shares and the demand elasticity rather than on the level of the HHI,
+\citet{NockeWhinston2022} recommend screens based mainly on the change in the HHI. For
+example, at $\eta=2.5$, a merger of two equal-sized firms requires efficiencies above 5\%
+of marginal cost once it raises the HHI by more than about 280 points on the 10,000-point
+scale.
+
+Equation \eqref{eq:nwsynergy} is itself an inversion of Cournot first-order conditions:
+the required efficiency reflects the marginal costs that Cournot attributes to the
+merging firms given their shares. The results of this paper bear on such screens in three
+ways.
+
+First, they check the Cournot premise using the inputs the screen already relies on. An
+agency that computes the pre-merger HHI and adopts a benchmark elasticity to apply
+equation \eqref{eq:nwsynergy} can ask, from the same $(n,H)$, $\eta$, and a cost
+restriction, whether pre-merger Cournot is admissible at all. Here the level of the HHI
+matters not as a direct measure of harm, but as information about whether pre-merger
+conduct is consistent with Cournot. At $\eta=2.5$, Cournot with four firms and a
+pre-merger HHI of 0.4 requires marginal costs differing by at least 15.5\% of price
+(Table \ref{tab:inverse}); if the merging parties and their rivals have costs closer than
+that, the market fails the screen before any Cournot-based threshold applies.
+
+Second, the direction of a rejection indicates which concern is more relevant. \citet{NockeWhinston2022} study unilateral effects and leave coordinated effects
+aside. When the cost-band version of the test, or a cost bound paired with a prior on
+average markups, rejects Cournot in the less-competitive direction (Section
+\ref{sec:approx} and the previous subsection), the pre-merger market is better described by conduct closer to joint
+profit maximization, shifting the focus from unilateral effects toward coordinated
+effects. A rejection in the more-competitive direction, by contrast, points to static
+incentives more competitive than Cournot, suggesting that a Cournot-based reading
+may overstate pre-merger margins.
+
+Third, the geometry extends the screen to settings where individual shares are
+unobserved. Merger retrospectives across many markets and authorities working from
+published statistics often observe the number of firms and the HHI without observing the
+parties' shares. There, the sphere confines every firm's share to the interval of
+Proposition \ref{prop:upper} and the largest share to $[\smin(H),\smax(H,n)]$, bounding
+the shares that enter equation \eqref{eq:nwsynergy}. Turning these share bounds into
+sharp bounds on the change in the HHI from a given merger is left to future work.
+
+The thresholds of \citet{NockeWhinston2022} for differentiated products, and the finding
+of \citet{NockeSchutz2025} that the naively computed change in the HHI approximates a
+merger's market-power effect in multiproduct price competition with CES or logit demand,
+rest on models in which prices and revenue shares differ from quantity shares. The
+geometry here covers homogeneous goods; extending it to those models is part of the
+differentiated-products extension noted in Section \ref{sec:conclusion}. Agencies that
+already publish $(n,H)$ can also report $\rho^*$ or $\bar H$ across benchmark
+elasticities without disclosing anything beyond what $(n,H)$ already reveal (Section
+\ref{sec:practice}). None of these uses estimates conduct; as with the forward test, they
+allow the conduct assumption behind a concentration screen and its cost implications to
+be checked directly.

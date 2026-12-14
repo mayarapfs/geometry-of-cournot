@@ -2,9 +2,8 @@
 
 Before turning to the empirical evaluation, I summarize what each version of the test
 requires, the settings it suits, and what releasing the HHI discloses about
-individual firms. Step-by-step formulas, extensions to subsets of sellers, buyers,
-accounting markups, and two-date comparisons, and a survey of empirical settings suited
-to each version are collected in Appendix \ref{app:extensions}.
+individual firms. Step-by-step formulas and the extension to an observed subset of sellers
+are collected in Appendix \ref{app:extensions}.
 
 \subsection{Test requirements and suitable settings}
 
@@ -27,7 +26,6 @@ Cost floor & \ref{sec:cournot} & HHI of sellers & Upper bound on demand elastici
 Cost band & \ref{sec:approx} & Price, total sales, number of sellers, HHI & Local demand slope; lower and upper bounds on marginal cost; tolerance $\tau$ & Fail (with direction when determined), pass, or inconclusive \\[4pt]
 Cost dispersion & \ref{sec:range} & Total sales, number of sellers, HHI & Local demand slope and marginal cost slope; upper bound on cross-seller cost spread & Fail (without direction) or inconclusive \\[4pt]
 Inverse bounds & \ref{sec:inverse} & Number of sellers, HHI (optional) & Local demand elasticity; optional prior on average markup & Minimum cost spread required by Cournot; HHI ceiling; admissible conduct range \\[4pt]
-Two dates & \ref{sec:twodates} & Total sales, number of sellers, and HHI at two dates & Local demand slope and marginal cost slope; restriction on how costs changed & Lower bound on the dispersion of cost changes \\[4pt]
 \bottomrule
 \end{tabular}
 \end{table}
@@ -38,9 +36,7 @@ parent-firm concentration) and not over countries of origin in customs data (sin
 country may host many exporters and one firm may ship from several countries).\footnote{When
 a subset of strategic sellers competes alongside a price-taking fringe, the HHI is that
 of the strategic sellers and demand is net of fringe supply. Because a homogeneous good
-trades at a single price, quantity-based and revenue-based HHIs coincide. For buyers of a
-homogeneous good, Table \ref{tab:requirements} applies with the slope of supply, the
-buyers' HHI, and bounds on marginal values (Appendix \ref{sec:buyers}).} Second, demand
+trades at a single price, quantity-based and revenue-based HHIs coincide.} Second, demand
 enters only through the local elasticity or slope at the observed outcome; when demand is
 estimated, sampling uncertainty can be incorporated by rejecting only when the condition
 fails throughout a confidence region.
@@ -54,6 +50,40 @@ when only a subset of sellers is observed (Appendix \ref{sec:subset}, Propositio
 (iv) a credible cost restriction (a higher floor, a narrower band, or a tighter bound on
 cross-seller cost dispersion). Outside settings where these four conditions hold
 simultaneously, failing to reject Cournot is uninformative.
+
+\paragraph{Where the geometry adds most.} When every firm's sales are observed, the
+firm-level first-order conditions can be checked directly; the sphere adds nothing beyond
+a disclosure-preserving summary. The geometry matters where Cournot is imposed on
+aggregates because firm-level sales are unavailable, while the HHI, the number of firms,
+and total sales are reported. Three settings fit this description. First,
+concentration-based merger screens and merger retrospectives across many markets apply
+thresholds derived under Cournot to reported HHIs (Section \ref{sec:mergers}). Second,
+studies built on published concentration tables---such as manufacturing census releases
+\citep{Census2006} or exporter concentration from customs records
+\citep{FernandesFreundPierola2016}---use a Cournot mapping from concentration to markups
+to analyze trade policy, pass-through, or the gains from trade; the inverse bounds of
+Section \ref{sec:inverse} state the cost dispersion that mapping requires. Third, in thin
+intermediary and input markets in developing countries, market surveys or administrative
+records can report seller counts and concentration even when individual traders' sales are
+confidential or costly to collect, and the incidence of subsidies and trade-cost
+reductions depends on conduct \citep{BergquistDinerstein2020}. The
+Kenyan maize markets of Section \ref{sec:maize} belong to this third category and also
+contain trader-level sales, allowing the market-level screen to be benchmarked directly.
+
+\paragraph{Statistical and structural limitations.} Two general limits apply to any test
+based on market-level aggregates, documented in simulations in Appendix
+\ref{app:simulations}. First, statistical power depends on departures from Cournot being
+large relative to measurement error and reporting bins. In simulations with four symmetric
+firms, market-level data match or slightly exceed firm-level power whenever conduct shifts
+price or total sales, and adding the HHI recovers power when conduct changes only sales
+dispersion (73\% rejection against 5\% without the HHI); rounding the HHI to the nearest
+100 points, however, lowers rejection to 12\% when the underlying HHI shift is smaller
+than the rounding bin. Second, because the HHI is symmetric across firms, market-level
+data are structurally blind to permutations of sales across firms with different costs:
+relabeling quantities leaves $(P,Q,H)$---and, under symmetric measurement errors, its
+distribution---unchanged (Appendix \ref{app:simulations}, Proposition \ref{prop:permute}).
+Detecting misallocations in which the wrong firms are large therefore requires firm-level
+records.
 
 Every version reduces to a closed-form expression or a one-dimensional search. I provide
 implementations in Python, R, and Stata under the provisional name
@@ -78,18 +108,24 @@ $(Q,n,H)$ confines each firm's quantity to the interval
  \frac Qn\pm Q\sqrt{\Big(H-\frac1n\Big)\frac{n-1}{n}},
 \]
 and by Proposition \ref{prop:largest} bounds the largest firm's share between $\smin(H)$
-and $\smax(H,n)$. Nothing tighter can be inferred without firm labels, since every point
-in this interval is attained by some consistent division. With two firms, the interval
-collapses to two mirror-image points and effectively reveals both firms' sales. With
-three or more firms, individual sales remain masked within an interval: with five firms
-and an HHI of 0.26, for example, the largest firm holds between 27.9\% and 41.9\% of the
-market, and any individual firm holds between 0\% and 41.9\%.
+and $\smax(H,n)$. This interval encloses every feasible quantity for a single firm,
+though not every point inside it need be attainable. In the nonnegative simplex, a
+candidate share $s\in[0,1]$ is consistent with $(n,H)$ if and only if
+\[
+ s^2+\frac{(1-s)^2}{n-1}\leq H\leq s^2+(1-s)^2,
+\]
+because the remaining $n-1$ shares sum to $1-s$ and their sum of squares runs
+continuously from equal division to concentrating that remainder in one firm (with
+strictly positive shares and $n>2$, the upper inequality is strict). With two firms, both
+inequalities coincide and pin down both shares up to a swap. With three or more firms,
+the feasible set for an individual firm's share can contain a gap---at $H=0.60$, for
+instance, no division allows a share of $0.50$. By contrast, with five firms and an HHI
+of 0.26, the feasible set is contiguous: the largest firm holds between 27.9\% and 41.9\%
+of the market, and any individual firm holds between 0\% and 41.9\%.
 
 Releasing the HHI is therefore neither innocuous nor fully revealing, and the interval
 above lets data custodians quantify disclosure explicitly. Two routine safeguards limit
-disclosure further: suppressing markets with few firms and rounding the HHI. In the
-experimental data (Section \ref{sec:experiments}) and Kenyan maize markets (Section
-\ref{sec:maize}), where HHI shifts are large, rounding the HHI to the nearest 100 points
-on the 10,000-point scale changes detection rates by a few percentage points; when
-departures produce small HHI shifts, however, rounding can lower rejection rates (from 73\% to
-12\% in the simulation of Section \ref{sec:simulations}).
+disclosure further: suppressing markets with few firms and rounding the HHI. In the Kenyan maize markets (Section \ref{sec:maize}) and the experimental data (Appendix
+\ref{app:experiments}), where HHI shifts are large, rounding the HHI to the nearest 100
+points on the 10,000-point scale changes detection rates by a few percentage points; when departures produce HHI shifts smaller than the rounding bin, however, rounding
+substantially reduces rejection rates (Appendix \ref{app:simulations}).

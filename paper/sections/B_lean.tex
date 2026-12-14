@@ -1,57 +1,32 @@
 \section{Formal verification of the proofs in Lean} \label{app:lean}
 
-This appendix documents, result by result, which claims are formally verified by machine
-and which are not. A statement is \emph{verified in Lean} if it is formalized and
-machine-checked in Lean 4 \citep{MouraUllrich2021} (version 4.36.0) using the Mathlib
-library \citep{Mathlib2020} at the matching release. A statement is \emph{checked
-numerically only} if it is proved analytically in Appendix \ref{app:proofs} but not
-formalized in Lean, and instead tested against simulated or enumerated examples in Python;
-such checks test specific examples rather than constituting a formal proof.
+The verification covers 90 theorems in Lean 4.36.0 \citep{MouraUllrich2021} with Mathlib at the matching release \citep{Mathlib2020}. The five modules in \lean{CournotGeometry} are \lean{Basic} (36), \lean{Attainment} (21), \lean{Subset} (3), \lean{InverseBounds} (24), and \lean{Applications} (6). No proof uses \lean{sorry}. The only axioms reported are \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
 
-\begin{sloppypar}
-The Lean formalization spans four files in the accompanying repository:
-\lean{CournotGeometry/Basic.lean} (36 theorems),
-\lean{CournotGeometry/Attainment.lean} (21 theorems),
-\lean{CournotGeometry/Subset.lean} (3 theorems), and
-\lean{CournotGeometry/InverseBounds.lean} (20 theorems), for 80 machine-checked theorems in
-total. None of the files contains any \lean{sorry} placeholder, and every theorem depends
-only on Lean's three standard axioms (\lean{propext}, \lean{Classical.choice}, and
-\lean{Quot.sound}). Tables \ref{tab:lean} and \ref{tab:leaninverse} map each result in the
-paper to its corresponding Lean theorems, while Table \ref{tab:notlean} lists every
-statement not verified in Lean together with how it is checked. The [L] markers in
-Appendix \ref{app:proofs} correspond to \lean{Basic.lean}, \lean{Subset.lean}, and
-\lean{InverseBounds.lean}; the additional attainment and converse steps verified in
-\lean{Attainment.lean} are listed explicitly in Table \ref{tab:lean}, and the results of
-Section \ref{sec:inverse} and Appendix \ref{sec:accounting}, verified in
-\lean{InverseBounds.lean}, in Table \ref{tab:leaninverse}.
-\end{sloppypar}
+Each [L] in Appendix \ref{app:proofs} marks a specific checked step. Tables \ref{tab:lean} and \ref{tab:leaninverse} identify the corresponding theorems. Table \ref{tab:notlean} lists steps outside Lean. The label \emph{numerically only} describes the independent check of an analytic argument on examples. Such a check cannot establish a general result.
 
 \begin{table}[H]
 \centering
 \caption{Results verified in Lean}
 \label{tab:lean}
-\footnotesize
+\fontsize{9.5}{11.3}\selectfont
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}}
 \toprule
 Result & Lean theorems \\
 \midrule
 Prop.\ \ref{prop:sphere} (HHI is a radius) & \lean{hhi\_radius}, \lean{sum\_sq\_centered}, \lean{hhi\_ge\_inv\_card} \\
-Prop.\ \ref{prop:support} (support) & \lean{hhi\_support}; existence of divisions on the boundary: \lean{boundary\_attained} \\
+Prop.\ \ref{prop:support} (support) & \lean{hhi\_support}; boundary construction for $n\geq3$ with an admissible $j$: \lean{boundary\_attained} \\
 Lemma \ref{lem:capped} (capped sums) & \lean{capped\_sum}, \lean{extremal\_attains} \\
 Prop.\ \ref{prop:largest} (largest share) & Bounds: \lean{exists\_share\_ge\_hhi}, \lean{exists\_share\_ge\_closed\_form}, \lean{share\_le\_upper}, \lean{share\_le\_upper\_sqrt}. Attainment of the lower bound: \lean{smin\_solves}, \lean{smin\_range}, \lean{smin\_attained}. Attainment of the upper bound: \lean{smax\_attained}, \lean{quantity\_range\_attained} \\
 Prop.\ \ref{prop:cap} (cap on shares) & \lean{hhi\_le\_of\_cap}, \lean{exists\_share\_gt\_cap}, \lean{extremal\_attains} \\
 Prop.\ \ref{prop:nocost} (no cost information) & \lean{rationalize\_any} \\
-Prop.\ \ref{prop:test} (cost-floor test) & Necessity: \lean{cournot\_share\_cap}, \lean{cournot\_markup\_bound}, \lean{cournot\_cost\_floor\_test}, and, in the form \eqref{eq:test}, \lean{cournot\_cost\_floor\_smin}. Converse: \lean{cost\_floor\_sufficient}, \lean{cost\_floor\_converse} \\
+Prop.\ \ref{prop:test} (cost-floor test) & Necessity: \lean{cournot\_share\_cap}, \lean{cournot\_markup\_bound}, \lean{cournot\_cost\_floor\_test}, and, in the form \eqref{eq:test}, \lean{cournot\_cost\_floor\_smin}. Converse for the first-order equalities: \lean{cost\_floor\_sufficient}, \lean{cost\_floor\_converse} \\
 Prop.\ \ref{prop:gains} (deviation gains) & \lean{gain\_le}, \lean{gain\_eq}, \lean{sum\_gains\_identity}; deviations that drive the price to zero: \lean{best\_response\_trunc}; a firm that would do best by selling nothing: \lean{shutdown\_best\_response}, \lean{shutdown\_gain} \\
 Direction of a failure (Section \ref{sec:approx}) & \lean{deviation\_direction}, \lean{conduct\_direction} \\
 Prop.\ \ref{prop:lower} (lower bound on the gain) & \lean{box\_total}, \lean{box\_sum\_sq}, \lean{sum\_sq\_ge}, \lean{box\_intermediate}, \lean{extremal\_attains} \\
-Prop.\ \ref{prop:upper} (upper bound on the gain) & \lean{quantity\_range}, \lean{convex\_le\_max\_endpoints}; attainment of $q_-$ and $q_+$: \lean{quantity\_range\_attained} \\
-Prop.\ \ref{prop:range} (costs at an unknown level) & Inequality \eqref{eq:costrange}: \lean{range\_dispersion\_bound}, \lean{cournot\_cost\_range}, \lean{cournot\_cost\_range\_hhi}. Costs in a band if and only if quantities in an interval: \lean{quantities\_in\_interval}, \lean{interval\_rationalized}. Case in which \eqref{eq:costrange} holds with equality: \lean{two\_point\_dispersion}. That only the positions $\ell=Q/n-kW/n$ and the interval with its bottom at zero need to be checked (nonnegative quantities): \lean{sumsq\_ceiling} \\
-Buyers (Appendix \ref{sec:buyers}) & \lean{buyer\_payoff}, \lean{buyer\_gain\_le} \\
+Prop.\ \ref{prop:upper} (upper bound on the gain) & \lean{quantity\_range}, \lean{convex\_le\_max\_endpoints}; unrestricted endpoint constructions (check nonnegativity and capacity separately): \lean{quantity\_range\_attained} \\
+Prop.\ \ref{prop:range} (costs at an unknown level) & Inequality \eqref{eq:costrange}: \lean{range\_dispersion\_bound}, \lean{cournot\_cost\_range}, \lean{cournot\_cost\_range\_hhi}. Inactive sellers: \lean{inactive\_band\_proxy}. First-order constructions: \lean{quantities\_in\_interval}, \lean{interval\_rationalized}. Case in which \eqref{eq:costrange} holds with equality: \lean{two\_point\_dispersion}. For positive width, only the positions $\ell=Q/n-kW/n$ and the interval with its bottom at zero need to be checked (nonnegative quantities): \lean{sumsq\_ceiling} \\
 Prop.\ \ref{prop:subset} (subset of sellers) & \lean{subset\_cost\_floor}, \lean{subset\_cost\_range} \\
 Prop.\ \ref{prop:permute} (reassignment) & Equal total and HHI: \lean{permute\_invariant} \\
-Prop.\ \ref{prop:policy} (common cost changes) & \lean{dispersion\_identity}, \lean{required\_cost\_change}, \lean{required\_cost\_change\_general} \\
-Cor.\ \ref{cor:advalorem} (ad valorem tax) & \lean{centered\_foc}, \lean{ad\_valorem\_scaling}; the first-order condition characterizes the best response: \lean{advalorem\_foc\_optimal} \\
 Two firms (Section \ref{sec:geometry}) & \lean{two\_firms\_identified} \\
 \bottomrule
 \end{tabular}
@@ -59,18 +34,28 @@ Two firms (Section \ref{sec:geometry}) & \lean{two\_firms\_identified} \\
 
 \begin{table}[H]
 \centering
-\caption{Results of Section \ref{sec:inverse} and Appendix \ref{sec:accounting} verified in Lean}
+\caption{Results of Section \ref{sec:inverse} verified in Lean}
 \label{tab:leaninverse}
 \footnotesize
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}}
 \toprule
 Result & Lean theorems \\
 \midrule
-Prop.\ \ref{prop:inverse} (smallest cost difference) & Ceiling \eqref{eq:Hbar} on the HHI of nonnegative shares with spread at most $\delta$: \lean{sumsq\_ceiling}, \lean{hhi\_ceiling}, \lean{hhi\_ceiling\_spread}; without the bottom at zero: \lean{range\_dispersion\_sharp}, \lean{hhi\_spread\_sharp}, \lean{int\_mul\_sub\_le\_half}. The ceiling is attained: \lean{two\_point\_attains}, \lean{zero\_floor\_attains}. Under Cournot: \lean{cournot\_min\_cost\_range}, \lean{cournot\_cost\_gap} \\
-Conduct and average markups (Section \ref{sec:inverse}; Appendix \ref{sec:accounting}) & Equations \eqref{eq:conductfamily} and \eqref{eq:conductplane}: \lean{conduct\_cost\_gap\_cv}, \lean{conduct\_cost\_gap\_pw}, \lean{conduct\_lerner\_cv}, \lean{conduct\_lerner\_pw}. Accounting markups \eqref{eq:accounting}: \lean{accounting\_lerner}, \lean{accounting\_lerner\_weighted}, \lean{accounting\_band} \\
+Prop.\ \ref{prop:inverse} (smallest cost difference) & Ceiling \eqref{eq:Hbar} on the HHI of nonnegative shares with spread at most $\delta$: \lean{sumsq\_ceiling}, \lean{hhi\_ceiling}, \lean{hhi\_ceiling\_spread}; without the bottom at zero: \lean{range\_dispersion\_sharp}, \lean{hhi\_spread\_sharp}, \lean{int\_mul\_sub\_le\_half}. Candidate witnesses: \lean{two\_point\_attains}, \lean{two\_point\_feasible}, \lean{zero\_floor\_attains}. Filling intermediate HHIs and equivalence given a maximizing witness: \lean{hhi\_intermediate\_spread}, \lean{hhi\_feasible\_iff\_of\_ceiling\_witness}. Positive-width cost necessity and the unrestricted first-order cost witness: \lean{cournot\_min\_cost\_range}, \lean{cournot\_cost\_gap}, \lean{cournot\_foc\_cost\_band\_witness}. Fixed-share equivalence and zero spread: \lean{foc\_band\_iff\_spread}, \lean{zero\_spread\_hhi} \\
+Conduct and average markups (Section \ref{sec:inverse}) & Pairwise gap and weighted markup identities in \eqref{eq:conductplane} conditional on \eqref{eq:conductfamily}: \lean{conduct\_cost\_gap\_cv}, \lean{conduct\_cost\_gap\_pw}, \lean{conduct\_lerner\_cv}, \lean{conduct\_lerner\_pw} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+{\sloppy Fourteen of the 90 theorems concern three extensions that were developed alongside this
+paper and are not part of it: comparisons of the same sellers across two dates
+(\lean{dispersion\_identity}, \lean{required\_cost\_change},
+\lean{required\_cost\_change\_general}, \lean{centered\_foc}, \lean{ad\_valorem\_scaling},
+\lean{tax\_radius\_scaling}, \lean{advalorem\_foc\_optimal}), buyers of a homogeneous good
+(\lean{buyer\_payoff}, \lean{buyer\_gain\_le}, \lean{buyer\_gain\_attained}), and bounds on
+average markups from accounting ratios (\lean{accounting\_lerner},
+\lean{accounting\_lerner\_weighted}, \lean{accounting\_totals}, \lean{accounting\_band}).
+They remain in the Lean project and compile with it, but no result in this paper uses them.\par}
 
 \begin{table}[H]
 \centering
@@ -81,27 +66,25 @@ Conduct and average markups (Section \ref{sec:inverse}; Appendix \ref{sec:accoun
 \toprule
 Statement & How it is checked \\
 \midrule
-Convexity of the gain $\phi_Q$ in own quantity where it is not the quadratic \eqref{eq:gain} (used in Props.\ \ref{prop:lower} and \ref{prop:upper} to establish that admissible quantities form an interval) & Numerically only: second differences on a grid for 2,000 randomly drawn markets, including zero prices and firms that do best by selling nothing \\
+Convexity of the gain $\phi_Q$ in own quantity across all regimes (used in Props.\ \ref{prop:lower} and \ref{prop:upper} to establish that admissible quantities form an interval) & Numerically only: second differences on a grid for 2,000 randomly drawn markets, including zero prices and firms that do best by selling nothing \\
 That $G_L$ and $G_U$ are the smallest and largest values of the largest gain (assembly of Props.\ \ref{prop:lower} and \ref{prop:upper} from the verified parts) & Numerically only: a fine grid of the circle of divisions for 797 experimental outcomes with three firms \\
-Prop.\ \ref{prop:inverse}: solving the ceiling \eqref{eq:Hbar} for $\delta$ to obtain the closed form \eqref{eq:Delta} (the ceiling and its attainment are verified; the inversion is not) & Numerically only: the closed form against the search over interval positions of Proposition \ref{prop:range} on a grid of $(n,H)$, and against 1.6 million random share vectors with three to six firms \\
+Prop.\ \ref{prop:inverse}: solving the ceiling \eqref{eq:Hbar} for $\delta$ to obtain the closed form \eqref{eq:Delta} (the ceiling bound, candidate constructions, and interpolation are checked individually; selection and inversion are assembled analytically) & Numerically only: the closed form against the search over interval positions of Proposition \ref{prop:range} on a grid of $(n,H)$, and against 1.6 million random share vectors with three to six firms \\
 Prop.\ \ref{prop:largest}: $\smin(H)=H$ if and only if $1/H$ is an integer & Numerically only: a grid of values of $H$ \\
-Prop.\ \ref{prop:permute}: equality of the distributions of measured data under exchangeable errors & Argument in Appendix \ref{app:proofs} only; no numerical check \\
+Prop.\ \ref{prop:permute}: equality of the distributions of measured data under the joint relabeling invariance assumption & Argument in Appendix \ref{app:proofs} only; no numerical check \\
 Prop.\ \ref{prop:gains}: that the capacity $K$ does not bind on best responses & Assumed in the statement \\
 Remarks that binding capacity leaves the cost-floor condition valid but not the cost-dispersion condition (Sections \ref{sec:cournot} and \ref{sec:range}) & Argument in the text only \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Subject to the unformalized steps listed in Table \ref{tab:notlean}, the formalization
-verifies the soundness of the core test inequalities (ensuring that a market-level
-rejection is never wrong given the maintained demand and cost information), all algebraic
-identities, and the attainment claims showing that the bounds on shares and quantities
-cannot be sharpened. The buyers' version in Appendix \ref{sec:buyers} follows from the
-same algebra under a change of notation, which the two buyer theorems verify explicitly.
-Lean guarantees that each theorem follows from its hypotheses as coded in the source
-files; it does not check that those formal statements match the prose of the paper (which
-Tables \ref{tab:lean} and \ref{tab:leaninverse} allow readers to inspect directly) or
-verify the empirical programs. All numerical checks reside in \texttt{06\_checks.py}, in
+Lean checks the individual steps listed in the tables, while the paper separately
+establishes or states admissible floor indices and degenerate cases, the economic
+assumptions behind shutdown and global optimality, and the exact projection for
+disclosure. In addition, the convex endpoint lemma presupposes convexity, endpoint
+attainment in the economic feasible set requires checking the boundary constraints. Lean guarantees that each theorem follows from its
+hypotheses as coded in the source files; it does not check that those formal statements
+match the prose of the paper (which Tables \ref{tab:lean} and \ref{tab:leaninverse} allow
+readers to inspect directly) or verify the empirical programs. All numerical checks reside in \texttt{06\_checks.py}, in
 assertions inside the experimental and maize scripts, in the software test suite, and,
-for Section \ref{sec:inverse} and Appendix \ref{sec:accounting}, in
+for Section \ref{sec:inverse}, in
 \texttt{00\_checks.py} of the inverse-bounds analysis.

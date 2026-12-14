@@ -31,11 +31,6 @@ min_cost_gap(quantity=100, hhi=0.26, n=5, slope=1)
 sphere_test(df, hhi="h", price="p", quantity="q", n=5, cost_low="lo", cost_high="hi", slope=1, tol=5)
 ```
 
-For buyers of a homogeneous good, see the "Buyers" section of `../README.md`: for
-example, five buyers with marginal value 100, purchase price 55, total purchases 45, and
-supply slope 1 give `band_test(price=100, quantity=45, hhi=0.2, n=5, cost_low=55,
-cost_high=55, slope=1, tol=1)`, which fails in the "less competitive" direction.
-
 `help(cournotsphere)`, `help(floor_test)` and `help(band_test)` document every argument
 and returned value. Other functions: `smallest_largest_share(hhi)`,
 `largest_share_bound(hhi, n)`, `quantity_interval(quantity, hhi, n)`.

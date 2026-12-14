@@ -3,24 +3,51 @@
 Empirical studies of market power take a stand on how firms compete. For a homogeneous
 good, the standard assumption is Cournot competition: each firm chooses its quantity
 taking its rivals' quantities as given. This assumption underpins models of international
-trade \citep{BranderKrugman1983}, empirical studies of cement and
-electricity \citep{Ryan2012,FowlieReguantRyan2016,BushnellMansurSaravia2008,LeoneMacchiavelloReed2025},
+trade \citep{BranderKrugman1983}, empirical studies of cement and electricity
+\citep{Ryan2012,FowlieReguantRyan2016,BushnellMansurSaravia2008,LeoneMacchiavelloReed2025},
 and benchmarks for agricultural markets in developing countries, where a rural market may
-have only three or four grain traders \citep{BergquistDinerstein2020}. Variants of
-Cournot also underlie models of markups in open economies
+have only three or four grain traders \citep{BergquistDinerstein2020}. Related
+quantity-competition models also underlie calibrations of markups in open economies
 \citep{AtkesonBurstein2008,EdmondMidriganXu2015} and wage markdowns in concentrated labor
 markets \citep{BergerHerkenhoffMongey2022,Felix2026}. Across these literatures,
-researchers often estimate or calibrate demand parameters and
-impose Cournot conduct by assumption. Yet conclusions about market power, and about the
-prices consumers pay and producers receive, depend directly on whether that conduct
-assumption holds \citep{AtkinDonaldson2015,BergquistDinerstein2020,Chatterjee2023}.
+researchers often estimate or calibrate demand parameters and impose Cournot conduct by
+assumption. Yet conclusions about market power, and about the prices consumers pay and
+producers receive, depend on whether that conduct assumption holds
+\citep{BergquistDinerstein2020,Chatterjee2023}.
+
+Homogeneous-good Cournot remains the working benchmark whenever market power is assessed
+from aggregate statistics: it is the model that maps the Herfindahl--Hirschman index
+(HHI) into average price-cost margins \citep{CowlingWaterson1976}, and it arises when
+firms commit to capacity before competing on price \citep{KrepsScheinkman1983}. Where
+firm- or product-level data and demand shifters exist, richer models of conduct can be
+estimated and tested directly. Many empirical and policy questions, however, arise where only market-level aggregates
+are available.
+
+In three such settings, substantive conclusions depend on whether Cournot holds. First, in concentration-based merger review,
+HHI thresholds rest on the Cournot link between concentration and margins
+\citep{MergerGuidelines2023}, and recent work derives the efficiencies a merger needs to
+leave consumers unharmed within the same model
+\citep{FarrellShapiro1990,NockeWhinston2022}. If firms are not playing Cournot---for
+instance, if they already coordinate---those thresholds need not measure the efficiencies
+required. Second, in thin agricultural and input markets, how much of a subsidy, a
+trade-cost reduction, or a carbon price reaches farmers or consumers depends on conduct
+through pass-through \citep{WeylFabinger2013,AtkinDonaldson2015,FowlieReguantRyan2016}.
+In the Kenyan maize markets studied below, Cournot at the observed HHI implies a median
+average markup of about 16\% of price, against about 42\% under the conduct estimated by
+\citet{BergquistDinerstein2020} (Section \ref{sec:inverse}). Third, in quantitative trade
+and labor models, assumed conduct translates observed concentration into markups and
+markdowns, shaping the implied welfare costs of market power and pro-competitive gains
+from trade; the conditions derived here apply to the homogeneous-good special cases of
+these models. In each case, Cournot is imposed because it is the model the available
+aggregates can support. Testing Cournot on those same aggregates checks the assumption on
+which those conclusions rest.
 
 In practice, Cournot conduct is rarely tested, because standard conduct tests are
 data-intensive. In industrial organization, testing conduct typically relies on
 instruments that shift or rotate demand while remaining excluded from marginal cost
 \citep{bresnahan1982,lau1982,BerryHaile2014}, with recent work building formal tests on
 such exclusion restrictions using firm- or product-level data
-\citep{BackusConlonSinkinson2021,DuarteEtAl2024Testing}.\footnote{In
+\citep{DuarteEtAl2024Testing}.\footnote{See also \citet{BackusConlonSinkinson2021}. In
 \citet{BerryHaile2014} and the differentiated-products literature, ``market-level data''
 refers to product- or firm-level prices and shares across markets, as opposed to
 consumer-level micro data. In this paper, market-level data are more aggregated:
@@ -38,40 +65,35 @@ are confidential.
 In this paper, I derive necessary conditions for Cournot competition in a homogeneous
 good that can be checked before the assumption is imposed, using neither cost shocks nor
 firm-level sales. The conditions require only market-level statistics that a holder of
-firm records can publish---the sellers' Herfindahl--Hirschman index (HHI) and, depending
-on the version, total sales, the number of sellers, and price---paired with the local
-elasticity or slope of demand and bounds on marginal costs (Table
-\ref{tab:requirements}). Demand curvature is not required. The trade-off is generality:
-rather than estimating a conduct parameter, the conditions ask whether Cournot is
-compatible with the data, substituting assumptions on costs for exogenous cost shocks.
+firm records can publish---the sellers' HHI and, depending on the version, total sales,
+the number of sellers, and price---paired with the local elasticity or slope of demand
+and bounds on marginal costs (Table \ref{tab:requirements}). Demand curvature is not
+required. The trade-off is that the conditions test compatibility rather than estimating
+a conduct parameter, substituting bounds on costs for exogenous cost shocks.
 
-Economists object to reading the HHI on its own as a measure of market power,
-since concentration can rise when efficient firms expand
-\citep[see][]{Syverson2019,BerryGaynorScottMorton2019}. While the HHI alone is not
-evidence of market power, I show that it carries testable implications for conduct.
-Paired with price, total sales, and maintained assumptions on demand and costs, the HHI
-can rule out static Cournot equilibrium---and, when costs are bounded on both sides, can
-indicate whether static incentives point to more or less competitive conduct than
-Cournot.
+Economists object to reading the HHI on its own as a measure of market power, since
+concentration can rise when efficient firms expand.\footnote{See \citet{Syverson2019} and
+\citet{BerryGaynorScottMorton2019}.} While the HHI alone does not
+measure market power, I show that it carries testable implications for conduct. Paired
+with price, total sales, and maintained assumptions on demand and costs, the HHI can rule
+out static Cournot equilibrium---and, when costs are bounded on both sides, can indicate
+whether static incentives point to more or less competitive conduct than Cournot.
 
-The argument proceeds in two steps. The first is a familiar firm-level idea in industrial
-organization: inverting first-order conditions to recover the marginal costs implied by
-an assumed model of conduct and comparing them with what is known about costs
-\citep{GenesoveMullin1998,Wolfram1999}. Under Cournot, each firm equates its markup to
-the local slope of inverse demand times its own output, $P - MC_i(q_i) = B q_i$. Dividing
-by price, a firm's market share equals its price-cost margin scaled by the absolute
-elasticity of demand $\eta$:
+The argument proceeds in two steps. First, inverting firm-level Cournot first-order
+conditions recovers the marginal costs implied by the model, which can then be compared
+with what is known about costs \citep{GenesoveMullin1998,Wolfram1999}. Under Cournot,
+each active firm equates its markup to the local slope of inverse demand times its own
+output, $P - MC_i(q_i) = B q_i$. Dividing by price, a firm's market share equals its
+price-cost margin scaled by the absolute elasticity of demand $\eta$:
 \begin{equation*}
  s_i = \eta\,\Big(1 - \frac{MC_i}{P}\Big).
 \end{equation*}
-Whereas the \citet{CowlingWaterson1976} identity uses the HHI only to pin down the
-share-weighted average margin, Cournot requires this condition to hold for every firm
-simultaneously. Replacing direct cost records with a restriction on
-marginal costs---a floor, a band, or a bound on cross-firm cost differences---turns these
-first-order conditions into restrictions on individual market shares, such as a cap
-$\max_i s_i \leq \eta(1-\cfloor/P)$ on the largest firm's share.\footnote{Without any
-restriction on costs, this step has no content, since some profile of marginal costs
-rationalizes any division of sales (Proposition \ref{prop:nocost}).}
+Replacing direct cost records with a restriction on marginal costs---a floor, a band, or
+a bound on cross-firm cost differences---turns these first-order conditions into
+restrictions on every firm's market share, such as a cap $\max_i s_i \leq \eta(1-\cfloor/P)$
+on the largest firm's share.\footnote{Without any restriction on costs, this step has no
+content, since some profile of marginal costs rationalizes any division of sales
+(Proposition \ref{prop:nocost}).}
 
 My contribution is the second step: carrying these firm-level checks over to settings
 where individual firms' sales are unobserved and only market-level data $(P, Q, n, H)$
@@ -82,28 +104,27 @@ shares sum to one, the HHI decomposes as
 \end{equation*}
 The HHI therefore measures how far the market sits from an equal division of sales. With
 two firms, the line of possible divisions crosses the HHI circle at two mirror-image
-points, revealing both shares and leaving only firms' identities unknown. With three
+points, pinning down both shares and leaving only firms' identities unknown. With three
 firms, the possible divisions form a triangle, and fixing the HHI traces a circle around
 the equal-share center (Figure \ref{fig:three_firms}, Panel A). With $n$ firms, fixing
 the HHI leaves a sphere of dimension $n-2$ with radius $\sqrt{H-1/n}$, centered at equal
 shares and clipped by the simplex. The radius fixes how unequal sales are, while the
 sphere's symmetry ensures that the HHI says nothing about which firms are large.
 
-How does Cournot connect to this sphere? Each firm's first-order condition depends
-linearly on its own share and its own cost, using the same rule for every firm. A
-restriction on costs therefore carves out a cap or box in share space that, like the HHI
-sphere, never needs to identify individual firms. Testing Cournot from market-level data
-then reduces to a single geometric question: does the HHI sphere intersect the region that
-Cournot and the cost restriction allow (Figure \ref{fig:three_firms}, Panel B)? If the
-sphere lies outside that region, then no division of sales consistent with total output
-and the HHI can leave every firm best-responding, and the data reject Cournot jointly
-with the maintained demand and cost assumptions.\footnote{If the sphere
-meets the admissible region, Cournot remains possible, though firm-level sales could
-still uncover a violation. The conditions are therefore necessary rather than sufficient;
-for brevity, I refer to them as the test.} Because individual shares on the sphere are
-unobserved, the test depends only on the sphere's extreme points relative to the
-admissible region, which occur at symmetric divisions with two or three distinct shares
-and admit closed-form checks for any $n$.
+Under Cournot, each firm's first-order condition depends linearly on its own share and
+its own cost, using the same rule for every firm. A restriction on costs therefore carves
+out a cap or box in share space that, like the HHI sphere, does not depend on firm
+identities. Testing Cournot from market-level data reduces to a single geometric
+question: does the HHI sphere intersect the region that Cournot and the cost restriction
+allow (Figure \ref{fig:three_firms}, Panel B)? If the sphere lies outside that region, no
+division of sales consistent with total output and the HHI can satisfy every firm's
+first-order condition, and the data reject Cournot jointly with the maintained demand and
+cost assumptions.\footnote{If the sphere meets the admissible region, Cournot remains
+possible, though firm-level sales could still uncover a violation. The conditions are
+therefore necessary rather than sufficient; for brevity, I refer to them as the test.}
+Because individual shares on the sphere are unobserved, the test depends only on the
+sphere's extreme points relative to the admissible region, which occur at symmetric
+divisions with two or three distinct shares and admit closed-form checks for any $n$.
 
 \begin{figure}[t]
 \centering
@@ -122,6 +143,23 @@ HHI of 0.38, lies entirely outside it: every division with that HHI has a firm a
 cap, so Cournot is rejected without knowing any firm's share.
 \end{minipage}
 \end{figure}
+
+This distinction separates what was already known from what the geometry adds. Two tools
+were already available: inverting first-order conditions with firm-level sales recovers
+each firm's implied marginal cost, and the \citet{CowlingWaterson1976} identity uses the
+HHI alone to recover the share-weighted average margin $H/\eta$. The first requires
+firm-level data; the second restricts only an average, says nothing about how costs
+differ across firms, and against a cost floor is strictly weaker than the condition
+derived here whenever $1/H$ is not an integer. The geometry characterizes the exact set
+of firm-level divisions of sales, and hence of first-order conditions, that reported
+aggregates allow, turning each firm-level restriction into a sharp, closed-form condition
+on $(P,Q,n,H)$. Three capabilities follow that earlier tools did not provide. First,
+Cournot can be rejected in a single market observed once from published aggregates,
+without instruments, cost shocks, or individual firms' sales. Second, Cournot can be
+rejected under a bound on cross-firm cost differences, where market-level data without
+the HHI carry no information at all. Third, the same conditions answer the converse
+question: what imposing Cournot on aggregates requires one to believe about unobserved
+costs (Section \ref{sec:inverse}).
 
 The shape of the Cournot-admissible region depends on what is known about marginal costs.
 I develop three versions of the test. First, when marginal costs are bounded below by a
@@ -149,40 +187,34 @@ within a market are bounded, Cournot ties cost differences directly to sales dif
 in proportion to the slope of demand, and the HHI yields a sharp lower bound on the
 required cost spread. Without the HHI, market-level data carry no information in this
 case, because equal sales are always feasible. Rejections under this version do not pin
-down whether conduct is more or less competitive than Cournot.\footnote{When the same
-sellers are observed at two dates, restrictions on how costs changed (such as a common
-per-unit or ad valorem tax) can replace cross-sectional cost bounds (Appendix
-\ref{sec:twodates}).}
+down whether conduct is more or less competitive than Cournot.
 
-I evaluate the test in two settings where individual sellers' quantities are recorded
-and can be withheld to benchmark the market-level screen against firm-level checks.
-First, I use three published quantity-competition experiments
-\citep{HuckNormannOechssler2004,ApesteguiaHuckOechsslerWeidenholzer2010,HuckNormannOechssler2002},
-where demand, costs, and every firm's quantity are observed across 1,740 market-round
-outcomes. Of these, 1,420 leave at least one firm with a deviation gain above 5\% of
-one-period Cournot profit. Withholding individual quantities, price and total sales alone
-detect 1,020 failures (72\%). Adding the HHI detects 1,289 (91\%), with zero false
-rejections by construction among the 320 passing outcomes, and cuts inconclusive
-outcomes from 650 to 170.
-
-Second, I apply the test to actual markets with few sellers and no cost records: the 60
+I evaluate the test in field data where individual sellers' quantities are recorded and
+can be withheld to benchmark the market-level screen against firm-level checks: the 60
 open-air maize markets in western Kenya studied by \citet{BergquistDinerstein2020}, whose
-randomized experiments reject Cournot and point to joint profit maximization. Computing
-the HHI from their enumerator records, withholding trader sales, and applying the
-cost-dispersion test with their estimated demand slopes, I find that Cournot requires
-traders in the same market-week to have marginal costs differing by at least 14\% of
-price in the median market-week. If marginal costs differ by at most 15\% of price (the
-size of the larger subsidy in their experiment), market-level data reject Cournot in 275
-of 592 market-weeks (46\%), recovering 84\% of the 327 trader-level rejections under the
-same cost bound and demand slopes, whereas market-level data without the HHI reject
-none.\footnote{The rejection rate depends on the assumed cost spread, the estimated
-demand slopes, and the absence of binding capacity constraints, while the collusive
-direction comes from the authors' experimental pass-through evidence.} Simulations
-(Section \ref{sec:simulations}) delineate the test's statistical and structural limits:
-market-level data approach or match firm-level power when conduct shifts price or total
-sales, or shifts sales inequality by more than measurement noise and HHI rounding bins,
-but have no power when conduct only reassigns quantities across firms with different
-costs.
+randomized experiments reject Cournot and point to joint profit maximization (Section
+\ref{sec:maize}). Computing the HHI from their enumerator records, withholding trader
+sales, and applying the cost-dispersion test with their estimated demand slopes, I find
+that Cournot requires traders in the same market-week to have marginal costs differing by
+at least 14\% of price in the median market-week. If marginal costs differ by at most
+15\% of price (the size of the larger subsidy in their experiment), market-level data
+reject Cournot in 275 of 592 market-weeks (46\%), recovering 84\% of the 327 trader-level
+rejections under the same cost bound and demand slopes, whereas market-level data without
+the HHI reject none.\footnote{The rejection rate depends on the assumed cost spread, the
+estimated demand slopes, and the absence of binding capacity constraints, while the
+collusive direction comes from the authors' experimental pass-through evidence.}
+
+Additional evidence in the appendices benchmarks the test where demand and costs are
+known and delineates its statistical and structural limits. In three published
+quantity-competition experiments
+\citep{HuckNormannOechssler2004,ApesteguiaHuckOechsslerWeidenholzer2010,HuckNormannOechssler2002},
+adding the HHI to price and total sales raises detection of firm-level Cournot failures
+from 72\% to 91\% across 1,740 market-round outcomes, with zero false rejections by
+construction, and reduces inconclusive outcomes from 650 to 170 (Appendix
+\ref{app:experiments}). Simulations further show that market-level data approach or match
+firm-level power when conduct shifts price, total sales, or sales inequality beyond
+measurement noise and HHI rounding bins, while having no power when conduct only
+reassigns quantities across firms with different costs (Appendix \ref{app:simulations}).
 
 The same geometry also answers a different question. Under constant marginal costs, it
 states what imposing Cournot on market-level data requires one to believe (Section \ref{sec:inverse}). For any
@@ -212,19 +244,25 @@ rejection is a joint rejection of static Cournot incentives and the maintained d
 cost assumptions; it is a statement about a model of conduct, not about legality. Outside
 settings where the four conditions hold, failing to reject is uninformative.}
 
-Beyond empirical research, the geometry bears on antitrust screening and data
-confidentiality. U.S.\ merger guidelines anchor concentration screening in the HHI,
-treating markets above 1,800 on a 10,000-point scale as highly concentrated
-\citep{MergerGuidelines2023}, a reading rooted in the Cournot link between concentration
-and average price-cost margins \citep{CowlingWaterson1976}.\footnote{Throughout the
-paper, the HHI is scaled on $[0,1]$, so 1,800 on the 10,000-point scale corresponds to
-0.18.} The conditions derived here check whether those same aggregates are consistent
-with the conduct that justifies that reading. Moreover, some statistical agencies and data
-assemblers already publish seller counts and HHIs without releasing firm sales, as the
+Beyond empirical research, the geometry applies to two settings where only aggregates are
+available by design: concentration-based merger screening and the release of confidential
+firm data. U.S.\ merger guidelines anchor concentration screening in the HHI, treating
+markets above 1,800 on a 10,000-point scale as highly concentrated
+\citep{MergerGuidelines2023}, a benchmark rooted in the Cournot link between
+concentration and average price-cost margins \citep{CowlingWaterson1976}.\footnote{Throughout
+the paper, the HHI is scaled on $[0,1]$, so 1,800 on the 10,000-point scale corresponds
+to 0.18.} \citet{NockeWhinston2022} show that, in homogeneous-good Cournot, the
+efficiencies a merger needs to leave consumers unharmed depend on the merging firms'
+shares and the demand elasticity rather than on the level of the HHI, and they argue for
+screens based mainly on the change in the HHI. Within the same model, the level of the
+HHI plays a different role here: together with the number of firms and the elasticity, it
+checks whether the Cournot premise behind those thresholds is consistent with the
+pre-merger market (Section \ref{sec:mergers}). Separately, statistical agencies and data
+providers already publish seller counts and HHIs without releasing firm sales, as the
 U.S.\ Census Bureau does for manufacturing \citep{Census2006} and the World Bank's
 Exporter Dynamics Database does from customs records
-\citep{FernandesFreundPierola2016}. The sphere geometry clarifies both sides of the
-confidentiality trade-off: publishing $(Q,n,H)$ retains most of the firm-level rejections
-in the benchmarks studied here while disclosing only an explicit interval for any
-individual firm's sales whenever $n \geq 3$, though it cannot detect violations that only
-reassign quantities across firms with different costs.
+\citep{FernandesFreundPierola2016}. The sphere geometry makes both sides of the
+confidentiality trade-off explicit. Publishing $(Q,n,H)$ retains most of the firm-level
+rejections in the empirical benchmark studied here while disclosing only a bounded interval for
+any individual firm's sales whenever $n \geq 3$, though it cannot detect violations that
+only reassign quantities across firms with different costs.

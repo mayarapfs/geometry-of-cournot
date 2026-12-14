@@ -8,7 +8,7 @@ under the file name shown. The programs in `code/` then read the files as they a
 `run_all.sh` skips any program whose inputs are missing and leaves the shipped
 `results/` and `paper/figures/` in place.
 
-## Laboratory experiments (Sections on simulations and experiments)
+## Laboratory experiments (appendices on experiments and simulations)
 
 The three data sets are the authors' replication files, deposited at heiDATA, the data
 repository of Heidelberg University (https://heidata.uni-heidelberg.de).
@@ -42,11 +42,4 @@ outputs and are used as distributed; their MATLAB estimation was not rerun.
 `10_maize.py` then writes `data/maize/market_weeks.csv` and
 `data/maize/market_weeks_tested.csv` (one row per market and week), which
 `11_maize_robustness.py` reads.
-
-## India's imports of phosphate rock (one footnote)
-
-`07_policy.py` reads `india_phosphate_wits_annual.csv` and
-`india_phosphate_wits_historical_2006_2009.csv`: India's imports of phosphate rock by
-origin and year, extracted from the World Integrated Trade Solution of the World Bank
-(https://wits.worldbank.org). The columns the program uses are listed at its top.
 

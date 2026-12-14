@@ -20,8 +20,8 @@ https://youtu.be/-tK-OqOs3CA.
 | `code/` | Python programs behind every number, table and figure (`geometry.py` holds the calculations of Sections 2 to 4) |
 | `data/` | Only `data/README.md`: where to download each input. No data from other papers is redistributed here |
 | `results/` | Outputs of the programs, as cited in the paper |
-| `additional_analyses/inverse_bounds/` | Programs and results behind Section 8 (costs implied by Cournot) |
-| `lean/` | Lean 4 proofs: 80 theorems; `lean/VERIFICATION.md` maps each proposition to its theorems and lists what is not formalized |
+| `additional_analyses/inverse_bounds/` | Programs and results behind Section 7 (costs implied by Cournot) |
+| `lean/` | Lean 4 proofs: 90 theorems in five modules (Basic 36, Attainment 21, Subset 3, InverseBounds 24, Applications 6); `lean/VERIFICATION.md` maps each proposition to its theorems and lists what is not formalized |
 | `packages/` | `cournotsphere` (provisional name) in Python, R and Stata |
 
 ## Reproducing everything
@@ -40,12 +40,12 @@ or one part at a time: `./run_all.sh code`, `packages`, `paper`, `lean`.
   `newtx` if installed and falls back to `txfonts`.
 - **Proofs.** `lean/README.md`. In short: install `elan`, then from `lean/` run
   `lake exe cache get` and `./check_axioms.sh`. Rerun on December 7, 2026 with Lean 4.36.0:
-  80 theorems checked, none using `sorry`.
+  90 theorems checked, none using `sorry`.
 
 ## What has and has not been verified
 
 - The proofs compile with no `sorry` and use only Lean's three standard axioms. What is
-  not formalized is listed in the paper's Appendix B and in `lean/VERIFICATION.md`, with
+  not formalized is listed in the paper's Appendix G and in `lean/VERIFICATION.md`, with
   the way each statement is checked; most of those are checked numerically only.
 - The Python package is tested against brute force. **The R and Stata versions have not
   been executed**; `packages/R/test_cases.R` and `packages/stata/cournotsphere_test.do`

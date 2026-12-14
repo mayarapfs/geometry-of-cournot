@@ -15,7 +15,7 @@ HHI consistent with Cournot? This folder turns the question around in three step
 3. **Accounting markups.** How can accounting data on profitability be turned into a range
    for the sales-weighted *marginal* markup, which then enters step 2?
 
-Each step is applied to the Kenyan maize market-weeks of Section 8.
+Each step is applied to the Kenyan maize market-weeks of Section 6.
 
 ## Status of each result
 
@@ -24,7 +24,7 @@ Each step is applied to the Kenyan maize market-weeks of Section 8.
 | Closed form for $\Delta(n,H)$ and its inverse $\bar H(n,\delta)$ (equations 2-3) | Derived here by solving the candidate configurations of Proposition 10 in closed form. Checked numerically: 3,300 grid points against the paper's algorithm (largest difference $7\times10^{-8}$, the bisection tolerance) and 1.6 million random share vectors with $n=3,\dots,6$ (no violation). **Not formalized in Lean.** |
 | Conduct-HHI plane (equation 5) | Algebra of first-order conditions for two standard conduct families. Assumes constant marginal costs. Not in Lean. |
 | Accounting map (equation 6) | An identity once one assumes $MC_i=\gamma_i\,AVC_i$ at the observed output. The assumption, not the algebra, carries the content. |
-| Maize numbers | Computed from `data/maize/market_weeks.csv`; the HHI-based rejection counts reproduce the paper's maize rejection table (Section 8) exactly (497, 370, 275, 156, 66). |
+| Maize numbers | Computed from `data/maize/market_weeks.csv`; the HHI-based rejection counts reproduce the paper's maize rejection table (Section 6) exactly (497, 370, 275, 156, 66). |
 
 ## 1. The smallest cost bound that admits Cournot
 
@@ -92,7 +92,7 @@ number of traders. Quantiles (percent of price):
 | $2\,\mathrm{sd}(s)/\eta$ (even-$n$ formula applied to all) | 3.4 | 6.8 | 13.5 | 25.3 | 48.8 |
 | Cost gap implied by traders' sales | 4.3 | 8.9 | 16.9 | 31.5 | 58.6 |
 
-The first and third rows match Section 8 of the paper.
+The first and third rows match Section 6 of the paper.
 
 ## 2. Without the HHI: frontiers from sales and the number of firms
 
@@ -154,10 +154,10 @@ $\bar H(n,\eta\omega)/\eta$. In the maize data the medians of these two ends are
 HHI), $1/\eta$ (joint profit maximization) and $(1.07-0.07H)/\eta$ (the authors' conduct
 estimate) are 15.8%, 40.4% and 42.2%.
 
-**Markdowns.** The same algebra applies to buyers of a homogeneous input (the paper's
-Appendix on buyers): replace the demand elasticity with the supply elasticity facing the
-buyers, price with the input price, and cost differences with differences in marginal
-revenue products. A prior on typical markdowns plays the role of $\bar L$.
+**Markdowns.** The same algebra applies to buyers of a homogeneous input: replace the
+demand elasticity with the supply elasticity facing the buyers, price with the input
+price, and cost differences with differences in marginal revenue products. A prior on
+typical markdowns plays the role of $\bar L$.
 
 ## 3. From accounting profitability to marginal markups
 

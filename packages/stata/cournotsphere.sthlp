@@ -171,17 +171,6 @@ binding capacity, the gains from selling more are overstated. The direction of a
 describes incentives at the observed outcome and does not by itself identify the conduct
 that produced it.
 
-{pstd}
-{it:Buyers.} The same commands apply to buyers that compete in quantities for a
-homogeneous good. Use the buyers' shares of purchases for the HHI, total purchases for
-the quantity, and the slope of inverse supply in {opt slope()}. With {it:W} the price of
-the good and buyers' marginal values between {it:v_low} and {it:v_high}, run
-{cmd:cournotsphere band} with {opt price(v_high)}, {opt clow(W)}, and
-{opt chigh(W + v_high - v_low)}. A failure labelled "less competitive" then means that
-some buyer would gain by buying more. {cmd:cournotsphere gap} with the slope of supply
-gives the smallest difference in buyers' marginal values consistent with Cournot.
-
-
 {title:Examples}
 
 {phang2}{cmd:. clear}{p_end}

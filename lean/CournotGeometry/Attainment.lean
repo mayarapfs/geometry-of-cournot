@@ -1,3 +1,4 @@
+module
 /-
   The Geometry of Cournot Competition — second file of machine-checked statements.
 
@@ -7,9 +8,11 @@
   zero price and the shutdown case in the deviation gain, the buyers' version, the
   direction of a failure, and the pieces of the test with an unknown level of costs.
 -/
-import CournotGeometry.Basic
+public import CournotGeometry.Basic
 
 open Finset BigOperators
+
+@[expose] public section
 
 namespace CournotGeometry
 
@@ -82,7 +85,8 @@ theorem smin_attained (n j : ℕ) (hj : 0 < j) (hjn : j < n) (H : ℝ)
 /-- **Proposition 2, boundary.**  If `1/(n−1) ≤ H ≤ 1` there is a division of sales among
 `n ≥ 2` firms with HHI `H` in which the last firm sells nothing: for such `H` the sphere
 reaches the boundary of the simplex.  (Stated with `j+2 ≤ n` and `1/(j+1) ≤ H ≤ 1/j`;
-every `H ∈ [1/(n−1), 1]` satisfies this for some `j ≤ n−2`.) -/
+for `n ≥ 3` every `H ∈ [1/(n−1), 1]` satisfies this for some `0 < j ≤ n−2`.
+For `n = 2`, the boundary is `(1, 0)` up to relabeling.) -/
 theorem boundary_attained (n j : ℕ) (hj : 0 < j) (hjn : j + 2 ≤ n) (H : ℝ)
     (hH1 : 1 ≤ ((j : ℝ) + 1) * H) (hH2 : (j : ℝ) * H ≤ 1) :
     ∃ s : ℕ → ℝ, (∀ i, 0 ≤ s i) ∧ s (n - 1) = 0

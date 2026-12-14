@@ -1,10 +1,9 @@
 \section{Prompts given to AI assistants} \label{app:prompts}
 
-As noted in the title footnote, earlier drafts of this paper were developed with two AI
-assistants, and a third was used for the readability revision. This appendix preserves the
-original initial prompt to OpenAI Codex verbatim and summarizes subsequent research-content
-prompts to Codex, Claude, and Gemini (omitting instructions solely about writing, formatting, or
-presentation).
+As noted in the title footnote, this paper was developed with AI assistants across
+derivations, verification, and editing. This appendix preserves the original initial
+prompt to OpenAI Codex verbatim and summarizes subsequent research-content prompts
+(omitting instructions solely about writing, formatting, or presentation).
 
 \subsection*{Initial research prompt (OpenAI Codex, November 13, 2026)}
 \begingroup
@@ -85,8 +84,9 @@ market aggregates, and distinguish what geometry can test from what it can ident
 problem. Examine whether exogenous policy changes reveal changes in conduct
 when levels cannot be identified, and test the proposed results on simulated
 data.
-\par\textit{Set aside, in part.} Only the comparison of two dates around a policy change
-remains (Appendix~\ref{sec:twodates}). The identification results require maintained
+\par\textit{Set aside.} A comparison of two dates around a policy change was in the
+appendix until December 14, 2026, when it was moved out as not central to the argument.
+The identification results require maintained
 exclusions on how policy moves relative costs, and I could check them only on simulated data.
 \item Under known or maintained Cournot conduct, examine what prices,
 quantities, and baseline comparative advantage reveal about changes in
@@ -133,15 +133,14 @@ statistical power, and identification of conduct.
 behavior or distinguish Cournot under explicit assumptions. Find downloadable
 data from published conduct experiments and compare aggregate tests with the
 incentive information in firm outputs.
-\par\textit{Set aside, in part.} The experiments are in the paper
-(Section~\ref{sec:experiments}). The further restrictions developed here are not, because no
+\par\textit{Set aside, in part.} The experiments are in Appendix~\ref{app:experiments}. The further restrictions developed here are not, because no
 public experiment matches their designs, so I could check them only on simulated data.
 \item Compare firm-level and aggregate tests in simulations where conduct
 is assigned and measurement errors are controlled. Study power as the number
 of firms or independent observations grows. Use WITS to focus the trade
 application on the best documented commodity.
-\par\textit{Set aside, in part.} The simulations are in Section~\ref{sec:simulations}. The
-trade application survives only as footnote~\ref{fn:india} (see the third request to Claude
+\par\textit{Set aside, in part.} The simulations are in Appendix~\ref{app:simulations}. The
+trade application is not in the paper (see the third request to Claude
 below).
 \end{enumerate}
 
@@ -151,8 +150,7 @@ below).
 in line with the goals of the prompts above, without overclaiming.
 \item Write the proofs in Lean so that their correctness can be checked.
 \item Carry forward one of the analyses of trade policy that had been started.
-\par\textit{Set aside.} The analysis of India's import duty cut survives only as
-footnote~\ref{fn:india}. The cut was smaller than routine changes, so the data cannot
+\par\textit{Set aside.} The analysis of India's import duty cut is not in the paper. The cut was smaller than routine changes, so the data cannot
 distinguish the prediction from no change, and I did not find the results useful.
 \item Find the papers on international trade in the leading general-interest journals
 that assume Cournot competition in a homogeneous good, and use the data in their
@@ -224,5 +222,31 @@ above, and moved the section on inconclusive markets out of the paper with it.
 be admissible at a given HHI, derive the HHI frontier when the HHI is unobserved, show
 how accounting ratios can bound average markups, verify the resulting bounds in Lean, and
 disclose in this appendix the analyses explored earlier and set aside.
+\par\textit{Set aside, in part.} The bound on average markups from accounting ratios was in
+the appendix until December 14, 2026, when it was moved out as not central to the argument.
 \end{enumerate}
 
+\emph{To Duet (December 12, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Revise the draft in response to comments from Bruno Pellegrino: make the case for
+why homogeneous-good Cournot is worth testing, separate what was already known from what
+the geometry adds, and relate the results to the use of the HHI in merger screening.
+\end{enumerate}
+
+\emph{To OpenAI Astra (December 13, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Verify that every Lean statement matches the corresponding statement and proof in
+the text, verify all Lean proofs, and correct the statements and proofs wherever the two
+differ.
+\end{enumerate}
+
+\emph{To Claude (December 14, 2026).}
+\begin{enumerate}[leftmargin=*]
+\item Read the appendices and move out of the paper any material that is not central to
+its key arguments.
+\par\textit{Set aside.} Four pieces were moved out: the counterpart of the test for buyers
+of a homogeneous good, the comparison of two dates around a common cost change, the bound on
+average markups from accounting ratios, and a survey of empirical settings suited to the
+test. None is used in the evidence reported here. Their Lean theorems remain in the
+project (Appendix~\ref{app:lean}).
+\end{enumerate}

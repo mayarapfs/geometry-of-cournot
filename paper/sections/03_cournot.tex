@@ -29,17 +29,19 @@ to the HHI:
 \end{equation}
 
 Equation \eqref{eq:cw} is a statement about an average. Cournot requires something
-stronger: equation \eqref{eq:foc} must hold for every firm simultaneously. The
-researcher observes price $P$, total sales $Q$, the number of firms $n$, and the HHI,
-along with some information on demand and costs, but does not observe individual
-quantities $q_i$. The question is whether there exists any division of $Q$ with HHI equal
-to $H$ at which equation \eqref{eq:foc} holds for every firm.\footnote{Because the tests
-rely on first-order conditions, they are necessary for Cournot; when each firm's profit
-is concave in its own quantity (as with linear demand and weakly increasing marginal
-costs), first-order conditions are also sufficient for mutual best responses. To compare
-Cournot with alternative conduct, I write the first-order condition as
+stronger: equation \eqref{eq:foc} must hold simultaneously for every active firm without
+binding capacity constraints. The researcher observes price $P$, total sales $Q$, the
+number of firms $n$, and the HHI, along with some information on demand and costs, but
+does not observe individual quantities $q_i$. The question is whether there exists any
+division of $Q$ with HHI equal to $H$ that satisfies these first-order
+conditions.\footnote{Equation \eqref{eq:foc} is necessary for Cournot equilibrium when
+demand and costs are differentiable and capacity constraints do not bind. Sufficiency
+requires global concavity of each firm's profit on its feasible deviation set together
+with the appropriate boundary inequalities (for example, under untruncated affine demand
+and weakly increasing marginal costs); a local slope alone does not ensure sufficiency. To
+compare Cournot with alternative conduct, I write the first-order condition as
 $P-MC_i(q_i)=\lambda Bq_i$, with $\lambda=1$ under Cournot and $\lambda=0$ under price
-taking, in Sections \ref{sec:approx}, \ref{sec:inverse}, and \ref{sec:simulations},
+taking, in Sections \ref{sec:approx} and \ref{sec:inverse} and Appendix \ref{app:simulations},
 noting that intermediate values need not correspond to an equilibrium of a well-defined
 game \citep{corts1999}.}
 
@@ -71,7 +73,9 @@ out the divisions of sales that require them.
 Suppose that every firm's marginal cost at its observed quantity is at least
 $\cfloor\geq0$. This floor may be zero (ruling out negative marginal costs) or a tighter
 bound, such as the price of an input used in fixed proportions. Equation \eqref{eq:foc}
-then caps every firm's market share:
+then caps each active firm's market share. Inactive firms satisfy this cap automatically:
+because total output is positive, at least one active firm has marginal cost below price,
+so $\cfloor < P$ and the cap is positive. For active firms,
 \begin{equation}
  MC_i(q_i)=P-BQs_i\geq\cfloor
  \quad\Longleftrightarrow\quad
