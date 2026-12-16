@@ -1,7 +1,8 @@
 \section{Robustness checks for Kenyan maize markets} \label{app:additional}
 
 This appendix reports the robustness checks referenced in Section \ref{sec:maize},
-addressing market clustering, demand specification, and week-to-week sales noise.
+addressing market clustering, demand specification, sampling uncertainty in the demand
+slopes, and week-to-week sales noise.
 
 First, cluster-bootstrapping the 59 markets yields 95\% confidence intervals at a 15\%
 cost spread of 41\% to 52\% for market-level rejections, 50\% to 61\% for trader-level
@@ -16,10 +17,31 @@ steeper, raising market-level rejections at a 15\% spread to 573 of 592
 market-weeks.\footnote{At a 50\% spread, the simpler specification yields 417 rejections.
 Evaluating each market-week at the fifth percentile of its slope across the authors'
 1,000 bootstrap draws of $(\delta,a)$ still yields 533 rejections at a 15\% spread and
-179 at a 50\% spread.} The general specification in Table \ref{tab:maize} is therefore the
-more conservative of the two.
+179 at a 50\% spread.} At the point estimates, the general specification in Table
+\ref{tab:maize} is therefore the more conservative of the two.
 
-Third, unequal sales in a given week do not reflect only week-to-week randomness: across
+Third, the general specification is itself imprecisely estimated, and its sampling
+uncertainty can lower rejections as well as raise them. The replication package contains
+1,000 bootstrap draws of the general demand parameters $(\delta,\mu,\sigma)$ but not the
+market-week slopes they imply, so I re-implement the authors' simulation of those slopes
+and evaluate it at the point estimates and at 300 randomly chosen draws.\footnote{The
+re-implementation follows the authors' derivative step: it draws consumers' reservation
+prices from a normal distribution truncated at each transaction price, resamples them, and
+adds up transaction-level derivatives until total market sales are reached. At the point
+estimates with 100 simulations, it has a correlation of 0.998 with the published slopes.
+For the bootstrap I use 10 simulations per draw and the same random numbers as at the point
+estimates, and rescale the published slopes by the ratio of each draw's slope to the
+point-estimate slope. Only parameter uncertainty is propagated, since the resampled
+market data of the authors' bootstrap are not in the package.} Across draws, market-level
+rejections at a 15\% spread have a median of 222 and a 5th to 95th percentile range of 133
+to 570, against 275 at the point estimates; at a 25\% spread, the corresponding figures
+are 118 and 57 to 532, against 156. Most draws imply flatter slopes than the point
+estimates (in the median market-week, a draw's slope is 80\% of the point-estimate slope),
+so the point estimates lie above the center of the bootstrap distribution of rejections.
+Trader-level rejections move in the same way (median 278.5, range 167 to 576 at a 15\%
+spread, against 327 at the point estimates).
+
+Fourth, unequal sales in a given week do not reflect only week-to-week randomness: across
 the 1,806 cases in which a trader is observed in the same market in consecutive weeks,
 the correlation in a trader's share relative to equal shares from one week to the next is
 0.61.

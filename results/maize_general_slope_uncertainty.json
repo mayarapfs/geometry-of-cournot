@@ -1,0 +1,47 @@
+{
+ "0.1": {
+  "point": 370,
+  "p5": 220.95,
+  "med": 331.0,
+  "p95": 584.0,
+  "at_mw_p5_slope": 216,
+  "at_mw_p95_slope": 584,
+  "firm_p5": 288.9,
+  "firm_med": 387.0,
+  "firm_p95": 586.0
+ },
+ "0.15": {
+  "point": 275,
+  "p5": 132.8,
+  "med": 222.0,
+  "p95": 570.1,
+  "at_mw_p5_slope": 123,
+  "at_mw_p95_slope": 572,
+  "firm_p5": 167.0,
+  "firm_med": 278.5,
+  "firm_p95": 576.0
+ },
+ "0.25": {
+  "point": 156,
+  "p5": 57.0,
+  "med": 118.0,
+  "p95": 532.0,
+  "at_mw_p5_slope": 57,
+  "at_mw_p95_slope": 535,
+  "firm_p5": 69.95,
+  "firm_med": 148.5,
+  "firm_p95": 549.0
+ },
+ "0.5": {
+  "point": 66,
+  "p5": 9.0,
+  "med": 36.0,
+  "p95": 355.05,
+  "at_mw_p5_slope": 8,
+  "at_mw_p95_slope": 368,
+  "firm_p5": 9.0,
+  "firm_med": 39.0,
+  "firm_p95": 442.05
+ },
+ "median_slope_ratio_median_market_week": 0.8024
+}

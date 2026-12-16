@@ -27,6 +27,7 @@ run_code() {
     if [ $maize = 1 ]; then
       $PY 10_maize.py            > ../results/log_10_maize.txt
       $PY 11_maize_robustness.py > ../results/log_11_maize_robustness.txt
+      $PY 14_maize_general_demand_uncertainty.py > ../results/log_14_maize_general_demand_uncertainty.txt   # about 20 minutes
     else echo "Bergquist-Dinerstein package not found in data/: skipping 10, 11 (see data/README.md)"; fi
     if [ $lab = 1 ]; then $PY 04_figures.py > ../results/log_04_figures.txt; fi
   )

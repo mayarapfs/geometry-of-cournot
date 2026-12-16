@@ -1,7 +1,9 @@
 \section{Introduction}
 
-Empirical studies of market power take a stand on how firms compete. For a homogeneous
-good, the standard assumption is Cournot competition: each firm chooses its quantity
+Measuring market power requires a model of how firms compete. Some empirical studies
+estimate or test that model of conduct; many others, especially those that work with
+aggregate data, assume it. For a homogeneous good, the most common assumption is Cournot
+competition: each firm chooses its quantity
 taking its rivals' quantities as given. This assumption underpins models of international
 trade \citep{BranderKrugman1983}, empirical studies of cement and electricity
 \citep{Ryan2012,FowlieReguantRyan2016,BushnellMansurSaravia2008,LeoneMacchiavelloReed2025},
@@ -15,8 +17,8 @@ assumption. Yet conclusions about market power, and about the prices consumers p
 producers receive, depend on whether that conduct assumption holds
 \citep{BergquistDinerstein2020,Chatterjee2023}.
 
-Homogeneous-good Cournot remains the working benchmark whenever market power is assessed
-from aggregate statistics: it is the model that maps the Herfindahl--Hirschman index
+Homogeneous-good Cournot is a common benchmark when market power is assessed from
+aggregate statistics: it is the model that maps the Herfindahl--Hirschman index
 (HHI) into average price-cost margins \citep{CowlingWaterson1976}, and it arises when
 firms commit to capacity before competing on price \citep{KrepsScheinkman1983}. Where
 firm- or product-level data and demand shifters exist, richer models of conduct can be
@@ -38,11 +40,11 @@ average markup of about 16\% of price, against about 42\% under the conduct esti
 and labor models, assumed conduct translates observed concentration into markups and
 markdowns, shaping the implied welfare costs of market power and pro-competitive gains
 from trade; the conditions derived here apply to the homogeneous-good special cases of
-these models. In each case, Cournot is imposed because it is the model the available
+these models. In each case, Cournot is often imposed because it is a model that the available
 aggregates can support. Testing Cournot on those same aggregates checks the assumption on
 which those conclusions rest.
 
-In practice, Cournot conduct is rarely tested, because standard conduct tests are
+Where Cournot is assumed, it is rarely tested, because standard conduct tests are
 data-intensive. In industrial organization, testing conduct typically relies on
 instruments that shift or rotate demand while remaining excluded from marginal cost
 \citep{bresnahan1982,lau1982,BerryHaile2014}, with recent work building formal tests on
@@ -69,7 +71,11 @@ firm records can publish---the sellers' HHI and, depending on the version, total
 the number of sellers, and price---paired with the local elasticity or slope of demand
 and bounds on marginal costs (Table \ref{tab:requirements}). Demand curvature is not
 required. The trade-off is that the conditions test compatibility rather than estimating
-a conduct parameter, substituting bounds on costs for exogenous cost shocks.
+a conduct parameter, substituting bounds on costs for exogenous cost shocks. Because
+a reader may doubt any particular bound, each condition can also be read in reverse:
+rather than asking whether Cournot is rejected under a given bound, one can ask what one
+must believe about costs for Cournot to be consistent with the data, and leave that
+judgment to the reader (Section \ref{sec:inverse}).
 
 Economists object to reading the HHI on its own as a measure of market power, since
 concentration can rise when efficient firms expand.\footnote{See \citet{Syverson2019} and
@@ -157,7 +163,7 @@ on $(P,Q,n,H)$. Three capabilities follow that earlier tools did not provide. Fi
 Cournot can be rejected in a single market observed once from published aggregates,
 without instruments, cost shocks, or individual firms' sales. Second, Cournot can be
 rejected under a bound on cross-firm cost differences, where market-level data without
-the HHI carry no information at all. Third, the same conditions answer the converse
+the HHI carry no information. Third, the same conditions answer the converse
 question: what imposing Cournot on aggregates requires one to believe about unobserved
 costs (Section \ref{sec:inverse}).
 
@@ -202,7 +208,9 @@ reject Cournot in 275 of 592 market-weeks (46\%), recovering 84\% of the 327 tra
 rejections under the same cost bound and demand slopes, whereas market-level data without
 the HHI reject none.\footnote{The rejection rate depends on the assumed cost spread, the
 estimated demand slopes, and the absence of binding capacity constraints, while the
-collusive direction comes from the authors' experimental pass-through evidence.}
+collusive direction comes from the authors' experimental pass-through evidence.} The
+remaining market-weeks are not shown to be Cournot: the test can only rule Cournot out,
+and 52 of the 317 are rejected once traders' individual sales are used.
 
 Additional evidence in the appendices benchmarks the test where demand and costs are
 known and delineates its statistical and structural limits. In three published
@@ -227,17 +235,18 @@ constant marginal costs to obtain an average Lerner index of 20\% also implies t
 firms' marginal costs differ by at least roughly 16 to 24\% of price. Within a standard
 one-parameter conduct family, combining these bounds with a prior on average markups can
 narrow the range of admissible conduct and, when Cournot is excluded on one side,
-indicate the direction of a departure.
+indicate the direction of a departure. Because average markups are themselves an outcome
+of conduct, that direction is only as credible as the outside evidence behind the prior.
 
 These results point to using the conditions as a cross-sectional screen rather than as an
 estimator of conduct. The screen does not replace conduct estimation with firm-level data
 and exogenous shocks; it indicates, from statistics often already computed, where Cournot
 is consistent with the data and where further analysis is needed. Every condition
 reduces to a closed-form expression or a one-dimensional search, implemented in
-accompanying Python, R, and Stata software (Section \ref{sec:practice}). The screen can
-reject Cournot only where four conditions hold simultaneously: sellers are concentrated, they
+accompanying Python, R, and Stata software (Section \ref{sec:practice}). The screen is
+most likely to reject Cournot where four conditions hold together: sellers are concentrated, they
 account for a large share of the relevant market, demand is sufficiently inelastic, and a
-credible cost restriction is available (Section \ref{sec:practice}).\footnote{The good must be homogeneous and sold at
+plausible cost restriction is available (Section \ref{sec:practice}).\footnote{The good must be homogeneous and sold at
 a common price, excluding differentiated-product versions of Cournot common in trade and
 macroeconomics, and the HHI must be computed over the actual firms choosing quantities. A
 rejection is a joint rejection of static Cournot incentives and the maintained demand and

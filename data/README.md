@@ -29,17 +29,23 @@ be opened automatically when this file was written, so check the titles on arriv
 Bergquist and Dinerstein (2020), "Competition and Entry in Agricultural Markets:
 Experimental Evidence from Kenya", American Economic Review 110(12). Replication package:
 openICPSR project 119743, linked from the article's page at the AEA. Download it, unzip
-it, and place it here so that these five files exist:
+it, and place it here so that these files exist:
 
     data/Berquist and Dinerstein (2020)/temp/trader_analysis_data_trim.csv
     data/Berquist and Dinerstein (2020)/temp/mkt_week_derivatives.csv
     data/Berquist and Dinerstein (2020)/temp/general_supply_estimates.csv
     data/Berquist and Dinerstein (2020)/temp/simple_demand_estimates.csv
     data/Berquist and Dinerstein (2020)/temp/simple_demand_bootstrap.csv
+    data/Berquist and Dinerstein (2020)/temp/general_demand_estimates.csv
+    data/Berquist and Dinerstein (2020)/temp/transaction_analysis_data.csv
+    data/Berquist and Dinerstein (2020)/temp/market_analysis_data_trim.csv
+    data/Berquist and Dinerstein (2020)/temp/bootstrap/demand_est/general_demand_bootstrap_estimates.csv
 
 (The folder name follows the spelling used in the programs.) The files are the authors'
 outputs and are used as distributed; their MATLAB estimation was not rerun.
 `10_maize.py` then writes `data/maize/market_weeks.csv` and
 `data/maize/market_weeks_tested.csv` (one row per market and week), which
-`11_maize_robustness.py` reads.
+`11_maize_robustness.py` and `14_maize_general_demand_uncertainty.py` read. The last
+re-implements the authors' MATLAB derivative step in Python to propagate the bootstrap
+draws of the general demand parameters into the market-week slopes (about 20 minutes).
 

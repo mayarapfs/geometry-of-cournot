@@ -47,9 +47,42 @@ Cournot depends on four conditions, and it rejects less often when any one of th
 $\smin(H)$ and the implied cost spread are small); (ii) a large combined market share $S$
 when only a subset of sellers is observed (Appendix \ref{sec:subset}, Proposition
 \ref{prop:subset}); (iii) inelastic demand, since both bounds scale with $1/\eta$; and
-(iv) a credible cost restriction (a higher floor, a narrower band, or a tighter bound on
+(iv) a plausible cost restriction (a higher floor, a narrower band, or a tighter bound on
 cross-seller cost dispersion). Outside settings where these four conditions hold
 simultaneously, failing to reject Cournot is uninformative.
+
+\paragraph{Under plausible cost restrictions.} Every version of the test rests on a
+restriction on marginal costs. These are bounds, not point assumptions, and they ask less
+of costs than standard approaches to conduct do.\footnote{Estimating conduct from
+demand rotations or cost shocks requires a parametric marginal cost function and
+instruments excluded from it \citep{bresnahan1982,lau1982,BerryHaile2014}, and
+calibrations that impose Cournot assume conduct outright, so that costs are whatever the
+first-order conditions imply. A bound restricts only the range of marginal costs, not
+their level or functional form, and a wider bound is always a weaker assumption. What a
+wider bound gives up is power: the tighter the bound a reader accepts, the more often
+Cournot can be rejected. Because results are reported for every width, and in reverse as
+the smallest width that Cournot requires, each reader can apply the bound that their own
+knowledge of the market supports.} Each bound is more plausible in some settings than in
+others. A floor of zero only rules out
+negative marginal costs, and a positive floor is natural where sellers are intermediaries
+whose marginal cost includes a purchase price that can be observed, such as traders or
+distributors reselling a commodity bought at a recorded wholesale or farm-gate price. A
+bound on cross-seller cost differences is most plausible where sellers buy the same input
+from the same sources, use similar technology, and sell the same good in the same place and
+period, so that their marginal costs differ mainly through small differences in transport
+or handling: grain traders in one market, fuel retailers supplied from one terminal, or
+plants of similar vintage using one fuel. It is least plausible where sellers differ in
+technology, scale economies, or access to inputs, as when a few large firms coexist with
+a fringe of small producers. A band on the level of marginal costs, finally, requires cost
+records, engineering estimates, or a regulated input price, and is available mainly in
+experiments and regulated industries.
+
+Where no restriction is plausible, the test can be read in reverse. Section
+\ref{sec:inverse} gives the smallest cost dispersion that Cournot requires, and the
+largest HHI that Cournot admits for each cost bound, without assuming any bound. The
+question then becomes not whether Cournot is rejected but what one must believe about
+costs for Cournot to be consistent with the data, which leaves the judgment about costs
+to the reader and to whatever outside evidence on costs is available.
 
 \paragraph{Where the geometry adds most.} When every firm's sales are observed, the
 firm-level first-order conditions can be checked directly; the sphere adds nothing beyond
@@ -74,7 +107,7 @@ contain trader-level sales, allowing the market-level screen to be benchmarked d
 based on market-level aggregates, documented in simulations in Appendix
 \ref{app:simulations}. First, statistical power depends on departures from Cournot being
 large relative to measurement error and reporting bins. In simulations with four symmetric
-firms, market-level data match or slightly exceed firm-level power whenever conduct shifts
+firms, market-level data match or exceed firm-level power whenever conduct shifts
 price or total sales, and adding the HHI recovers power when conduct changes only sales
 dispersion (73\% rejection against 5\% without the HHI); rounding the HHI to the nearest
 100 points, however, lowers rejection to 12\% when the underlying HHI shift is smaller

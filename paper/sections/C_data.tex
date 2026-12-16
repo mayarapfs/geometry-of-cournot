@@ -22,6 +22,7 @@ exceed continuous gains. For rounded HHIs, a fail uses the minimum and a pass th
 HHI consistent with the rounded figure. Automated assertions verify zero false fails,
 zero false passes, and that actual maximum gains always lie inside $[G_L,G_U]$.
 
+\begin{sloppypar}
 \paragraph{Maize markets.} Data come from the replication package of
 \citet{BergquistDinerstein2020} (openICPSR project 119743):
 \texttt{trader\_analysis\_data\_trim.csv} (weekly trader sales and average prices) and
@@ -33,16 +34,22 @@ against the closed form of Proposition \ref{prop:inverse}). Rounded-HHI checks i
 decimal places, the nearest 100 points on a 10,000-point scale (clamped below at $1/n$),
 rather than over the full rounding bin as in the experiments above. Market-level confidence intervals for Section \ref{sec:maize} (reported in Appendix
 \ref{app:additional}) use 2,000 cluster-bootstrap resamples over the 59 markets. Simple-demand robustness checks use
-\texttt{simple\_demand\_estimates.csv} and \texttt{simple\_demand\_bootstrap.csv}.
+\texttt{simple\_demand\_estimates.csv} and \texttt{simple\_demand\_bootstrap.csv}. The
+uncertainty in the general-demand slopes uses \texttt{general\_demand\_estimates.csv},
+\texttt{general\_demand\_bootstrap\_estimates.csv}, \texttt{transaction\_analysis\_data.csv},
+and \texttt{market\_analysis\_data\_trim.csv}.
+
+\end{sloppypar}
 
 \begin{sloppypar}
-\paragraph{Code.} Eight Python scripts reproduce the numbers, tables, and figures of
+\paragraph{Code.} Nine Python scripts reproduce the numbers, tables, and figures of
 Sections \ref{sec:geometry}--\ref{sec:maize} and Appendices \ref{app:experiments} and
 \ref{app:simulations}:
 \texttt{01\_experiments.py}, \texttt{03\_simulations.py}, \texttt{04\_figures.py},
 \texttt{06\_checks.py},
 \texttt{10\_maize.py}, \texttt{11\_maize\_robustness.py}, \texttt{12\_tetrahedron.py},
-and \texttt{13\_maize\_geometry.py}, alongside core routines in \texttt{geometry.py},
+\texttt{13\_maize\_geometry.py}, and \texttt{14\_maize\_general\_demand\_uncertainty.py},
+alongside core routines in \texttt{geometry.py},
 with fixed random seeds. The numbers in Section \ref{sec:inverse} come from \texttt{ib\_core.py}, \texttt{00\_checks.py}, and
 \texttt{01\_inverse\_bounds.py} in \texttt{additional\_analyses/inverse\_bounds}.
 \end{sloppypar}
