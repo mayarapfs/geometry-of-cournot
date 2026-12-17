@@ -19,6 +19,7 @@
 \usepackage{hyperref}
 \usepackage{enumitem}
 \usepackage{float}
+\usepackage{flafter}
 \usepackage{alphalph}
 
 \onehalfspacing
@@ -30,7 +31,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \graphicspath{{figures/}}
-\captionsetup{font=small,labelfont=bf}
+\captionsetup{font=small}
 
 \newtheoremstyle{felixplain}{.4\baselineskip}{.6\baselineskip}{\itshape}{0pt}{\bfseries}{.}{.6em}{}
 \theoremstyle{felixplain}
@@ -65,11 +66,11 @@ formal verification, and drafting; Duet assisted with the December 2026 revision
 assisted with style, consistency, and clarity (November 24--December 14, 2026); and OpenAI
 Astra checked the Lean statements against the English proofs (December 13, 2026). All 90
 theorems listed in Appendices \ref{app:proofs} and \ref{app:lean} are machine-verified in
-Lean 4. A Claude-generated video that accompanies the paper is available at
+Lean 4. A Claude-generated video accompanying the paper is available at
 \url{https://youtu.be/-tK-OqOs3CA}, and the research prompts are recorded in Appendix
 \ref{app:prompts}. All errors are my own.}}
 \author{Mayara Felix\\[5.78pt]\textit{Yale University and NBER}}
-\date{\vspace{5.8pt}December 16, 2026}
+\date{\vspace{5.8pt}December 17, 2026}
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -78,26 +79,25 @@ Lean 4. A Claude-generated video that accompanies the paper is available at
 \begin{singlespace}
 \begin{abstract}
 \noindent I derive necessary conditions for static Cournot competition in a homogeneous
-good using only market-level statistics---including the Herfindahl--Hirschman index
-(HHI)---paired with the local elasticity or slope of demand and bounds on marginal costs.
-Because market shares sum to one and their squares sum to the HHI, market-level data
-confine the unobserved share vector to a high-dimensional sphere centered at equal
-shares, fixing sales inequality without identifying individual firms. Under Cournot,
-bounds on marginal costs translate into bounds on every firm's share; whenever no point
-on the HHI sphere satisfies those bounds, the data reject Cournot jointly with the
-maintained demand and cost assumptions. Under constant marginal costs, the same geometry
-gives in closed form the smallest cross-firm cost difference that Cournot requires, given
-the number of firms, the HHI, and the demand elasticity, so that the test can also be
-read as a statement of what one must believe about costs for Cournot to fit the data. In
-Kenyan maize markets, given estimated demand slopes, Cournot requires traders' marginal
-costs to differ by at least 14\% of price in the median market-week; if they differ by
-at most 15\%, the screen rejects Cournot in 46\% of market-weeks, against none without
-the HHI. Pairing a cost-difference bound with a range for the average markup grounded in
-outside evidence can then indicate whether conduct is more or less competitive than
-Cournot. While the HHI alone does not measure market power,
-combining it with demand and cost bounds can rule out Cournot---the conduct typically
-assumed by concentration-based merger screens and markup calibrations---without releasing
-individual firms' sales.
+good using only market-level statistics (including the Herfindahl--Hirschman index, or
+HHI), the local elasticity of demand, and bounds on marginal costs. Because the HHI is
+the sum of squared market shares and shares sum to one, the unobserved share vector lies
+on the intersection of a sphere with the market-share simplex that defines all possible
+share combinations. Cost bounds restrict every firm's share, so equilibrium market-level
+data generated under Cournot can arise only when that sphere-simplex intersection
+overlaps the Cournot share bounds. Whenever it misses them, the data reject Cournot
+jointly with the maintained demand and cost assumptions. Under constant marginal costs,
+the same geometry also works in reverse: given the number of firms, the HHI, and the
+demand elasticity, it gives in closed form the smallest cross-firm cost difference
+necessary for Cournot to fit the data. In Kenyan maize markets, given estimated
+demand slopes, Cournot requires traders' marginal costs to differ by at least 14\% of
+price in the median market-week; under a 15\% bound, the screen rejects Cournot in 46\%
+of market-weeks, against zero without the HHI. Pairing a cost-difference bound with a
+range for the average markup grounded in outside evidence can then indicate whether
+conduct is more or less competitive than Cournot. The HHI alone
+does not measure market power. Yet combined with demand and cost bounds, it can rule out
+the Cournot conduct usually assumed in merger screens and markup calibrations, without
+knowledge of individual firms' sales.
 \end{abstract}
 \end{singlespace}
 \vspace{0.4cm}
@@ -119,7 +119,8 @@ individual firms' sales.
 \input{sections/05_inverse}
 \input{sections/10_conclusion}
 
-\bibliographystyle{aea}
+\clearpage
+\bibliographystyle{econ-econometrica}
 \bibliography{geometry_of_cournot,inverse_refs,pellegrino_refs}
 
 \clearpage

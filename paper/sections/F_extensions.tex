@@ -11,7 +11,7 @@ national customs authority or statistical agency, for example, observes only the
 exporters or producers within its own jurisdiction, even when they compete on a broader
 national or world market. Because Cournot first-order conditions hold firm by firm, both
 the cost-floor and cost-dispersion conditions carry over directly to any subset of
-sellers, requiring no information on outside rivals beyond the subset's combined market
+sellers. No information on outside rivals is needed beyond the subset's combined market
 share.
 
 \begin{proposition}[A subset of sellers] \label{prop:subset}
@@ -47,10 +47,10 @@ Let $P$, $Q$, $n$, and $H\in(0,1]$ denote price, total sales, the number of sell
 their HHI.
 
 \emph{Cost-floor version.} Let $\eta$ be an upper bound on the absolute demand elasticity
-and $\cfloor/P\in[0,1)$ a lower bound on the ratio of marginal cost to price. Compute
-$j=\lfloor 1/H\rfloor$ and $\smin(H)=\big(1+\sqrt{((j+1)H-1)/j}\,\big)/(j+1)$, and reject
-Cournot if $\eta<\smin(H)/(1-\cfloor/P)$. Reporting the threshold $\smin(H)/(1-\cfloor/P)$
-allows readers to compare it directly against their own priors on $\eta$.
+and $\cfloor/P\in[0,1)$ a lower bound on the ratio of marginal cost to price. Compute $j=\lfloor 1/H\rfloor$ and
+$\smin(H)=\big(1+\sqrt{((j+1)H-1)/j}\,\big)/(j+1)$, and reject Cournot if
+$\eta<\smin(H)/(1-\cfloor/P)$. Report the threshold $\smin(H)/(1-\cfloor/P)$ so
+readers can compare it directly against their own priors on $\eta$.
 
 \emph{Cost-band version.} Use the truncated affine demand and nonbinding best-response capacity of Section \ref{sec:approx}. Suppose $P>0$ and $0\leq\underline c\leq\overline c$. Let $B$ be the absolute slope of inverse demand
 ($B=P/(\eta Q)$ when elasticity is given), let seller $i$'s marginal cost be $c_i+dq_i$
@@ -78,9 +78,8 @@ fail, the direction is not determined.
 \item Report $G_L$ (found by bisection on step 2) and the upper bound on $G_U$ for the pointwise minimum gain over admissible costs (the larger minimized gain at the
 endpoints of step 3), which show how far the market lies from the thresholds.
 \end{enumerate}
-Every step is a closed-form expression or a one-dimensional search. Running step 2
-without the HHI (checking only $n\ell_\tau\leq Q\leq nu_\tau$) isolates what the HHI
-contributes.
+Every step is a closed-form formula or a one-dimensional search. To isolate what the HHI
+contributes, run step 2 without it (checking only $n\ell_\tau\leq Q\leq nu_\tau$).
 
 \emph{Cost-dispersion version and inverse bounds.} Given a maximum allowable cost
 difference $w$ and $W=w/(B+d)$, reject Cournot if \eqref{eq:costrange} fails, or if no
@@ -88,8 +87,8 @@ admissible position of the interval in the second part of Proposition \ref{prop:
 satisfies \eqref{eq:boxmax}. Equivalently, compute the closed-form minimum share spread
 $\Delta(n,H)$ of Proposition \ref{prop:inverse}: Cournot requires a cost spread of at
 least $(B+d)Q\,\Delta(n,H)$ (equal to $\rho^*=\Delta(n,H)/\eta$ as a share of price when
-$d=0$). Reporting this threshold allows readers to judge how much cost heterogeneity
-Cournot requires.
+$d=0$). That threshold lets readers judge directly how much cost heterogeneity Cournot
+requires.
 
 \emph{When firm-level sales are observed.} If individual quantities $(q_1,\ldots,q_n)$
 are observed without exogenous cost shocks or direct cost records, the researcher can

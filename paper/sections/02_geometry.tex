@@ -1,26 +1,19 @@
 \section{HHIs are high-dimensional spheres} \label{sec:geometry}
 
-In this section I establish what total sales and the HHI reveal about individual firms'
-sales. Everything here is a geometric property of the simplex and involves no economic
-assumptions; Sections \ref{sec:cournot} and \ref{sec:approx} introduce firms'
-profit-maximizing incentives. A basic distinction separates two firms from three or more.
-With two firms, total sales and the HHI leave only two mirror-image points, pinning down
-both shares up to firm labels; market-level data are equivalent to observing anonymous
-firm-level shares. With three or more firms, that equivalence breaks down: infinitely
-many share vectors lie on an $(n-2)$-dimensional sphere consistent with the same
-$(Q,H)$, so no individual share is identified. Still, the sphere's extreme points yield
-sharp, closed-form bounds on the largest firm's share and on share dispersion for any
-$n$, making it possible to test necessary conditions for Cournot without observing any firm's
-sales.
+What do total sales and the HHI reveal about individual firms' sales? Everything in this
+section is a geometric property of the simplex and requires no economic assumptions;
+firms' profit-maximizing incentives enter in Sections \ref{sec:cournot} and
+\ref{sec:approx}.
 
-To build intuition, consider a market in which two firms together sell $Q$ units of a
-homogeneous good, with market shares $s_1$ and $s_2$. As shown in Figure
-\ref{fig:two_firms}, every possible division of the market lies on the line $s_1+s_2=1$.
-Because the HHI, $H=s_1^2+s_2^2$, is the squared distance of the share vector from the
-origin, all divisions with the same HHI lie on a circle. The line and the circle cross at
-two mirror-image points. An HHI of 0.625, for example, implies that one firm holds 75\%
-of the market and the other holds 25\%. With two firms, total sales and the HHI pin down
-both firms' quantities, leaving only their identities unknown.
+Consider first a market in which two firms together sell $Q$ units of a homogeneous good,
+with market shares $s_1$ and $s_2$. As shown in Figure \ref{fig:two_firms}, every
+possible division of the market lies on the line $s_1+s_2=1$. Because the HHI,
+$H=s_1^2+s_2^2$, is the squared distance of the share vector from the origin, all
+divisions with the same HHI lie on a circle. The line and the circle cross at two
+mirror-image points. An HHI of 0.625, for example, implies that one firm holds 75\% of
+the market and the other holds 25\%. With two firms, total sales and the HHI determine
+both firms' quantities up to firm labels, so market-level data carry the same information
+as anonymous firm-level shares.
 
 \begin{figure}[t]
 \centering
@@ -34,17 +27,20 @@ shares. An HHI of 0.625 is achieved at shares of 0.75 and 0.25, assigned to eith
 \end{minipage}
 \end{figure}
 
-To see why this matters for testing conduct, suppose the two firms have the same constant
-marginal cost, demand is linear, and total sales equal the Cournot prediction. With
-identical costs, Cournot requires the two firms to split the market equally ($H=0.5$). If
-instead the observed HHI is 0.625, the larger firm would gain by selling less and the
-smaller one by selling more, whichever firm is which, so the outcome cannot be a Cournot
-equilibrium. Price and total sales alone would not have revealed this violation.
+Suppose now that these two firms share the same constant marginal cost, demand is linear,
+and total sales match the Cournot prediction. With identical costs, Cournot requires the two firms to
+split the market equally ($H=0.5$). If the observed HHI is 0.625 instead, the larger firm
+gains by selling less and the smaller firm gains by selling more, whichever firm is
+which, so the outcome cannot be a Cournot equilibrium. Price and total sales alone would
+miss this violation.
 
-With three firms, the same picture requires three axes; with five or more, the simplex
-can no longer be drawn. The general $n$-firm case remains tractable because both
-geometric restrictions retain their exact form: adding up defines a flat hyperplane, and
-fixing the HHI defines a sphere.
+With three or more firms, that exact identification breaks down: infinitely many share
+vectors share the same $(Q,H)$, so no individual share is uniquely identified. With three firms,
+the simplex requires three axes; with five or more, it can no longer be drawn. The
+$n$-firm case remains tractable because both geometric constraints keep their simple
+form: adding up defines a flat hyperplane, and fixing the HHI defines a sphere whose
+extreme points still yield sharp, closed-form bounds on the largest share and on share
+dispersion.
 
 Let there be $n\geq2$ firms with quantities $q_i\geq0$, total sales $Q=\sum_i q_i>0$, and
 shares $s_i=q_i/Q$. The share vector $s=(s_1,\ldots,s_n)$ belongs to the unit simplex
@@ -65,21 +61,21 @@ denote this set $\mathcal S_{n,H}$.
 
 Equation \eqref{eq:sphere} is a variance decomposition: $H-1/n$ equals $n$ times the
 variance of market shares across firms. The HHI fixes how far the market sits from an
-equal division and says nothing about the direction---that is, which firms are large and
-how inequality is spread among them. The set $\mathcal S_{n,H}$ has dimension $n-2$: two
-points for two firms, a circle for three, an ordinary sphere for four, and a
-higher-dimensional sphere beyond that, with each additional firm adding a direction in
-which sales can be rearranged without changing total sales or the HHI. In quantity units,
-firms' sales sit at Euclidean distance
+equal division, saying nothing about which firms are large or how inequality is spread
+among them. The set $\mathcal S_{n,H}$ has dimension $n-2$: two points for two firms, a
+circle for three, an ordinary sphere for four, and a higher-dimensional sphere beyond
+that, with each additional firm adding a direction in which sales can be rearranged
+without changing total sales or the HHI. In quantity units, firms' sales sit at Euclidean
+distance
 \begin{equation}
  R\equiv Q\sqrt{H-1/n} \label{eq:radius}
 \end{equation}
-from the equal division $(Q/n,\ldots,Q/n)$, so that $R/\sqrt n$ is the standard deviation
-of sales across firms. I refer to $R$ as the \emph{dispersion radius}.
+from the equal division $(Q/n,\ldots,Q/n)$, so $R/\sqrt n$ is the standard deviation of
+sales across firms. I call $R$ the \emph{dispersion radius}.
 
 Panel A of Figure \ref{fig:three_firms} illustrates the three-firm case. The simplex is a
 triangle whose corners are the three monopoly outcomes, and each level of the HHI traces
-a circle around the equal-share center. For low values of the HHI, the entire circle sits
+a circle centered at the equal-split point. For low values of the HHI, the entire circle sits
 inside the triangle. Once the HHI reaches $1/2$, the circle touches the edges where one
 firm sells nothing, and for higher values only the arcs near the corners remain. The next
 proposition generalizes these boundary properties to any number of firms.
@@ -117,8 +113,8 @@ two firms sell nothing.
 
 The HHI thus bounds the number of active sellers from below: an HHI below $1/2$, for
 example, requires at least three active firms. More useful for testing conduct is what
-the HHI implies about the largest firm, since under Cournot the largest firm has the
-largest gap between price and marginal revenue.
+the HHI implies about the largest firm, since under Cournot it has the widest gap between
+price and marginal revenue.
 
 \begin{proposition}[The largest firm's share] \label{prop:largest}
 Let $j=\lfloor 1/H\rfloor$. For every $s\in\mathcal S_{n,H}$,
@@ -134,20 +130,20 @@ share $\smax(H,n)$ and the remaining $n-1$ firms split the rest equally). Moreov
 $\smin(H)\geq H$, with equality if and only if $1/H$ is an integer.
 \end{proposition}
 
-Two features of the lower bound $\smin(H)$ are useful for testing. First, it does not
-depend on the number of firms $n$: adding firms with zero sales changes neither the HHI
-nor the largest share, so $\smin(H)$ can be computed from the HHI alone and remains valid
-even when $n$ is unreported. Second, it is achieved by splitting the market as evenly as
-the HHI permits across as few firms as possible. With an HHI of 0.38, for example, some
-firm must hold at least 42.2\% of the market, achieved when two firms hold 42.2\% each
-and a third holds the remaining 15.7\%.\footnote{With $H=0.38$, $j=\lfloor 1/0.38\rfloor=2$
-and $\smin(0.38)=(1+\sqrt{0.07})/3\approx0.422$. The weaker bound $\max_i s_i\geq H$
-follows directly from $H=\sum_i s_i^2\leq(\max_i s_i)\sum_i s_i$.} The upper bound
-$\smax(H,n)$, by contrast, increases with $n$, because a large firm can coexist with a
-low HHI only if the rest of the market is split among many small firms. With three firms
-and an HHI of 0.38, the largest share is at most 51.0\%. Figure \ref{fig:largest} plots
-both bounds; the kinks in $\smin(H)$ at $H=1/2,1/3,\ldots$ mark where the minimum number
-of active firms needed to generate the HHI changes.
+The lower bound $\smin(H)$ has two useful properties. It does not depend on the number of
+firms $n$: adding firms with zero sales changes neither the HHI nor the largest share, so
+$\smin(H)$ can be computed from the HHI alone even when $n$ is unreported. And it is
+reached by splitting the market as evenly as the HHI permits across as few firms as
+possible. At an HHI of 0.38, for instance, some firm must hold at least 42.2\% of the
+market, a bound achieved when two firms hold 42.2\% each and a third holds the remaining
+15.7\%.\footnote{With $H=0.38$, $j=\lfloor 1/0.38\rfloor=2$ and
+$\smin(0.38)=(1+\sqrt{0.07})/3\approx0.422$. The weaker bound $\max_i s_i\geq H$ follows
+directly from $H=\sum_i s_i^2\leq(\max_i s_i)\sum_i s_i$.} The upper bound $\smax(H,n)$
+behaves differently: it grows with $n$, because a large firm can coexist with a low HHI
+only if many small firms split the rest of the market. With three firms and an HHI of
+0.38, the largest share is at most 51.0\%. Figure \ref{fig:largest} plots both bounds.
+The kinks in $\smin(H)$ at $H=1/2,1/3,\ldots$ mark where the minimum number of active
+firms needed to generate the HHI jumps.
 
 \begin{figure}[t]
 \centering

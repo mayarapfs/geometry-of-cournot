@@ -1,70 +1,67 @@
 \section{Application to maize markets in Kenya} \label{sec:maize}
 
-To evaluate how much is lost by observing market-level aggregates rather than individual
-sellers' quantities, I apply the test to field data from markets with few sellers and no
-cost records. \citet{BergquistDinerstein2020} study maize traders in
-60 open-air markets in western Kenya, running randomized experiments that shift traders'
-costs and consumers' prices to estimate demand and conduct; they reject Cournot and
-conclude that traders behave in a way consistent with joint profit maximization. Because
-their enumerators recorded each trader's sales, I compute the HHI, withhold individual
-sales, and ask what market-level aggregates alone reveal about Cournot relative to both
-trader-level sales and the authors' experimental findings.
+How much information is lost by observing only market-level aggregates instead of
+individual sellers' quantities? I evaluate the test using field data from markets with few sellers and no cost records. \citet{BergquistDinerstein2020}
+study maize traders in 60 open-air markets in western Kenya. They run randomized
+experiments that shift traders' costs and consumers' prices to estimate demand and
+conduct, reject Cournot, and conclude that traders' behavior is consistent with joint
+profit maximization. Because their enumerators recorded every trader's sales, I compute
+the HHI, withhold individual sales, and compare what market-level aggregates reveal
+against both trader-level sales and the authors' experimental results.
 
 \subsection{The markets and the data}
 
 The sample covers 60 markets observed weekly over twelve weeks, with maize treated as a
-homogeneous good sold at a single market price. Using three randomized experiments---a
-per-bag trader subsidy worth 7.5\% or 15\% of average price, entry offers to outside
-traders, and consumer price discounts to identify demand curvature---%
-\citet{BergquistDinerstein2020} estimate a conduct parameter of 1.07 on a scale from zero
-(Cournot) to one (joint profit maximization), rejecting Cournot, and find marginal cost
-slopes close to zero.
+homogeneous good sold at a single market price. \citet{BergquistDinerstein2020} combine
+three randomized experiments: a per-bag trader subsidy worth 7.5\% or 15\% of average
+price, entry offers to outside traders, and consumer price discounts to identify demand
+curvature. They estimate a conduct parameter of 1.07 on a scale from zero (Cournot) to
+one (joint profit maximization), which rejects Cournot, and find marginal cost slopes
+close to zero.
 
 From their replication package I take two objects: traders' weekly sales and prices in
 each market, and the authors' estimated local slope of inverse demand in each
-market-week. Setting aside the 71 market-weeks with a single trader leaves 592
-market-weeks across 59 markets, in which the median number of traders is four, the median
-HHI is 0.41, and the median share of the largest trader is 54\%.\footnote{The average
-price is 28 Kenyan shillings per kilogram, and the median demand elasticity implied by
-the authors' slopes is 2.5.}
+market-week. Once the 71 market-weeks with a single trader are dropped, 592 market-weeks
+remain across 59 markets. The median market-week has four traders, an HHI of 0.41, and a
+largest trader holding 54\% of sales.\footnote{The average price is 28 Kenyan shillings
+per kilogram, and the median demand elasticity implied by the authors' slopes is 2.5.}
 
-Because few traders keep cost records, the replication package contains no data on costs,
-so the cost-band version of Section \ref{sec:approx} cannot be used.\footnote{The
-cost-floor condition \eqref{eq:test} can be evaluated, but rarely binds because demand is
-elastic: with a floor of zero it rejects Cournot in 21 market-weeks, against 22 with
-traders' sales.} Proposition \ref{prop:range}, however, applies directly: traders selling
-the same maize in the same market on the same day face similar local conditions, so
-cross-trader differences in marginal costs can be bounded without knowing the cost level.
+Few traders keep cost records, so the replication package has no data on costs and the
+cost-band test of Section \ref{sec:approx} cannot be run.\footnote{The cost-floor
+condition \eqref{eq:test} can be evaluated, but rarely binds because demand is elastic:
+with a floor of zero it rejects Cournot in 21 market-weeks, against 22 with traders'
+sales.} Proposition \ref{prop:range}, however, applies directly. Traders selling the same
+maize in the same market on the same day face similar local conditions, so cross-trader
+cost differences can be bounded without knowing the cost level.
 
 \subsection{How different must traders' costs be?}
 
-Under Cournot with constant marginal costs, a trader's markup equals the slope of demand
-times its own sales, so two traders' marginal costs must differ by the demand slope times
-the difference in their sales. Proposition \ref{prop:range} gives the smallest gap
+Under Cournot with constant marginal costs, a trader's markup equals the demand slope
+times its own sales. Two traders' marginal costs must therefore differ by the demand
+slope times the gap in their sales. Proposition \ref{prop:range} gives the smallest gap
 between the highest-cost and lowest-cost trader consistent with Cournot given $(Q,n,H)$
-and the local slope of demand, relying only on Cournot first-order conditions under
-constant marginal costs and the local slope rather than demand curvature. I compute this minimum required cost gap
-for each market-week as a share of price and compare it with the gap implied by traders'
-observed sales.
+and the local demand slope, without needing demand curvature. I compute this minimum
+required cost gap as a share of price for every market-week and compare it with the gap
+implied by traders' actual sales.
 
 Figure \ref{fig:maizegeom} illustrates this calculation for a market-week with four
-traders, an HHI of 0.40, and a demand elasticity of 2.5, values close to the sample
-medians. Under Cournot, the difference between two traders' marginal costs as a share of
-price equals the difference between their market shares divided by the demand elasticity.
-If marginal costs differ by at most 15\% of price, no two shares can differ by more than
-$2.5\times15\%=37.5$ percentage points. Panel (a) shows two divisions with this HHI. In
-the first, the largest and smallest traders are 49 percentage points apart, requiring a
-cost difference of 19.6\% of price under Cournot. Market-level data do not reveal which
-division occurred, so the test evaluates the one with the smallest spread between the
-largest and smallest trader consistent with the HHI: two traders tied at the top and two
-at the bottom, 38.9 points apart, requiring a cost difference of 15.6\%. Because this division exceeds the 15\% bound,
-Cournot is rejected. Panel (b) shows the same comparison in the tetrahedron of Figure
-\ref{fig:tetrahedron}. Divisions with this HHI form a sphere around equal shares, while
-divisions in which no two shares differ by more than 37.5 points form a solid bounded by
-twelve planes (one for each ordered pair of traders) and the faces of the tetrahedron.
-The data are consistent with Cournot if and only if the sphere meets the solid. Here it
-does not: measured in shares, the solid's vertices farthest from equal shares lie at
-distance 0.375, whereas the sphere has radius 0.389.
+traders, an HHI of 0.40, and a demand elasticity of 2.5, all close to the sample medians.
+Under Cournot, the gap between two traders' marginal costs as a share of price equals the
+gap between their market shares divided by the demand elasticity. If marginal costs
+differ by at most 15\% of price, no two shares can be more than $2.5\times15\%=37.5$
+percentage points apart. Panel (a) shows two divisions with this HHI. In the first, the
+largest and smallest traders sit 49 percentage points apart, which requires a cost gap of
+19.6\% of price under Cournot. Market-level data do not reveal which split occurred, so
+the test checks the split with the smallest top-to-bottom spread consistent with the HHI:
+two traders tied at the top and two at the bottom, 38.9 points apart. Even that split
+requires a cost gap of 15.6\%, above the 15\% bound, so Cournot is rejected. Panel (b)
+shows the same comparison inside the tetrahedron of Figure \ref{fig:tetrahedron}. Splits
+with this HHI form a sphere centered at the equal-split point inside the tetrahedron.
+Splits where no two shares are more than 37.5 points apart form a solid bounded by twelve
+planes (one for each ordered pair of traders) and the faces of the tetrahedron. The data
+are consistent with Cournot if and only if the sphere meets that solid. Here the two do not intersect:
+in share units, the solid's farthest vertices lie at distance 0.375 from the equal-split
+point, while the sphere has radius 0.389.
 
 \begin{figure}[t]
 \caption{The cost-dispersion test in a market with four traders} \label{fig:maizegeom}
@@ -86,6 +83,25 @@ Panel (a).
 \end{minipage}
 \end{figure}
 
+In the median market-week, Cournot requires traders' marginal costs to differ by at least
+14.2\% of price. In a quarter of market-weeks, it requires a gap above 26.5\%. With
+traders' individual sales observed, the matching numbers are 16.9\% and 31.5\%, so
+market-level data recover most of what trader-level sales imply. These required gaps are
+the main result of the application because they assume no cost bound at all. A reader who
+thinks traders selling the same maize in the same market differ in marginal cost by less
+than the required gap will reject Cournot in that market-week; a reader who finds larger
+cost gaps plausible will not.
+
+Table \ref{tab:maize} and Figure \ref{fig:maize} convert these required gaps into
+rejection rates across a range of cost bounds. Suppose traders' marginal costs within a
+market differ by at most 15\% of price (the size of the larger subsidy in the authors'
+experiment). Market-level data then reject Cournot in 275 of 592 market-weeks (46\%),
+which recovers 84.1\% of the 327 rejections found with traders' sales. At a 10\% bound,
+market-level data reject 370 market-weeks; at a 25\% bound, they reject 156. Without the
+HHI, the test rejects zero market-weeks at every bound, because equal sales are always
+feasible given $(P,Q,n)$ and require zero cost dispersion. Every market-level rejection
+comes from the HHI.
+
 \begin{figure}[t]
 \caption{Rejections of Cournot in Kenyan maize markets} \label{fig:maize}
 \centering
@@ -99,32 +115,13 @@ estimated by \citet{BergquistDinerstein2020}. Without the HHI, Cournot is never 
 \end{minipage}
 \end{figure}
 
-In the median market-week, Cournot requires traders' marginal costs to differ by at least
-14.2\% of price; in a quarter of market-weeks, it requires a gap above 26.5\%. With
-traders' individual sales observed, the corresponding figures are 16.9\% and 31.5\%, so
-market-level data recover most of what trader-level sales imply. These required gaps are
-the main result of the application, because they require no bound on costs: a reader
-who believes that traders selling the same maize in the same market differ in marginal
-cost by less than the required gap should reject Cournot in that market-week, and a reader
-who finds larger differences plausible should not.
-
-Table \ref{tab:maize} and Figure \ref{fig:maize} translate these required cost gaps into
-rejection rates for a range of cost bounds. If traders' marginal costs within a market differ by at most 15\% of
-price (the size of the larger subsidy in the authors' experiment), market-level data
-reject Cournot in 275 of 592 market-weeks (46\%), recovering 84.1\% of the 327 rejections
-obtained with traders' sales. At a 10\% bound, market-level data reject in 370
-market-weeks, and at a 25\% bound, in 156. Without the HHI, the test rejects Cournot in
-zero market-weeks at every bound: because equal sales are always feasible given $(P,Q,n)$
-and require zero cost dispersion, every market-level rejection comes from the HHI.
-
-The market-weeks that are not rejected should not be read as Cournot markets. The test is
-a necessary condition: a market-week that passes is one in which the HHI, the demand
-slope, and the cost bound do not rule Cournot out, not one in which Cournot has been shown
-to hold. Of the 317 market-weeks that pass at a 15\% bound, 52 are rejected once traders'
-individual sales are used, and \citet{BergquistDinerstein2020} reject Cournot for these
-markets as a whole. The 46\% is therefore the share of market-weeks that market-level data
-show to be inconsistent with Cournot under the maintained demand slopes and cost bound,
-not an estimate of the share of markets in which conduct differs from Cournot.
+A market-week that passes is not thereby shown to be Cournot. The test checks a necessary
+condition, so passing means only that the HHI, the demand slope, and the cost bound do
+not rule Cournot out. Among the 317 market-weeks that pass at a 15\% bound, 52 fail once
+traders' individual sales are used, and \citet{BergquistDinerstein2020} reject Cournot
+for these markets overall. The 46\% figure is the share of market-weeks ruled out by
+market-level data under the maintained demand slopes and cost bound, not the share of
+markets departing from Cournot.
 
 \begin{table}[t]
 \caption{Market-weeks in which Cournot is rejected} \label{tab:maize}
@@ -151,73 +148,70 @@ stated share of price. The last column is the first divided by the second.
 \end{minipage}
 \end{table}
 
-These rejections are spread across markets and do not rely on the experimental
-interventions: at a 15\% cost spread, 57 of the 59 markets have at least one rejected
-week and 31 are rejected in at least half of their weeks, with similar rejection rates in
+These rejections are not confined to a handful of markets or driven by the experimental
+interventions. At a 15\% cost spread, 57 of the 59 markets have at least one rejected
+week, 31 are rejected in at least half of their weeks, and rejection rates are similar in
 control and treatment weeks.\footnote{Rejection rates at a 15\% spread are 42\% in
 control weeks, 50\% in subsidy weeks, and 47\% in entry-offer weeks. By construction, the
 market-level test never rejects a market-week that passes with traders' sales. The gap
 between market-level and trader-level rejections widens with the number of traders: with
-two traders, the HHI pins down both shares and both tests agree in all 114 market-weeks
+two traders, the HHI determines both shares and both tests agree in all 114 market-weeks
 (75 rejections); with seven or more traders, market-level data reject 32 market-weeks
-against 47 with traders' sales. Evaluating the test directly at the HHI rounded to the nearest 100 points changes
-rejected market-weeks at a 15\% spread from 275 to 279 (two of which pass with traders'
-sales, because upward rounding can overstate concentration; using the lower endpoint of
-the rounding bin avoids false rejections).}
+against 47 with traders' sales. Evaluating the test directly at the HHI rounded to the
+nearest 100 points changes rejected market-weeks at a 15\% spread from 275 to 279 (two of
+which pass with traders' sales, because upward rounding can overstate concentration;
+using the lower endpoint of the rounding bin avoids false rejections).}
 
 \subsection{Interpretation and qualifications}
 
-Appendix \ref{app:additional} shows that the rejection rates change little when markets
-are resampled, rise under the authors' simpler demand specification, vary widely in both
-directions with the sampling uncertainty of the general specification, and do not reflect
-week-to-week noise in sales alone.
-
 In roughly half of these Kenyan market-weeks, sales are too unequal for Cournot unless
-traders selling the same maize in the same market have marginal costs differing by more
-than 15\% of price. As shown in Section \ref{sec:range}, this rejection does not identify
-whether conduct is more or less competitive than Cournot: sales that are too unequal for
-the cost bound are compatible both with conduct closer to price taking and with conduct
-closer to joint profit maximization. It is \citet{BergquistDinerstein2020}'s experimental
-pass-through of 22\% that points to joint profit maximization. Section \ref{sec:inverse}
-shows that a prior on average markups can supply a direction within a parametric conduct
-family, but that prior is itself a belief about the outcome of conduct, so the direction
-it gives is only as credible as the prior; it is not a substitute for the experimental
-evidence. The two approaches are complementary: their experiment combines randomized cost
-shocks with demand curvature to pin down conduct and its direction, whereas the screen
-here uses no cost shock, no demand curvature, and no trader-level sales, and can say only
-whether Cournot is consistent with the data.
+traders selling the same maize in the same market have marginal costs more than 15\% of
+price apart. As Section \ref{sec:range} showed, that rejection does not tell whether
+conduct is more or less competitive than Cournot, because overly unequal sales fit both
+near-price-taking behavior and near-joint-profit maximization. Here it is
+\citet{BergquistDinerstein2020}'s experimental pass-through of 22\% that points to joint
+profit maximization. Section \ref{sec:inverse} shows how a prior on average markups can
+supply a direction within a parametric conduct family, but because that prior is itself a
+belief about the outcome of conduct, its direction is only as credible as the prior and
+cannot replace experimental evidence. The experiment uses cost shocks and demand
+curvature to estimate conduct and its direction. The screen here uses no cost shock, no
+demand curvature, and no trader-level sales, and checks only whether Cournot is consistent with the
+data.
 
-Four qualifications apply. First, the 15\% bound on cost differences is an assumption,
-since direct cost records are unavailable; this is why the required cost gaps, and the
-rejection rates at every bound in Figure \ref{fig:maize}, are the results to read.\footnote{Recomputing the marginal costs
+Several qualifications apply to these results. Because direct cost records do not exist,
+the 15\% bound is illustrative, which is why the required cost gaps and the full curve in
+Figure \ref{fig:maize} are the primary results.\footnote{Recomputing the marginal costs
 implied by the authors' first-order condition at their preferred conduct estimate shows
 that their reported cost heterogeneity (standard deviation of 11 shillings per kilogram)
-is primarily across markets and weeks: within a market-week the standard deviation
-is 0.2 shillings, and the highest and lowest implied costs differ by 1.2\% of price in
-the median market-week (against 16.9\% under Cournot). While not independent evidence on
+is primarily across markets and weeks: within a market-week the standard deviation is 0.2
+shillings, and the highest and lowest implied costs differ by 1.2\% of price in the
+median market-week (against 16.9\% under Cournot). While not independent evidence on
 costs, this shows that a 15\% bound is consistent with the authors' characterization of
-these markets.} Second, the rejection rates are sensitive to the demand slopes, in
-both directions. The authors' simpler demand specification has steeper slopes and rejects
-Cournot in 573 market-weeks at a 15\% spread, but the general specification used here is
-imprecisely estimated: recomputing every market-week's slope at 300 of the authors'
-bootstrap draws of the general demand parameters, market-level rejections at a 15\%
-spread have a median of 222 across draws, below the 275 at the point estimates, and range
-from 133 to 570 between the 5th and 95th percentiles (Appendix \ref{app:additional}).
-Halving every slope reduces rejections from 275 to 126. Third, unlike the cost-floor test, the cost-dispersion
-test does not survive binding capacity or working-capital constraints on small traders,
-which can generate unequal sales without unequal costs (Sections \ref{sec:cournot} and
-\ref{sec:range}). Fourth, homogeneity holds only approximately within a market-week (the
-median standard deviation of traders' average prices is around 4\% of price).
-Because enumerators recorded every transaction, the HHI is computed from all recorded
-sales rather than from a sample of them.
+these markets.} Rejection rates also depend heavily on the estimated demand slopes, in
+both directions. Under the authors' simpler demand specification, slopes are steeper and
+market-level rejections at a 15\% spread rise to 573 market-weeks. The general
+specification used here is imprecisely estimated: when I recompute every market-week's
+slope across 300 of the authors' bootstrap draws of the general demand parameters,
+market-level rejections at a 15\% spread have a median of 222 (below the 275 at the point
+estimates) and run from 133 to 570 between the 5th and 95th percentiles (Appendix
+\ref{app:additional}). If every slope is halved, rejections fall from 275 to 126.
+Appendix \ref{app:additional} also shows that cluster-bootstrapping markets changes the
+rejection rates little and that traders' relative shares persist across weeks rather than
+reflecting weekly sales noise alone.
 
-Additional evidence from three published quantity-competition experiments
-\citep{HuckNormannOechssler2004,ApesteguiaHuckOechsslerWeidenholzer2010,HuckNormannOechssler2002},
-where demand, costs, and every firm's quantity are known, is reported in Appendix
-\ref{app:experiments}. Evaluating the cost-band version of Section \ref{sec:approx}
-across 1,740 market-round outcomes shows a similar pattern: adding the HHI to price and
-total sales raises detection of firm-level failures from 72\% to 91\% with zero false
-rejections by construction, cuts inconclusive outcomes from 650 to 170, and determines
-the direction of failure in almost all rejected outcomes. Appendix \ref{app:simulations}
-complements these empirical benchmarks with simulations under measurement error, HHI
-rounding, and quantity reassignments across heterogeneous-cost firms.
+Two structural assumptions matter as well. Unlike the cost-floor test, the
+cost-dispersion test does not survive binding capacity or working-capital constraints on
+small traders, which can generate unequal sales without unequal costs (Sections
+\ref{sec:cournot} and \ref{sec:range}). Homogeneity also holds only approximately within
+a market-week: the median standard deviation of traders' average prices is around 4\% of
+price. Because enumerators recorded every transaction, the HHI is computed from all
+recorded sales rather than a sample.
+
+Appendices \ref{app:experiments} and \ref{app:simulations} evaluate the test where these
+field ambiguities are absent. Across 1,740 market-round outcomes from three published
+quantity-competition experiments with known demand, costs, and firm quantities, adding
+the HHI to price and total sales raises detection of firm-level failures from 72\% to
+91\% with zero false rejections by construction and reduces inconclusive outcomes from
+650 to 170 (Appendix \ref{app:experiments}). Appendix \ref{app:simulations} adds
+simulations with measurement error, HHI rounding, and quantity reassignments across firms
+with different costs.

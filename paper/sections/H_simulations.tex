@@ -1,21 +1,20 @@
 \section{Simulations: measurement error, HHI rounding, and reassigned quantities} \label{app:simulations}
 
-This appendix develops the simulation results and structural boundary summarized in
-Section \ref{sec:practice}. The first subsection examines statistical power under
-measurement error and coarse HHI reporting in a symmetric four-firm market; the second
-establishes the structural blindness of market-level data to quantity reassignments across
-firms with different costs.
+This appendix reports the simulations and structural limit summarized in Section
+\ref{sec:practice}. First I examine statistical power under measurement error and coarse
+HHI reporting in a symmetric four-firm market. I then show why market-level data cannot
+detect quantity reassignments across firms with different costs.
 
 \subsection{Common costs, measurement error, and HHI rounding}
 
 Consider four firms facing inverse demand $P=6.5-Q$, each with marginal cost $1+q/2$, so
-that in the Cournot equilibrium every firm sells one unit at a price of 2.5. I generate
-data under six conduct regimes: exact Cournot ($\lambda=1$ in $P-MC_i(q_i)=\lambda Bq_i$,
-with $B=1$), price taking ($\lambda=0$), joint profit maximization ($\lambda=4$), two
-moderate departures ($\lambda=0.8$ and $\lambda=1.2$), and an unequal-sales regime that
-preserves the Cournot price and total output while splitting sales unevenly (two firms
-sell 0.9 and two sell 1.1). To capture empirical noise, I add measurement error to each
-firm's sales and to price, then aggregate the noisy sales into $Q$ and $H$.\footnote{Each
+that in Cournot equilibrium every firm sells one unit at a price of 2.5. I generate data
+under six conduct regimes: exact Cournot ($\lambda=1$ in $P-MC_i(q_i)=\lambda Bq_i$, with
+$B=1$), price taking ($\lambda=0$), joint profit maximization ($\lambda=4$), two moderate
+departures ($\lambda=0.8$ and $\lambda=1.2$), and an unequal-sales regime that keeps the
+Cournot price and total output while splitting sales unevenly (two firms sell 0.9 and two
+sell 1.1). To add empirical noise, I perturb each firm's sales and price with measurement
+error, then aggregate the noisy sales into $Q$ and $H$.\footnote{Each
 firm's sales are observed with multiplicative lognormal measurement error (mean 1,
 standard deviation 5\%), and price with additive normal error (standard deviation 0.05).
 I evaluate two test statistics: the largest absolute marginal profit across firms,
@@ -50,25 +49,24 @@ Unequal sales, Cournot price and total & 62.1 & 5.1 & 73.0 & 12.2 & 90.8 & 90.8 
 \emph{Notes:} Each entry is the percentage of 10,000 simulated markets in which the test
 rejects Cournot. Tests are calibrated to reject in 5\% of 9,999 simulated Cournot
 markets. ``Rounded $H$'' rounds the HHI to the nearest 100 points and evaluates every HHI
-that rounds to the reported figure. The joint statistic with $P,Q,H$ is the sum of the
-squared average marginal profit and the squared dispersion of marginal profits, each
-divided by its variance under Cournot.
+that rounds to the reported figure. The joint statistic with $P,Q,H$ sums the squared average marginal profit and squared
+dispersion of marginal profits, each divided by its Cournot variance.
 \end{minipage}
 \end{table}
 
-Table \ref{tab:sim_common} illustrates both when the HHI adds power and when coarse
-reporting removes it. In this simulation design, whenever conduct shifts price and total
-sales, market-level data match or exceed firm-level power: price taking and joint profit
+Table \ref{tab:sim_common} shows both when the HHI adds power and when coarse reporting
+takes it away. In this design, whenever conduct shifts price and total sales,
+market-level data match or exceed firm-level power: price taking and joint profit
 maximization are rejected 100\% of the time, and moderate departures ($\lambda=0.8, 1.2$)
 are rejected more often from market-level data because summing sales averages out
 idiosyncratic measurement error. When conduct leaves price and total sales at their
-Cournot values while making sales unequal (final row), $(P,Q)$ remains at its 5\% nominal
-size, whereas adding the HHI raises rejection to 73.0\% (and to 90.8\% under the joint
+Cournot values but makes sales unequal (final row), $(P,Q)$ stays at its 5\% nominal
+size, while adding the HHI lifts rejection to 73.0\% (and to 90.8\% under the joint
 statistic, identical to firm-level data by equation \ref{eq:sumgains}).
 
-At the same time, this power depends on the departure being large relative to reporting
-bins and measurement noise. Rounding the HHI to the nearest 100 points reduces rejection on
-the unequal-sales alternative from 73.0\% to 12.2\%, because the true HHI shift (from
+Still, this power requires the departure to be large relative to reporting bins and
+measurement noise. If the HHI is rounded to the nearest 100 points, rejection on the
+unequal-sales alternative drops from 73.0\% to 12.2\%, because the true HHI shift (from
 0.25 to 0.2525) is smaller than the rounding bin. Likewise, when measurement errors are
 four times as large, rejection on that alternative falls to at most 11\% across all
 tests, with or without firm-level data.
@@ -76,9 +74,8 @@ tests, with or without firm-level data.
 \subsection{Heterogeneous costs and reassigned quantities}
 
 A second limitation is structural. Because the HHI is symmetric across firms, it cannot
-identify which firm produces which quantity. With identical costs, swapping two firms'
-quantities changes nothing; with unequal costs, it can turn an equilibrium into a
-violation that market-level data cannot detect.
+identify which firm produces which quantity. With identical costs, swapping two firms' quantities changes nothing; with unequal costs,
+it can break equilibrium in a way market-level data cannot detect.
 
 \begin{proposition}[Reassigning quantities] \label{prop:permute}
 Let $q$ be any division of sales and let $q'$ assign the same quantities to firms in a
@@ -130,15 +127,15 @@ measurement error are known to the researcher.
 \end{table}
 
 Table \ref{tab:sim_unequal} reports the results. Firm-level data reject the reversed
-assignment 99.1\% of the time in a single observation and 100\% with sixteen, whereas both
-$(P,Q)$ and $(P,Q,H)$ stay at their 5\% nominal size regardless of sample size. By
-contrast, in this design, when conduct changes how dispersed sales are across firms
-without altering price or total output, the HHI recovers most firm-level power once
-measurement noise is averaged down across repeated observations: with sixteen
-observations, $(P,Q,H)$ rejects both dispersion alternatives more than 93\% of the time,
-while $(P,Q)$ remains at 5\%.\footnote{With a single observation, power on dispersion
-changes is low and asymmetric (26.9\% for more dispersion against 3.0\% for less
-dispersion), because measurement error adds skewed dispersion of its own, making a drop
-in true dispersion harder to detect than an increase.} In market-level data, a market in
-which the wrong firms are large is observationally indistinguishable from one in which
-the right firms are; detecting such misallocations requires firm-level records.
+assignment 99.1\% of the time in one observation and 100\% with sixteen, while both
+$(P,Q)$ and $(P,Q,H)$ stay at their 5\% nominal size regardless of sample size. When
+conduct instead changes sales dispersion without altering price or total output, the HHI
+recovers most firm-level power once measurement noise is averaged down across repeated
+observations: with sixteen observations, $(P,Q,H)$ rejects both dispersion alternatives
+more than 93\% of the time, while $(P,Q)$ stays at 5\%.\footnote{With a single
+observation, power on dispersion changes is low and asymmetric (26.9\% for more
+dispersion against 3.0\% for less dispersion), because measurement error adds skewed
+dispersion of its own, which makes a drop in true dispersion harder to detect than an
+increase.} In market-level data, a market where the wrong firms are large is
+observationally indistinguishable from one where the right firms are; detecting such
+misallocations requires firm-level records.
