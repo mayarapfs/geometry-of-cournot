@@ -1,0 +1,104 @@
+\section{Differentiated jobs}\label{sec:payroll}
+
+In labor markets, workers view jobs at different employers as imperfect substitutes because
+employers differ in location, amenities, and tasks. An employer that expands hiring
+therefore bids up its own wage by more than it raises rivals' wages. Under Cournot hiring,
+each employer chooses how many workers to hire taking rivals' employment as given. Relabeling
+price as the wage, quantity as employment, spending shares as payroll shares, and markups as
+wage markdowns maps the CES system of Appendix~\ref{sec:revenue} into labor markets and
+places payroll shares on the HHI sphere.
+
+\subsection{Employer incentives and payroll shares}
+
+Employer $i$ hires $L_i$ workers at a uniform wage $w_i$ and faces marginal revenue product
+of labor $v_i$ (allowing other inputs to adjust optimally). I measure the hiring wedge
+relative to the wage as $m_i = (v_i - w_i)/w_i$. Let $B = \sum_i w_i L_i$ denote total
+market payroll and $s_i = w_i L_i / B$ employer $i$'s payroll share. Consider an inverse
+labor supply system satisfying, at the observed allocation,
+\begin{equation}
+ \frac{\partial\log w_j}{\partial\log L_i}
+ = a\,\mathbf 1\{i=j\}+b s_i,\qquad a>0,\quad b>0 .
+ \label{eq:jobs}
+\end{equation}
+When employer $i$ expands employment, it bids up both its own wage and the wages of rival
+employers in the market, with a larger spillover when employer $i$ represents a larger share
+of market payroll.
+
+Equation~\eqref{eq:jobs} arises from a nested CES aggregate of employment, where $a=1/\eta$
+is the inverse elasticity of substitution across employers. The
+condition $b>0$ means that labor supply to the market as a whole is less elastic than worker
+substitution across employers. Section~\ref{sec:labor} shows that, for the average markdown,
+this structure is equivalent to partial collusion among identical employers, and
+Section~\ref{sec:coal} applies it to Belgian coal mines.
+
+An independent employer expands hiring until the marginal revenue product equals the wage
+paid to the marginal worker plus the wage increase induced on inframarginal workers:
+\begin{equation}
+ v_i=w_i+L_i\frac{\partial w_i}{\partial L_i},
+ \qquad m_i=a+bs_i,\qquad \bar m=\sum_i s_i m_i=a+bH.
+ \label{eq:indep}
+\end{equation}
+Here $H = \sum_i s_i^2$ is the payroll HHI across employers. Given $(a, b)$, markets with the
+same payroll HHI share the same payroll-weighted average wedge $\bar m$, yet
+equation~\eqref{eq:indep} alone does not indicate how that wedge is divided across subsets
+of employers.
+
+\subsection{What group payroll totals add}
+
+Public labor-market tables frequently report aggregate payroll shares by employer group (for
+instance, large versus small establishments, foreign versus domestic firms, or unionized
+versus non-unionized plants) alongside the market HHI while keeping individual payrolls
+confidential. Suppose two groups of employers each account for half of market payroll. At
+the lowest HHI, every employer in both groups has the same payroll, and at the highest HHI
+consistent with the group totals, one employer accounts for each group's entire wage bill.
+In both extremes the two groups have similar average markdowns. Only at intermediate
+concentration can one group be highly concentrated while the other remains fragmented.
+
+To derive the exact bound, partition four employers into groups $A$ and $B$, each holding
+half of market payroll. Write $x = s_1 - s_2$ and $z = s_3 - s_4$, so the four shares are
+$0.25 \pm x/2$ and $0.25 \pm z/2$. Let $J_A = s_1^2 + s_2^2$ and $J_B = s_3^2 + s_4^2$. Then
+\[
+ J_A=\tfrac18+\tfrac12x^2,\qquad J_B=\tfrac18+\tfrac12z^2,\qquad
+ x^2+z^2=2(H-\tfrac14).
+\]
+This is the same circle that appeared in equation~\eqref{eq:slice} at equal pair totals.
+In the four-brand product example, feasibility depended on whether the circle intersected a
+rectangle. Here, the largest feasible gap between group wedges depends on how much of the
+squared radius can be placed along a single axis. By equation~\eqref{eq:indep}, the
+payroll-weighted average wedge in group $A$ is
+\[
+ m_A=2(s_1m_1+s_2m_2)=a+b(\tfrac14+x^2).
+\]
+Panel A of Figure~\ref{fig:tent} illustrates how moving along the circle toward the
+horizontal axis raises $m_A$ and lowers $m_B$ while holding the market average $\bar m$
+fixed. Panel B traces the largest feasible difference $|m_A - m_B|$ as $H$ rises: once the
+circle touches the nonnegativity square at $H = 0.375$, further increases in concentration
+force the less concentrated pair to become unequal as well.
+
+\input{sections/tent}
+
+\begin{proposition}[The largest difference between two groups]\label{pr:tent}
+For two pairs of employers each accounting for half of payroll, the sharp upper bound on the absolute difference in average wedges under independent hiring is
+\begin{equation}
+ |m_A-m_B|\ \leq\ 2b\min\{H-\tfrac14,\ \tfrac12-H\},
+ \qquad \tfrac14\leq H\leq\tfrac12.
+ \label{eq:tent}
+\end{equation}
+\end{proposition}
+
+For example, suppose $a = 0.20$, $b = 0.80$, and $H = 0.29$, implying a market-wide average
+wedge of 0.432. Using only group $A$'s payroll share (0.50) and employer count (2), $m_A$
+could reach 0.60 if a single employer held all of group $A$'s payroll. Because even an equal
+split in group $B$ absorbs $0.125$ of the market HHI, however, $J_A$ can be at most
+$0.29 - 0.125 = 0.165$, capping $m_A$ at $0.20 + 0.80(0.165)/0.50 = 0.464$. An independently
+estimated wedge of 0.48 in group $A$ therefore rejects independent hiring under the
+maintained labor supply system without observing any firm's payroll, even though the market
+average of 0.432 satisfies equation~\eqref{eq:indep} exactly.
+
+The same radius-budget geometry extends to any partition of employers, including a residual
+group: given group payroll totals, employer counts, and the market HHI, the sharp set of
+feasible group wedges under independent hiring follows from allocating the squared radius of
+the HHI sphere across groups, and checking each group separately can miss a joint violation.
+Inverting the bound yields the weight that members of a group must place on one another's
+wage bills to reconcile a wider gap. In the example above, a wedge of 0.48 in group $A$
+implies a coordination weight between 0.118 and 0.40.

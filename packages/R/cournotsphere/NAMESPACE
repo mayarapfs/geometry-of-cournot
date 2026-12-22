@@ -1,2 +1,7 @@
 export(smallest_largest_share, largest_share_bound, quantity_interval,
        box_max_squares, floor_test, band_test, min_cost_gap)
+export(group_params, group_hhi_bounds, group_test, polytope_hhi_bounds, min_cost_range,
+       revenue_share_test, min_share_spread, conduct_index, payroll_group_bounds,
+       max_wedge_gap)
+importFrom(stats, uniroot)
+importFrom(utils, combn)

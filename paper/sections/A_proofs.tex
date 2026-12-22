@@ -1,5 +1,7 @@
 \section{Proofs} \label{app:proofs}
 
+\subsection{A homogeneous good}
+
 Throughout, $\sum_i$ denotes a sum over the $n$ firms. An [L] marker identifies the specific identity, inequality, or construction checked in Lean 4, not every implication in the surrounding argument; Appendix \ref{app:lean} gives the exact correspondence.
 
 \paragraph{Proof of Proposition \ref{prop:sphere}.}
@@ -80,8 +82,8 @@ firms constant marginal cost $P-BQs_i\geq P-BQ\kappa=\cfloor$ (satisfying \eqref
 [L]), and assign inactive firms marginal cost $P\geq\cfloor$, at which zero output is
 optimal under the concavity conditions in the text. For the necessary floor inequality,
 imposing the first-order equality on an inactive firm using the proxy cost $P$ preserves
-the floor---since any active firm satisfying the equality has marginal cost strictly below
-$P$---without making a claim about the inactive firm's actual cost.
+the floor (since any active firm satisfying the equality has marginal cost strictly below
+$P$) without making a claim about the inactive firm's actual cost.
 
 \paragraph{Proof of Proposition \ref{prop:gains}.}
 Let $q_{-i}=Q-q_i$ be rivals' output. Where price is positive, firm $i$'s profit from
@@ -114,8 +116,7 @@ division also lies in the box with sum $Q$ and sum of squares $Q^2/n\leq Q^2H$. 
 convexity, the convex combinations $Q/n+t(q^{\max}-Q/n)$ ($t\in[0,1]$) stay in the box,
 sum to $Q$, and have sum of squares $Q^2/n+t^2\|q^{\max}-Q/n\|^2$, which sweeps
 continuously up to $Q^2H$ [L]. \emph{Bound without the HHI.} By convexity of $\phi_Q$,
-$\max_i\phi_Q(q_i)\geq\phi_Q(Q/n)$ whenever $\sum_i q_i=Q$, with equality at equal
-shares.
+$\max_i\phi_Q(q_i)\geq\phi_Q(Q/n)$ whenever $\sum_i q_i=Q$, with equality at equal division.
 
 \paragraph{Proof of Proposition \ref{prop:upper}.}
 Fix $i$ and set $x_j=q_j-Q/n$, so $\sum_j x_j=0$ and $\sum_j x_j^2=R^2$. By
@@ -127,9 +128,9 @@ attains $q_+$, while its mirror image attains $q_-$.
 
 \paragraph{Proof of Proposition \ref{prop:range}.}
 Under the Cournot equalities, $q_i=(P-c_i)/(B+d)$. For necessity when inactive firms are
-present, replacing their intercepts by $P$ keeps all intercepts in the same band---since
+present, replacing their intercepts by $P$ keeps all intercepts in the same band (since
 an inactive firm's actual intercept is at least $P$ by the shutdown inequality while an
-active firm's intercept is below $P$ [L]---without identifying inactive firms' actual
+active firm's intercept is below $P$ [L]) without identifying inactive firms' actual
 costs. Thus all quantities lie in $[\ell,\ell+W]$ with
 $\ell=(P-c_0-w)/(B+d)$ and $W=w/(B+d)$. Every $q_i$ lies within $W/2$ of the interval
 midpoint $\bar q$, and because the sample mean minimizes squared deviations,
@@ -180,15 +181,11 @@ only the first-order conditions of the firms in the subset and never requires th
 to be all sellers in the market; applying it with $(Q_c,n_c,H_c)$ yields
 \eqref{eq:subset_range} [L] and the exact interval characterization.
 
-\paragraph{Lean-verified results.} The following 90 theorems in the Lean 4 project
-\lean{CournotGeometry} compile with no \lean{sorry} and depend only on Lean's three
-standard axioms (\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}). The [L] markers above refer to these theorems, and
-Tables \ref{tab:lean} and \ref{tab:leaninverse} in Appendix
-\ref{app:lean} map them to the results in the text. Fourteen of the 90 theorems concern extensions that are not part of this paper; Appendix \ref{app:lean} lists them.
-{\footnotesize\raggedright\begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \lean{Basic.lean} (36): \lean{sum\_\allowbreak{}sq\_\allowbreak{}centered}, \lean{hhi\_\allowbreak{}radius}, \lean{hhi\_\allowbreak{}ge\_\allowbreak{}inv\_\allowbreak{}card}, \lean{hhi\_\allowbreak{}support}, \lean{exists\_\allowbreak{}share\_\allowbreak{}ge\_\allowbreak{}hhi}, \lean{share\_\allowbreak{}le\_\allowbreak{}upper}, \lean{share\_\allowbreak{}le\_\allowbreak{}upper\_\allowbreak{}sqrt}, \lean{capped\_\allowbreak{}sum}, \lean{hhi\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}cap}, \lean{exists\_\allowbreak{}share\_\allowbreak{}gt\_\allowbreak{}cap}, \lean{box\_\allowbreak{}sum\_\allowbreak{}sq}, \lean{rationalize\_\allowbreak{}any}, \lean{cournot\_\allowbreak{}share\_\allowbreak{}cap}, \lean{cournot\_\allowbreak{}markup\_\allowbreak{}bound}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}floor\_\allowbreak{}test}, \lean{cost\_\allowbreak{}floor\_\allowbreak{}sufficient}, \lean{gain\_\allowbreak{}le}, \lean{gain\_\allowbreak{}eq}, \lean{sum\_\allowbreak{}gains\_\allowbreak{}identity}, \lean{box\_\allowbreak{}total}, \lean{sum\_\allowbreak{}sq\_\allowbreak{}ge}, \lean{box\_\allowbreak{}intermediate}, \lean{quantity\_\allowbreak{}range}, \lean{convex\_\allowbreak{}le\_\allowbreak{}max\_\allowbreak{}endpoints}, \lean{permute\_\allowbreak{}invariant}, \lean{dispersion\_\allowbreak{}identity}, \lean{required\_\allowbreak{}cost\_\allowbreak{}change}, \lean{exists\_\allowbreak{}share\_\allowbreak{}ge\_\allowbreak{}closed\_\allowbreak{}form}, \lean{extremal\_\allowbreak{}sum}, \lean{extremal\_\allowbreak{}attains}, \lean{two\_\allowbreak{}firms\_\allowbreak{}identified}, \lean{centered\_\allowbreak{}foc}, \lean{ad\_\allowbreak{}valorem\_\allowbreak{}scaling}, \lean{required\_\allowbreak{}cost\_\allowbreak{}change\_\allowbreak{}general}, \lean{range\_\allowbreak{}dispersion\_\allowbreak{}bound}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}range}.
-\item \lean{Attainment.lean} (21): \lean{smin\_\allowbreak{}solves}, \lean{smin\_\allowbreak{}range}, \lean{smin\_\allowbreak{}attained}, \lean{boundary\_\allowbreak{}attained}, \lean{cost\_\allowbreak{}floor\_\allowbreak{}converse}, \lean{oneLarge\_\allowbreak{}sum}, \lean{quantity\_\allowbreak{}range\_\allowbreak{}attained}, \lean{smax\_\allowbreak{}attained}, \lean{profitTrunc\_\allowbreak{}eq}, \lean{best\_\allowbreak{}response\_\allowbreak{}trunc}, \lean{shutdown\_\allowbreak{}best\_\allowbreak{}response}, \lean{shutdown\_\allowbreak{}gain}, \lean{deviation\_\allowbreak{}direction}, \lean{conduct\_\allowbreak{}direction}, \lean{quantities\_\allowbreak{}in\_\allowbreak{}interval}, \lean{interval\_\allowbreak{}rationalized}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}range\_\allowbreak{}hhi}, \lean{two\_\allowbreak{}point\_\allowbreak{}dispersion}, \lean{buyer\_\allowbreak{}payoff}, \lean{buyer\_\allowbreak{}gain\_\allowbreak{}le}, \lean{advalorem\_\allowbreak{}foc\_\allowbreak{}optimal}.
-\item \lean{Subset.lean} (3): \lean{subset\_\allowbreak{}cost\_\allowbreak{}floor}, \lean{subset\_\allowbreak{}cost\_\allowbreak{}range}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}floor\_\allowbreak{}smin}.
-\item \lean{InverseBounds.lean} (24): \lean{int\_\allowbreak{}mul\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}half}, \lean{chord\_\allowbreak{}core}, \lean{centered\_\allowbreak{}from\_\allowbreak{}floor}, \lean{floor\_\allowbreak{}box\_\allowbreak{}bound}, \lean{range\_\allowbreak{}dispersion\_\allowbreak{}sharp}, \lean{hhi\_\allowbreak{}spread\_\allowbreak{}sharp}, \lean{sumsq\_\allowbreak{}ceiling}, \lean{hhi\_\allowbreak{}ceiling}, \lean{hhi\_\allowbreak{}ceiling\_\allowbreak{}spread}, \lean{two\_\allowbreak{}point\_\allowbreak{}attains}, \lean{zero\_\allowbreak{}floor\_\allowbreak{}attains}, \lean{two\_\allowbreak{}point\_\allowbreak{}feasible}, \lean{hhi\_\allowbreak{}intermediate\_\allowbreak{}spread}, \lean{hhi\_\allowbreak{}feasible\_\allowbreak{}iff\_\allowbreak{}of\_\allowbreak{}ceiling\_\allowbreak{}witness}, \lean{cournot\_\allowbreak{}foc\_\allowbreak{}cost\_\allowbreak{}band\_\allowbreak{}witness}, \lean{cournot\_\allowbreak{}min\_\allowbreak{}cost\_\allowbreak{}range}, \lean{cournot\_\allowbreak{}cost\_\allowbreak{}gap}, \lean{conduct\_\allowbreak{}cost\_\allowbreak{}gap\_\allowbreak{}cv}, \lean{conduct\_\allowbreak{}cost\_\allowbreak{}gap\_\allowbreak{}pw}, \lean{conduct\_\allowbreak{}lerner\_\allowbreak{}cv}, \lean{conduct\_\allowbreak{}lerner\_\allowbreak{}pw}, \lean{accounting\_\allowbreak{}lerner}, \lean{accounting\_\allowbreak{}lerner\_\allowbreak{}weighted}, \lean{accounting\_\allowbreak{}band}.
-\item \lean{Applications.lean} (6): \lean{zero\_\allowbreak{}spread\_\allowbreak{}hhi}, \lean{foc\_\allowbreak{}band\_\allowbreak{}iff\_\allowbreak{}spread}, \lean{inactive\_\allowbreak{}band\_\allowbreak{}proxy}, \lean{tax\_\allowbreak{}radius\_\allowbreak{}scaling}, \lean{accounting\_\allowbreak{}totals}, \lean{buyer\_\allowbreak{}gain\_\allowbreak{}attained}.
-\end{itemize}}
+\subsection{Differentiated products and labor markets}\label{app:diffproofs}
+
+\paragraph{Proof of Proposition~\ref{pr:tent}.} By symmetry of labels, maximize $b(x^2 - z^2)$ subject to $x^2 + z^2 = 2(H - 1/4)$ and the nonnegativity bounds $x^2, z^2 \leq 1/4$. For $H \leq 3/8$, assign the entire squared radius to $x^2$ and set $z = 0$. For $H > 3/8$, set $x^2 = 1/4$ and assign the remainder to $z^2$. Both allocations yield nonnegative shares and attain~\eqref{eq:tent}.
+
+\paragraph{Proof of Proposition~\ref{pr:coalequiv}.}\label{app:coalproof} Substituting $a=\Psi y$ gives $1+a+(\Psi-a)s_i=1+\Psi y+\Psi(1-y)s_i$, which is equation~\eqref{eq:coalfoc}. Weighting by $s_i$ and summing gives equation~\eqref{eq:coalmean}. The difference between two markdowns is $(\Psi-a)(s_i-s_j)$, and Proposition~\ref{prop:inverse} bounds the smallest spread of shares on the HHI sphere by $\Delta(n,H)$.
+
+\paragraph{Lean-verified steps.} Each [L] above marks a step checked in Lean 4;
+Appendix~\ref{app:lean} lists the files and maps every result to its theorems.

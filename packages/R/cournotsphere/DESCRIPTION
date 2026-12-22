@@ -1,7 +1,7 @@
 Package: cournotsphere
 Type: Package
 Title: Tests of Cournot Competition from Price, Total Sales, and the HHI
-Version: 0.1.0
+Version: 0.2.0
 Author: Mayara Felix
 Maintainer: Mayara Felix <mayara.felix@yale.edu>
 Description: Implements the market-level tests of Cournot competition in "The Geometry of

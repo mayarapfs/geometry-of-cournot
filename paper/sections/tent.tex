@@ -1,0 +1,35 @@
+\begin{figure}[!htb]
+\centering\singlespacing
+\caption{How concentration limits the difference in hiring wedges}\label{fig:tent}
+\begin{tikzpicture}[font=\small]
+\node[font=\bfseries\small] at (0,3.3){A. Fixed market HHI of 0.29};
+\begin{scope}[scale=4.6]
+\draw[gray] (-.5,-.5) rectangle (.5,.5);
+\draw[gray,-Stealth] (-.58,0)--(.61,0) node[right,black] {$x$};
+\draw[gray,-Stealth] (0,-.58)--(0,.61) node[right,black] {$z$};
+\draw[blue,very thick] (0,0) circle[radius=.282843];
+\draw[red,thick] (0,0)--(.282843,0);
+\foreach \x/\y in {.282843/0,0/.282843}{\fill[red] (\x,\y) circle[radius=.015];}
+\node[anchor=south west,font=\footnotesize] at (0,.29) {Largest $m_B$};
+\draw[thin] (.285,-.02)--(.36,-.23)--(.36,-.31);
+\node[font=\footnotesize] at (.21,-.38){Largest $m_A$};
+\node[below left] at (-.5,0){$-0.5$};
+\node[above left] at (.5,0){$0.5$};
+\end{scope}
+\begin{scope}[xshift=4.6cm,yshift=-2.3cm]
+\node[font=\bfseries\small] at (3.05,5.6){B. Largest possible wedge gap};
+\draw[gray,-Stealth] (0,0)--(6.6,0) node[right,black] {$H$};
+\draw[gray,-Stealth] (0,0)--(0,4.88);
+\draw[dashed,gray] (0,4.15)-|(3,0);
+\draw[dashed,red] (0,1.328)-|(.96,0);
+\draw[blue,very thick] (0,0)--(3,4.15)--(6,0);
+\fill[red] (.96,1.328) circle (2.4pt);
+\foreach \x/\v in {0/0.25,.96/0.29,3/0.375,6/0.50}
+\node[below] at (\x,0) {$\v$};
+\foreach \y/\v in {0/0,1.328/0.064,4.15/0.20}
+\node[left] at (0,\y) {$\v$};
+\node[align=center,font=\footnotesize,fill=white,inner sep=2pt] at (3,1.35){One pair equal\\One pair at its limit};
+\end{scope}
+\end{tikzpicture}
+\notes{Each group has two employers and accounts for half of total payroll. In Panel A, the square imposes nonnegativity, and moving along the blue circle shifts the same total concentration between groups. In Panel B, the circle first touches the sides of the square at $H=0.375$ and reaches its corners at $H=0.50$. With $b=0.80$, the red point marks the maximum wedge gap of 0.064 at $H=0.29$.}
+\end{figure}

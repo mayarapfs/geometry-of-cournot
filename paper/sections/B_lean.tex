@@ -1,13 +1,38 @@
-\section{Formal verification of the proofs in Lean} \label{app:lean}
+\section{Verification in Lean} \label{app:lean}
 
-The verification covers 90 theorems in Lean 4.36.0 \citep{MouraUllrich2021} with Mathlib at the matching release \citep{Mathlib2020}. The five modules in \lean{CournotGeometry} are \lean{Basic} (36), \lean{Attainment} (21), \lean{Subset} (3), \lean{InverseBounds} (24), and \lean{Applications} (6). No proof uses \lean{sorry}. The only axioms reported are \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
-
-Each [L] in Appendix \ref{app:proofs} marks a specific checked step. Tables \ref{tab:lean} and \ref{tab:leaninverse} identify the corresponding theorems. Table \ref{tab:notlean} lists steps outside Lean. The label \emph{numerically only} marks an independent check of an analytic argument on
-examples, which cannot prove a general result.
+Table~\ref{tab:leanfiles} lists the Lean files. No proof uses \lean{sorry}, and the only
+axioms reported are \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+Tables~\ref{tab:lean} and \ref{tab:leaninverse} map the homogeneous-good results to their
+theorems, Table~\ref{tab:leandiff} does the same for the differentiated-product and labor
+results, and Table~\ref{tab:notlean} lists the steps that are not verified in Lean. Each
+[L] in Appendix~\ref{app:proofs} marks a checked step. \emph{Numerically only} marks an
+independent check on examples, which cannot prove a general result. The remaining optimization, equilibrium, and disclosure arguments for differentiated
+products rely on the analytical proofs in the text.
 
 \begin{table}[H]
 \centering
-\caption{Results verified in Lean}
+\caption{Lean files}\label{tab:leanfiles}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.49\linewidth}}
+\toprule
+File & Theorems & Contents \\
+\midrule
+\multicolumn{3}{@{}p{0.94\linewidth}}{\textit{Homogeneous good:} \lean{lean/CournotGeometry}, Lean 4.36.0 \citep{MouraUllrich2021} with Mathlib \citep{Mathlib2020}} \\
+\lean{Basic.lean} & 36 & HHI as a radius, share bounds, caps, cost-floor test, deviation gains \\
+\lean{Attainment.lean} & 21 & Attainment of the share bounds, best responses, direction of a failure \\
+\lean{Subset.lean} & 3 & A subset of sellers \\
+\lean{InverseBounds.lean} & 24 & Smallest cost difference, HHI ceiling, conduct and average markups \\
+\lean{Applications.lean} & 6 & Cost bands, inactive sellers, and extensions not used here \\
+\addlinespace
+\multicolumn{3}{@{}p{0.94\linewidth}}{\textit{Differentiated products and labor:} \lean{lean/differentiated}, Lean 4.34.0 with Mathlib} \\
+\lean{Static.lean} & 11 & Group and pair decompositions, rectangle bound, wedge identities, support counts (Table~\ref{tab:leandiff}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Results for a homogeneous good verified in Lean}
 \label{tab:lean}
 \fontsize{9.5}{11.3}\selectfont
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}}
@@ -48,15 +73,32 @@ Conduct and average markups (Section \ref{sec:inverse}) & Pairwise gap and weigh
 \end{tabular}
 \end{table}
 
-{\sloppy Fourteen of the 90 theorems concern three extensions that were developed alongside this
-paper and are not part of it: comparisons of the same sellers across two dates
-(\lean{dispersion\_identity}, \lean{required\_cost\_change},
-\lean{required\_cost\_change\_general}, \lean{centered\_foc}, \lean{ad\_valorem\_scaling},
-\lean{tax\_radius\_scaling}, \lean{advalorem\_foc\_optimal}), buyers of a homogeneous good
-(\lean{buyer\_payoff}, \lean{buyer\_gain\_le}, \lean{buyer\_gain\_attained}), and bounds on
-average markups from accounting ratios (\lean{accounting\_lerner},
-\lean{accounting\_lerner\_weighted}, \lean{accounting\_totals}, \lean{accounting\_band}).
-They remain in the Lean project and compile with it, but no result in this paper uses them.\par}
+\begin{table}[H]
+\centering
+\caption{Results for differentiated products and labor markets verified in Lean (\lean{Static.lean})}\label{tab:leandiff}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}}
+\toprule
+Result & Lean theorems \\
+\midrule
+Pair decomposition of the HHI \eqref{eq:slice} & \lean{pair\_slice} \\
+Four-brand upper bound $133/450$ \eqref{eq:rectangle} & \lean{rectangle\_bound} \\
+Group decomposition of the HHI & \lean{group\_slice} \\
+Mean wedge under independent hiring \eqref{eq:indep} & \lean{independent} \\
+Wedge gap from joint hiring & \lean{common\_owner} \\
+Two-group wedge bound, Prop.~\ref{pr:tent} & \lean{circle\_wedge} \\
+Group radius-budget bounds & \lean{radius\_budget}, \lean{slice\_sufficient} \\
+Coordination-weight interval & \lean{internalization} \\
+Equal-employer average bounds & \lean{support\_count}, \lean{triple} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fourteen of the 90 homogeneous-good theorems concern extensions developed alongside this
+paper that no result here uses: comparisons of the same sellers across two dates (seven
+theorems), buyers of a homogeneous good (three), and bounds on average markups from
+accounting ratios (four). They remain in the Lean project and compile with it.
+
 
 \begin{table}[H]
 \centering
@@ -85,7 +127,5 @@ disclosure. In addition, the convex endpoint lemma presupposes convexity, and en
 attainment in the economic feasible set requires checking the boundary constraints. Lean guarantees that each theorem follows from its
 hypotheses as coded in the source files; it does not check that those formal statements
 match the prose of the paper (which Tables \ref{tab:lean} and \ref{tab:leaninverse} allow
-readers to inspect directly) or verify the empirical programs. All numerical checks reside in \texttt{06\_checks.py}, in
-assertions inside the experimental and maize scripts, in the software test suite, and,
-for Section \ref{sec:inverse}, in
-\texttt{00\_checks.py} of the inverse-bounds analysis.
+readers to inspect directly) or verify the empirical programs. The replication repository
+lists the programs that hold the numerical checks.

@@ -1,0 +1,38 @@
+\section*{Guide to the appendix}
+\addcontentsline{toc}{section}{Guide to the appendix}
+
+The online appendix begins with additional empirical results, laboratory validation,
+simulations, and disclosure bounds (Appendices~\ref{app:maize}--\ref{sec:practice}). It
+then collects the formal propositions and theoretical extensions for homogeneous goods and
+differentiated products and jobs (Appendices~\ref{app:formal}--\ref{sec:payroll}), followed
+by the proofs (Appendix~\ref{app:proofs}) and Lean~4 verification
+(Appendix~\ref{app:lean}). Replication data, software, and AI prompts are posted in the
+online repository linked in the title footnote.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.60\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\toprule
+Appendix & Contents & Supports \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Empirical results, validation, and disclosure}} \\
+\ref{app:maize} & Additional results for Kenyan maize markets: patterns, qualifications, robustness & Section~\ref{sec:maize} \\
+\ref{app:experiments} & Validation in other experimental data (laboratory games) & Section~\ref{sec:tests} \\
+\ref{app:simulations} & Simulations: measurement error, HHI rounding, reassigned quantities & Section~\ref{sec:tests} \\
+\ref{sec:practice} & Practical considerations and what releasing the HHI discloses & Section~\ref{sec:tests} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Formal propositions and extensions}} \\
+\ref{app:formal} & Formal statements of the main results and closed-form bounds & Sections~\ref{sec:geometry}--\ref{sec:coal} \\
+\ref{app:supplement} & Additional homogeneous-good results: cost band, dispersion converse, markup priors, merger screens & Section~\ref{sec:tests} \\
+\ref{app:extensions} & Subsets of sellers & Section~\ref{sec:tests} \\
+\ref{sec:pairs} & Differentiated products: unequal substitution, ellipsoid in costs, group totals, CES revenue shares & Section~\ref{sec:tests} \\
+\ref{sec:payroll} & Differentiated jobs and group payroll totals & Section~\ref{sec:labor} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Proofs and verification}} \\
+\ref{app:proofs} & Proofs & All \\
+\ref{app:lean} & Verification in Lean~4: files and verified results & All \\
+\bottomrule
+\end{tabular}
+\end{table}

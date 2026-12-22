@@ -1,18 +1,11 @@
-\section{A subset of sellers and step-by-step implementation} \label{app:extensions}
-
-This appendix states the extension of the test to an observed subset of sellers
-(Appendix \ref{sec:subset}) and the step-by-step calculation formulas implemented in the
-accompanying software (Appendix \ref{app:steps}).
-
-\subsection{A subset of sellers} \label{sec:subset}
+\section{Subsets of sellers} \label{app:extensions} \label{sec:subset}
 
 In practice, a data custodian rarely observes every seller in the relevant market. A
-national customs authority or statistical agency, for example, observes only the
-exporters or producers within its own jurisdiction, even when they compete on a broader
-national or world market. Because Cournot first-order conditions hold firm by firm, both
-the cost-floor and cost-dispersion conditions carry over directly to any subset of
-sellers. No information on outside rivals is needed beyond the subset's combined market
-share.
+national customs authority or statistical agency, for example, observes only the exporters
+or producers within its own jurisdiction, even when they compete on a broader national or
+world market. Because Cournot first-order conditions hold firm by firm, both the cost-floor
+and cost-dispersion conditions carry over directly to any observed subset of sellers, with
+no information on outside rivals required beyond the subset's combined market share.
 
 \begin{proposition}[A subset of sellers] \label{prop:subset}
 Consider a subset of $n_c\geq2$ sellers in a market with price $P$, total sales $Q$,
@@ -31,71 +24,12 @@ $H_c=\sum_i (q_i/Q_c)^2$.
  \begin{equation}
   w\;\geq\;2(B+d)\,Q_c\sqrt{\frac{H_c-1/n_c}{n_c}}, \label{eq:subset_range}
  \end{equation}
- and the exact interval characterization of Proposition \ref{prop:range} applies with
- $(Q_c,n_c,H_c)$ in place of $(Q,n,H)$.
+ and the exact interval characterization of Proposition~\ref{prop:range} holds with
+ $(Q_c,n_c,H_c)$ in place of $(Q,n,H)$ throughout.
 \end{enumerate}
 \end{proposition}
 
-Here $\smin(H_c)\,S$ is the smallest share of the overall market that the subset's
-largest seller can hold, so both bounds scale linearly with the subset's combined market
-share $S$. When $S=1$, Proposition \ref{prop:subset} reduces to Propositions
-\ref{prop:test} and \ref{prop:range}.
-
-\subsection{The test step by step} \label{app:steps}
-
-Let $P$, $Q$, $n$, and $H\in(0,1]$ denote price, total sales, the number of sellers, and
-their HHI.
-
-\emph{Cost-floor version.} Let $\eta$ be an upper bound on the absolute demand elasticity
-and $\cfloor/P\in[0,1)$ a lower bound on the ratio of marginal cost to price. Compute $j=\lfloor 1/H\rfloor$ and
-$\smin(H)=\big(1+\sqrt{((j+1)H-1)/j}\,\big)/(j+1)$, and reject Cournot if
-$\eta<\smin(H)/(1-\cfloor/P)$. Report the threshold $\smin(H)/(1-\cfloor/P)$ so
-readers can compare it directly against their own priors on $\eta$.
-
-\emph{Cost-band version.} Use the truncated affine demand and nonbinding best-response capacity of Section \ref{sec:approx}. Suppose $P>0$ and $0\leq\underline c\leq\overline c$. Let $B$ be the absolute slope of inverse demand
-($B=P/(\eta Q)$ when elasticity is given), let seller $i$'s marginal cost be $c_i+dq_i$
-with $c_i\in[\underline c,\overline c]$, and fix a profit tolerance $\tau\geq0$:
-\begin{enumerate}
-\item Compute the tolerance interval $[\ell_\tau,u_\tau]$:
-\[
- \ell_\tau=\max\Big\{0,\frac{P-\overline c-\sqrt{2(2B+d)\tau}}{B+d}\Big\},\qquad
- u_\tau=\frac{P-\underline c+\sqrt{2(2B+d)\tau}}{B+d}.
-\]
-A seller below $\ell_\tau$ gains more than $\tau$ by expanding, and one above $u_\tau$ by
-contracting.\footnote{The expression for $u_\tau$ applies when $P\geq\underline c$. When
-price is below the lowest marginal cost, a small seller gains most by shutting down, and
-$u_\tau$ solves $(\underline c-P)u+du^2/2=\tau$ when that solution lies below
-$(\underline c-P)/B$. The accompanying software handles this case.}
-\item Reject Cournot if $Q<n\ell_\tau$, if $Q>nu_\tau$, or if $Q^2H$ exceeds the
-right-hand side of \eqref{eq:boxmax}.
-\item If the market does not fail, compute an enclosing interval for the quantities any single seller can
-have, $Q/n\pm Q\sqrt{(H-1/n)(n-1)/n}$, truncated to $[0,Q]$. Classify the market as a
-pass if this range lies inside $[\ell_\tau,u_\tau]$, and as inconclusive otherwise.
-\item If the market fails, repeat step 2 on $[\ell_\tau,Q]$ and then on $[0,u_\tau]$.
-Failure on the first alone indicates conduct less competitive than Cournot; failure on
-the second alone indicates conduct more competitive than Cournot; if both or neither
-fail, the direction is not determined.
-\item Report $G_L$ (found by bisection on step 2) and the upper bound on $G_U$ for the pointwise minimum gain over admissible costs (the larger minimized gain at the
-endpoints of step 3), which show how far the market lies from the thresholds.
-\end{enumerate}
-Every step is a closed-form formula or a one-dimensional search. To isolate what the HHI
-contributes, run step 2 without it (checking only $n\ell_\tau\leq Q\leq nu_\tau$).
-
-\emph{Cost-dispersion version and inverse bounds.} Given a maximum allowable cost
-difference $w$ and $W=w/(B+d)$, reject Cournot if \eqref{eq:costrange} fails, or if no
-admissible position of the interval in the second part of Proposition \ref{prop:range}
-satisfies \eqref{eq:boxmax}. Equivalently, compute the closed-form minimum share spread
-$\Delta(n,H)$ of Proposition \ref{prop:inverse}: Cournot requires a cost spread of at
-least $(B+d)Q\,\Delta(n,H)$ (equal to $\rho^*=\Delta(n,H)/\eta$ as a share of price when
-$d=0$). That threshold lets readers judge directly how much cost heterogeneity Cournot
-requires.
-
-\emph{When firm-level sales are observed.} If individual quantities $(q_1,\ldots,q_n)$
-are observed without exogenous cost shocks or direct cost records, the researcher can
-skip the sphere projection and evaluate the firm-level first-order conditions directly:
-checking $\max_i s_i\leq\eta(1-\cfloor/P)$ under a cost floor, checking that every $q_i$
-lies in $[\ell_\tau,u_\tau]$ under a cost band (with known costs, that
-$\max_i \phi_Q(q_i)\leq\tau$), or checking $(B+d)(\max_i q_i-\min_i q_i)\leq w$ under an
-unknown cost level. These firm-level inequalities use a single cross-section, the local
-demand slope, and the same cost restriction, and are sharper than the market-level
-bounds.
+Here $\smin(H_c)\,S$ is the smallest share of the overall market that the subset's largest
+seller can hold, so both bounds scale linearly with the subset's combined market share $S$.
+When $S=1$, Proposition~\ref{prop:subset} reduces to Propositions~\ref{prop:test}
+and~\ref{prop:range}.

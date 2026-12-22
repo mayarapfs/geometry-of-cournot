@@ -1,0 +1,181 @@
+\section{Formal statements of the main results}\label{app:formal}
+
+This appendix collects the formal propositions and closed-form expressions behind the
+geometric arguments, conduct tests, inverse cost bounds, and labor-market equivalence
+discussed in Sections~\ref{sec:geometry}--\ref{sec:coal}. Appendix~\ref{app:proofs} proves every result, and Appendix~\ref{app:lean} lists the Lean~4
+verification files.
+
+\subsection{Geometry of the HHI (Section~\ref{sec:geometry})}
+
+Let $n\geq2$ firms sell quantities $q_i\geq0$ of a homogeneous good with total sales
+$Q=\sum_i q_i>0$, shares $s_i=q_i/Q$ in the unit simplex
+$\Delta^{n-1}=\{s\in\R^n_+:\sum_i s_i=1\}$, equal-share vector $u=(1/n,\ldots,1/n)$, and
+HHI $H=\sum_i s_i^2$.
+
+\begin{proposition}[The HHI is a radius] \label{prop:sphere}
+For every $s\in\Delta^{n-1}$, equation~\eqref{eq:sphere} holds: $H=1/n+\|s-u\|^2$. Hence,
+given $H$ and $n$, the share vector lies on the sphere of radius $\sqrt{H-1/n}$ centered at
+$u$ within the hyperplane $\sum_i s_i=1$, intersected with the simplex. I denote this set
+$\mathcal S_{n,H}$.
+\end{proposition}
+
+In quantity units, firms' sales lie at Euclidean distance
+\begin{equation}
+ R\equiv Q\sqrt{H-1/n} \label{eq:radius}
+\end{equation}
+from the equal division $(Q/n,\ldots,Q/n)$, so $R/\sqrt{n}$ is the standard deviation of
+sales across firms. I call $R$ the \emph{dispersion radius}.
+
+\begin{proposition}[Boundary and support] \label{prop:support}
+If $k$ firms have positive sales, then $H\geq1/k$. Consequently, at least
+$\lceil 1/H\rceil$ firms have positive sales, and the sphere in Proposition
+\ref{prop:sphere} lies entirely in the interior of the simplex if and only if
+$H<1/(n-1)$.
+\end{proposition}
+
+\begin{proposition}[The largest firm's share] \label{prop:largest}
+Let $j=\lfloor 1/H\rfloor$. For every $s\in\mathcal S_{n,H}$,
+\begin{equation}
+ \smin(H)\;\equiv\;\frac{1+\sqrt{\big((j+1)H-1\big)/j}}{j+1}
+ \;\leq\;\max_i s_i\;\leq\;
+ \frac{1+\sqrt{(n-1)(nH-1)}}{n}\;\equiv\;\smax(H,n). \label{eq:largest}
+\end{equation}
+Both bounds are sharp: there exists a division of sales in $\mathcal S_{n,H}$ achieving
+equality on the left (when $j$ firms hold share $\smin(H)$ and one firm holds the
+remainder $1-j\,\smin(H)$) and one achieving equality on the right (when one firm holds
+share $\smax(H,n)$ and the remaining $n-1$ firms split the rest equally). In addition,
+$\smin(H)\geq H$, with equality if and only if $1/H$ is an integer.
+\end{proposition}
+
+\begin{proposition}[The HHI under a cap on shares] \label{prop:cap}
+Suppose $s\in\Delta^{n-1}$ and $s_i\leq\kappa$ for every $i$, with $1/n\leq\kappa\leq1$.
+Then, with $m=\lfloor 1/\kappa\rfloor$,
+\begin{equation}
+ H\;\leq\; m\kappa^2+(1-m\kappa)^2 . \label{eq:cap}
+\end{equation}
+Equality holds when $m$ firms have share $\kappa$ and one has the remainder.
+Equivalently, $s_i\leq\kappa$ for every $i$ is possible if and only if
+$\kappa\geq\smin(H)$.
+\end{proposition}
+
+\subsection{Homogeneous-good Cournot tests and inverse bounds (Section~\ref{sec:tests})}
+
+Under inverse demand $P(Q)$ with local slope $B\equiv-P'(Q)>0$ and elasticity
+$\eta\equiv P/(BQ)$, active Cournot sellers satisfy equation~\eqref{eq:foc},
+$P-MC_i(q_i)=Bq_i$.
+
+\begin{proposition}[No restriction without cost information] \label{prop:nocost}
+Fix $P>0$, $Q>0$, $B>0$, and any division of sales $q$ with $\sum_i q_i=Q$. The constant
+marginal costs $c_i=P-Bq_i$ satisfy the first-order condition \eqref{eq:foc} for every
+firm. The same holds for any conduct coefficient $\lambda\geq0$, with
+$c_i=P-\lambda Bq_i$.
+\end{proposition}
+
+When every firm's marginal cost is at least $\cfloor\geq0$, equation~\eqref{eq:foc} caps
+each active firm's share:
+\begin{equation}
+ MC_i(q_i)=P-BQs_i\geq\cfloor
+ \quad\Longleftrightarrow\quad
+ s_i\leq\kappa\equiv\frac{P-\cfloor}{BQ}=\eta\Big(1-\frac{\cfloor}{P}\Big).
+ \label{eq:sharecap}
+\end{equation}
+
+\begin{proposition}[Cournot with a cost floor] \label{prop:test}
+Suppose the observed outcome is a Cournot equilibrium at which every firm's marginal cost
+is at least $\cfloor$. Then
+\begin{equation}
+ \smin(H)\;\leq\;\eta\Big(1-\frac{\cfloor}{P}\Big). \label{eq:test}
+\end{equation}
+Conversely, if \eqref{eq:test} holds, there exists a division of sales with total $Q$
+and HHI $H$, and marginal costs of at least $\cfloor$, that satisfy \eqref{eq:foc} for
+every firm with positive sales.
+\end{proposition}
+
+For the two-sided cost band of Section~\ref{sec:approx}, suppose inverse demand is linear,
+$P(Q)=\max\{A-BQ,0\}$ with $B>0$, and every firm has cost function $cq+dq^2/2$ with
+$c,d\geq0$, choosing quantities in $[0,K]$ where $K$ does not bind on best responses. Firm
+$i$'s static deviation gain is $g_i\equiv\max_{y\in[0,K]}\pi_i(y,q_{-i})-\pi_i(q_i,q_{-i})$.
+
+\begin{proposition}[Deviation gains] \label{prop:gains}
+Suppose $P\geq c$ and $Q\leq A/B$. Then firm $i$'s deviation gain is
+\begin{equation}
+ g_i=\frac{\big(P-c-(B+d)q_i\big)^2}{2(2B+d)}, \label{eq:gain}
+\end{equation}
+and the sum of deviation gains is a function of price, total sales, the number of firms,
+and the HHI:
+\begin{equation}
+ \sum_i g_i=\frac{n\big(P-c-(B+d)Q/n\big)^2+(B+d)^2Q^2\big(H-1/n\big)}{2(2B+d)} .
+ \label{eq:sumgains}
+\end{equation}
+\end{proposition}
+
+\begin{proposition}[Costs in a band at an unknown level] \label{prop:range}
+Suppose every firm has marginal cost $c_i+dq_i$ with $c_i\in[c_0,c_0+w]$ for some unknown
+$c_0$, with $w\geq0$. Suppose price is positive, demand has slope $-B<0$ at $Q$, and no
+capacity constraint binds. If the data are generated by Cournot, then
+\begin{equation}
+ w\;\geq\;2(B+d)\,Q\sqrt{\frac{H-1/n}{n}}. \label{eq:costrange}
+\end{equation}
+The bound is sharp when $n$ is even; Appendix~\ref{app:rangeconverse} gives the exact
+converse for any $n$.
+\end{proposition}
+
+\begin{proposition}[The smallest cost difference consistent with Cournot] \label{prop:inverse}
+Let $n\geq2$ and $1/n\leq H\leq1$. Among nonnegative shares that sum to one and have HHI
+$H$, the smallest spread $\max_i s_i-\min_i s_i$ is
+\begin{equation}
+ \Delta(n,H)=\min\Big\{\smin(H),\ \min_{k\in\{1,\dots,n-1\}:\,k\delta_k\leq1}\delta_k\Big\},
+ \qquad \delta_k=\sqrt{\frac{nH-1}{k(n-k)}}, \label{eq:Delta}
+\end{equation}
+where $\smin(H)$ is the smallest possible largest share (Proposition~\ref{prop:largest}).
+Equivalently, the largest HHI among nonnegative shares with spread at most $\delta$ is
+\begin{equation}
+ \bar H(n,\delta)=\max\Big\{m\delta^2+(1-m\delta)^2,\ \max_{k\in\{0,\dots,n\}:\,k\delta\leq1}
+ \Big(\frac1n+\frac{k(n-k)}{n}\,\delta^2\Big)\Big\},\qquad m=\lfloor1/\delta\rfloor,
+ \label{eq:Hbar}
+\end{equation}
+for $\delta>0$, with the first term included only if $m+1\leq n$, and with
+$\bar H(n,0)=1/n$. For $\rho\geq0$ and $P,\eta>0$, unrestricted constant marginal costs
+differing by at most $\rho P$ are compatible with the Cournot first-order equalities at
+$(n,H)$ if and only if $H\leq\bar H(n,\eta\rho)$. This condition is necessary for Cournot
+equilibrium and is sufficient under conditions that ensure global optimality
+(Section~\ref{sec:range}); at zero shares it assigns $MC_i=P$ as a feasible value rather
+than identifying inactive firms' actual costs. The smallest cost-dispersion bound compatible
+with the equalities is
+\begin{equation}
+ \rho^*(n,H,\eta)=\frac{\Delta(n,H)}{\eta}. \label{eq:rhostar}
+\end{equation}
+\end{proposition}
+
+For the one-parameter conduct family of Section~\ref{sec:inverse}, let $y\in[-1,1]$ join the
+conduct coefficient $\lambda=1+y$ below Cournot ($y\leq0$) and the weight $y$ placed on
+rivals' profits above Cournot ($y\geq0$):
+\begin{equation}
+ P-MC_i=\begin{cases}(1+y)\,B\,q_i, & y\in[-1,0]\quad(\text{price taking at } y=-1),\\
+ B\,\big(q_i+y\,(Q-q_i)\big), & y\in[0,1]\quad(\text{joint profit maximization at } y=1).\end{cases}
+ \label{eq:conductfamily}
+\end{equation}
+Under constant marginal costs, cross-firm cost differences scale with $1-|y|$, and the
+sales-weighted Lerner index is an exact function of the HHI:
+\begin{equation}
+ \frac{\max_iMC_i-\min_iMC_i}{P}\;\geq\;(1-|y|)\,\frac{\Delta(n,H)}{\eta},
+ \qquad
+ \bar L=\begin{cases}(1+y)\,H/\eta, & y\leq0,\\ \big(y+(1-y)H\big)/\eta, & y\geq0.\end{cases}
+ \label{eq:conductplane}
+\end{equation}
+
+\subsection{Employer conduct in labor markets (Section~\ref{sec:coal})}
+
+With homogeneous employers facing market inverse labor supply elasticity $\Psi$,
+equation~\eqref{eq:coalfoc} states $\mu_i=1+\Psi\big(s_i+y\,(1-s_i)\big)$ for $y\in[0,1]$.
+Under CES labor supply with differentiated jobs, independent hiring gives
+$\mu_i=1+a+bs_i$ with $\Psi=a+b$ (Appendix~\ref{sec:payroll}).
+
+\begin{proposition}[Differentiated Cournot hiring and partial collusion]\label{pr:coalequiv}
+For $0\leq a\leq\Psi$, the Cournot first-order conditions with differentiated employers coincide, employer by employer, with equation~\eqref{eq:coalfoc} for homogeneous employers at $y=a/\Psi$. In either model, the share-weighted average markdown in a market with HHI $H$ is
+\begin{equation}
+ \bar\mu=\sum_i s_i\mu_i=1+\Psi\big(y+(1-y)H\big)=1+a+(\Psi-a)H,
+ \label{eq:coalmean}
+\end{equation}
+and if the market has $n\geq2$ active employers, the largest and smallest markdowns differ by at least $(\Psi-a)\,\Delta(n,H)=(1-y)\,\Psi\,\Delta(n,H)$, with $\Delta(n,H)$ from Proposition~\ref{prop:inverse}.
+\end{proposition}

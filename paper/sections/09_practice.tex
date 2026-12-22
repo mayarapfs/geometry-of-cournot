@@ -1,157 +1,54 @@
-\section{Using the test: requirements, suitable settings, and disclosure} \label{sec:practice}
+\section{Practical considerations and HHI disclosure} \label{sec:practice}
 
-Table \ref{tab:requirements} summarizes what each version of the test needs and what it
-can conclude. Step-by-step formulas and the extension to an observed subset of sellers
-appear in Appendix \ref{app:extensions}.
-
-\subsection{Test requirements and suitable settings}
-
-All statistics in Table \ref{tab:requirements} refer to the same homogeneous good,
-geographic market, and time period.
-
-\begin{table}[htb]
-\caption{Summary of test versions, requirements, and conclusions} \label{tab:requirements}
-\centering \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}c>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
-\toprule
- & & \multicolumn{2}{c}{Data and parameter bound requirements} & \\
-\cmidrule(lr){3-4}
-Version & Section & Market-level data & Required bounds or parameters & Possible conclusions \\
-\midrule
-Cost floor & \ref{sec:cournot} & HHI of sellers & Upper bound on demand elasticity; floor on marginal cost relative to price (zero allowed) & Fail (more competitive than Cournot) or inconclusive \\[4pt]
-Cost band & \ref{sec:approx} & Price, total sales, number of sellers, HHI & Local demand slope; lower and upper bounds on marginal cost; tolerance $\tau$ & Fail (with direction when determined), pass, or inconclusive \\[4pt]
-Cost dispersion & \ref{sec:range} & Total sales, number of sellers, HHI & Local demand slope and marginal cost slope; upper bound on cross-seller cost spread & Fail (without direction) or inconclusive \\[4pt]
-Inverse bounds & \ref{sec:inverse} & Number of sellers, HHI (optional) & Local demand elasticity; optional prior on average markup & Minimum cost spread required by Cournot; HHI ceiling; admissible conduct range \\[4pt]
-\bottomrule
-\end{tabular}
-\end{table}
-
-Two data requirements apply to every version. First, the HHI must be computed over the
-firms actually choosing quantities, not over establishments (which understates parent-firm
-concentration) and not over countries of origin in customs data (since one country may
-host many exporters and one firm may ship from several countries).\footnote{When a subset
-of strategic sellers competes alongside a price-taking fringe, the HHI is that of the
-strategic sellers and demand is net of fringe supply. Because a homogeneous good trades
-at a single price, quantity-based and revenue-based HHIs coincide.} Second, demand enters
-only through its local elasticity at the observed outcome (equivalently, its local slope
-when price and total sales are observed). When demand is
-estimated, researchers can account for sampling uncertainty by rejecting only when the
-condition fails across a confidence region.
-
-\paragraph{Where the test is suitable.} \label{par:power} The screen rejects less often
-whenever any of four conditions is weak. Observed sellers need to be concentrated,
-because an HHI close to $1/n$ leaves both $\smin(H)$ and the implied cost spread small.
-When only a subset of sellers is observed, that subset needs a large combined market
-share $S$ (Appendix \ref{sec:subset}, Proposition \ref{prop:subset}). Demand needs to be
-inelastic enough, since both bounds scale with $1/\eta$. And the researcher needs a
-plausible cost restriction: a higher floor, a narrower band, or a tighter bound on
-cross-seller cost dispersion. Outside settings where all four hold together, failing to
-reject Cournot is uninformative.
-
-\paragraph{Under plausible cost restrictions.} Every version of the test rests on a
-restriction on marginal costs. These are bounds rather than point assumptions, and they
-ask less of costs than standard approaches to conduct do.\footnote{Estimating conduct
-from demand rotations or cost shocks requires a parametric marginal cost function and
-instruments excluded from it \citep{bresnahan1982,lau1982,BerryHaile2014}, and
-calibrations that impose Cournot assume conduct outright, so that costs are whatever the
-first-order conditions imply. A bound restricts only the range of marginal costs, not
-their level or functional form, and a wider bound is always a weaker assumption. What a
-wider bound gives up is power: the tighter the bound a reader accepts, the more often
-Cournot can be rejected. Because results are reported for every width, and in reverse as
-the smallest width that Cournot requires, each reader can apply the bound that their own
-knowledge of the market supports.} Each bound fits some markets better than others. A
-floor of zero only rules out negative marginal costs. A positive floor is natural for
-intermediaries whose marginal cost includes an observed purchase price, such as traders
-or distributors reselling a commodity bought at a recorded wholesale or farm-gate price.
-A bound on cross-firm cost differences is most plausible when sellers buy the same
-input from the same sources, use similar technology, and sell the same good in the same
-place and period. In those markets, marginal costs differ mainly through small gaps in
-transport or handling, as with grain traders in one market, fuel retailers supplied from
-one terminal, or plants of similar vintage burning one fuel. The same bound is far less
-plausible where sellers differ in technology, scale economies, or input access, such as a
-few large firms beside a fringe of small producers. A two-sided cost band is the most
-demanding: it requires cost records, engineering estimates, or a regulated input price, so
-it fits experiments and regulated industries best.
-
-When no cost bound is plausible, the test can be read in reverse. Section
-\ref{sec:inverse} gives the smallest cost dispersion necessary for Cournot, and the
-largest HHI that Cournot permits for any cost bound, with no bound assumed upfront. That
-turns the question around: what cost dispersion is necessary for Cournot to fit the data?
-Each reader can then weigh that threshold against available cost evidence.
-
-\paragraph{Where the geometry adds most.} When every firm's sales are observed, a
-researcher can check firm-level first-order conditions directly, and the sphere adds
-nothing beyond a disclosure-preserving summary. The geometry matters most where Cournot is
-imposed on aggregates because individual sales are unavailable while $(Q,n,H)$ are
-reported. That happens in concentration-based merger screens and retrospectives that
-apply Cournot thresholds to reported HHIs (Section \ref{sec:mergers}). It also happens in
-studies built on published concentration tables, such as manufacturing census releases
-\citep{Census2006} or customs-based exporter concentration
-\citep{FernandesFreundPierola2016}, where Section \ref{sec:inverse}'s inverse bounds
-reveal the cost dispersion implied by a Cournot markup mapping. A third case is thin
-intermediary and input markets in developing countries, where surveys or administrative
-records report seller counts and concentration even when individual traders' sales are
-confidential or costly to collect \citep{BergquistDinerstein2020}. The Kenyan maize data in Section \ref{sec:maize} belong to this third case and include
-trader-level sales, so the market-level screen can be benchmarked directly.
-
-\paragraph{Statistical and structural limitations.} Simulations in Appendix
-\ref{app:simulations} show two limits of any market-level test. First, statistical power
-requires departures from Cournot to be large relative to measurement error and reporting
-bins. With four symmetric firms, market-level data match or exceed firm-level power
-whenever conduct shifts price or total sales. Adding the HHI also recovers power when
-conduct changes only sales dispersion (73\% rejection against 5\% without the HHI).
-Rounding the HHI to the nearest 100 points, however, lowers rejection to 12\% when the
-true HHI shift is smaller than the rounding bin. Second, market-level data face a
-structural blind spot. Because the HHI treats all firms symmetrically, it cannot detect
-permutations of sales across firms with different costs: relabeling quantities leaves
-$(P,Q,H)$ (and, under symmetric measurement errors, its distribution) unchanged (Appendix
-\ref{app:simulations}, Proposition \ref{prop:permute}). Detecting misallocations in which
-the wrong firms are large requires firm-level records.
-
-Every check reduces to a closed-form formula or a one-dimensional search. I provide
-implementations in Python, R, and Stata under the provisional name
-\texttt{cournotsphere}. They return the classification (fail, pass, or inconclusive), the
-direction of a rejection when determined, and the smallest demand elasticity and
-cross-seller cost difference consistent with Cournot.\footnote{The Python package is
-verified against a direct search over divisions of sales; the R and Stata versions are
-direct translations distributed with a 300-market test file.}
+Table~\ref{tab:requirements} (Section~\ref{sec:inverse}) summarizes the data requirements
+and conclusions of each homogeneous-good version of the test, and
+Appendix~\ref{app:extensions} extends the screen to an observed subset of sellers. Two data
+conventions apply throughout: the HHI must be computed at the level of the firm choosing
+quantities (not establishments or countries of origin), and demand enters only through its
+local elasticity or slope at the observed outcome.\footnote{When a subset of strategic
+sellers competes alongside a price-taking fringe, the HHI is that of the strategic sellers
+and demand is net of fringe supply. Under a single price for a homogeneous good, quantity
+and revenue HHIs coincide.} In the differentiated-product and labor-market extensions
+(Section~\ref{sec:coal} and Appendices~\ref{sec:pairs}--\ref{sec:payroll}), the unit of
+observation matches the derivative in the firm's first-order condition: quantity shares
+under linear demand, owner-level revenue HHIs under CES demand, and payroll HHIs in labor
+markets. Software implementing these tests in Python, R, and Stata (\texttt{cournotsphere})
+is available in the online replication repository.
 
 \subsection{What a release of the HHI discloses}
 
 Holders of confidential firm records (statistical agencies, tax or customs authorities,
-regulators, or private data providers) can publish seller counts and HHIs without
-releasing any individual firm's sales. Manufacturing census tabulations
-\citep{Census2006} and customs-based exporter databases
-\citep{FernandesFreundPierola2016} already do this.
+regulators, or private data providers) can publish seller counts and HHIs without releasing
+any individual firm's sales. Manufacturing census tabulations \citep{Census2006} and
+customs-based exporter databases \citep{FernandesFreundPierola2016} already follow this
+practice.
 
-The sphere geometry also determines what releasing the HHI reveals about
-individual firms. By Proposition \ref{prop:upper}, $(Q,n,H)$ confines every firm's
-quantity to the interval
+The sphere geometry also quantifies what releasing the HHI reveals about individual firms.
+By Proposition~\ref{prop:upper}, $(Q,n,H)$ confines every firm's quantity to the interval
 \[
  \frac Qn\pm Q\sqrt{\Big(H-\frac1n\Big)\frac{n-1}{n}},
 \]
-and by Proposition \ref{prop:largest} it bounds the largest firm's share between
-$\smin(H)$ and $\smax(H,n)$. That interval encloses every feasible quantity for a single
-firm, though not every point inside it need be attainable. In the nonnegative simplex, a
-candidate share $s\in[0,1]$ is consistent with $(n,H)$ if and only if
+and by Proposition~\ref{prop:largest} it bounds the largest firm's share between $\smin(H)$
+and $\smax(H,n)$. That interval encloses every feasible quantity for a single firm, though
+not every point inside it need be attainable. In the nonnegative simplex, a candidate share
+$s\in[0,1]$ is consistent with $(n,H)$ if and only if
 \[
  s^2+\frac{(1-s)^2}{n-1}\leq H\leq s^2+(1-s)^2,
 \]
-because the remaining $n-1$ shares sum to $1-s$ and their sum of squares runs
-continuously from an equal split to putting the whole remainder on one firm (with
-strictly positive shares and $n>2$, the upper inequality is strict). With two firms, both
-inequalities coincide and identify both shares up to a swap. With three or more firms,
-the feasible set for one firm's share can even have a gap: at $H=0.60$, for example, no
-division allows a share of $0.50$. With five firms and an HHI of 0.26, however, the
-feasible set has no gap: the largest firm holds between 27.9\% and 41.9\% of the market,
-and any single firm holds between 0\% and 41.9\%.
+because the remaining $n-1$ shares sum to $1-s$ and their sum of squares runs continuously
+from an equal split to placing the entire remainder on one firm (with strictly positive
+shares and $n>2$, the upper inequality is strict). With two firms, both inequalities
+coincide and identify both shares up to a swap. With three or more firms, the feasible set
+for one firm's share can even have a gap: at $H=0.60$, for example, no division allows a
+share of $0.50$. With five firms and an HHI of 0.26, however, the feasible set has no gap:
+the largest firm holds between 28\% and 42\% of the market, and any single firm holds
+between 0\% and 42\%.
 
 Releasing the HHI therefore discloses partial information, and the bounds above let data
 custodians measure that disclosure directly. Two routine safeguards limit it further:
 suppressing markets with few firms and rounding the HHI. In the Kenyan maize markets
-(Section \ref{sec:maize}) and the experimental data (Appendix \ref{app:experiments}),
-where HHI shifts are large, rounding the HHI to the nearest 100 points on the
-10,000-point scale moves detection rates by only a few percentage points. When departures
-produce HHI shifts smaller than the rounding bin, however, rounding cuts rejection rates
-sharply (Appendix \ref{app:simulations}).
+(Section~\ref{sec:maize}) and the laboratory experiments (Appendix~\ref{app:experiments}),
+where HHI shifts are large, rounding the HHI to the nearest 100 points on the 10,000-point
+scale moves detection rates by only a few percentage points. When departures produce HHI
+shifts smaller than the rounding bin, however, rounding reduces rejection rates
+(Appendix~\ref{app:simulations}).

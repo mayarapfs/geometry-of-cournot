@@ -1,0 +1,68 @@
+\subsection{Revenue shares and multi-product firms}\label{sec:revenue}
+
+The linear-demand tests above rely on physical quantity shares, which require comparable
+units across products. In practice, statistical agencies usually report dollar revenues
+rather than physical volumes. Because a firm selling fewer units at a higher price can
+account for a large share of spending, applying a quantity cap directly to revenue shares is
+generally invalid.
+
+Under CES preferences, however, revenue shares map directly back onto the homogeneous-good
+sphere because each firm's markup depends only on its share of total spending. Consider a
+CES quantity aggregator $X$ with associated inverse demands
+\[
+ X=\left(\sum_j A_j q_j^\rho\right)^{1/\rho},\qquad
+ p_j=P(X)\frac{\partial X}{\partial q_j},\qquad
+ \rho=1-1/\sigma,\quad \sigma>1,\quad A_j>0,
+\]
+where $P(X) > 0$ is inverse demand for the composite good and
+$1/\varepsilon = -d\log P / d\log X$ at the observed outcome. Homogeneity implies that total
+expenditure equals $P(X)X$, and variety $j$'s revenue share equals its elasticity
+contribution to the composite:
+\[
+ r_j=\frac{p_j q_j}{\sum_l p_lq_l}=\frac{A_j q_j^\rho}{X^\rho}
+ =\frac{\partial\log X}{\partial\log q_j}.
+\]
+Each product therefore affects aggregate demand in proportion to its spending share, and the
+price of variety $k$ responds to variety $j$'s output according to
+\begin{equation}
+ -\frac{\partial\log p_k}{\partial\log q_j}
+ =\underbrace{\frac1\sigma}_{\alpha}\mathbf 1\{k=j\}
+ +\underbrace{\left(\frac1\varepsilon-\frac1\sigma\right)}_{\beta}r_j. \label{eq:ces}
+\end{equation}
+The first term reflects substitution away from the expanding variety, and the second
+reflects the common price effect working through the composite good, matching the variable
+markup structure of \citet{AtkesonBurstein2008}.
+
+Suppose owner $i$ controls a portfolio of varieties $J_i$ with combined revenue share
+$R_i = \sum_{k \in J_i} r_k$. In its first-order condition for variety $j \in J_i$, the
+owner internalizes price reductions across all varieties in $J_i$. For each $j \in J_i$,
+dividing lost revenue by $p_j$ and substituting~\eqref{eq:ces} gives
+\begin{equation}
+ \frac{p_j-c_j}{p_j}=
+ \sum_{k\in J_i}\frac{r_k}{r_j}
+ \left(\alpha\mathbf1\{k=j\}+\beta r_j\right)
+ =\alpha+\beta R_i. \label{eq:portfolio}
+\end{equation}
+Under CES demand, quality differences and price dispersion are absorbed into spending
+shares, and the relevant HHI is computed across owners rather than individual varieties.
+
+\begin{proposition}[A revenue-share test]\label{pr:ces}
+Write $F(b)=\lfloor1/b\rfloor b^2+(1-\lfloor1/b\rfloor b)^2$ for the ceiling in \eqref{eq:cap}. Let $N$ owners have positive sales, $\beta>0$, and suppose independent evidence implies $c_j/p_j\geq\mu$ for every product. Put $b_R=(1-\mu-\alpha)/\beta$. If $b_R<1/N$, the restriction fails even at equality. Otherwise the revenue HHI must satisfy
+\[
+ H_R=\sum_iR_i^2\leq F(\min\{1,b_R\}),
+\]
+with the endpoint convention of Section~\ref{sec:geometry} applied to $N$ owners. This is sharp for \eqref{eq:portfolio} and the proportional cost restriction.
+\end{proposition}
+
+Because equation~\eqref{eq:portfolio} caps every owner's revenue share at $b_R$,
+Proposition~\ref{prop:cap} applies directly to $(R_1, \ldots, R_N)$, and the bound is
+sharp for~\eqref{eq:portfolio}. For example, suppose four owners face
+$\sigma = 5$, $\varepsilon = 1$, and $c_j/p_j \geq 0.56$. Equation~\eqref{eq:portfolio} caps
+each owner's revenue share at $b_R = 0.30$. At $H_R = 0.30$, the revenue-weighted average
+price-cost margin is $0.20 + 0.80(0.30) = 0.44$, equal to the permitted average ceiling
+$1 - 0.56 = 0.44$. Yet the most concentrated admissible allocation is
+$(0.30, 0.30, 0.30, 0.10)$, whose HHI is only $0.28$. Even with differentiated prices and
+multi-product owners, the sphere bound rules out Cournot where the average margin does not.
+
+Under Cobb--Douglas top-level demand, $P(X)=E/X$, these first-order conditions are also
+globally sufficient because each owner's revenue is concave in its own quantities.

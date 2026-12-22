@@ -1,0 +1,156 @@
+\section{Differentiated products}\label{sec:pairs}
+
+When products are differentiated, the HHI still places the unobserved share vector on a
+sphere in share space because $H = \sum_i s_i^2$ treats all firms symmetrically. Product
+differentiation changes the Cournot incentive constraints, however. Under unequal
+substitution across rivals, a firm's marginal revenue depends on both its own share and how
+rivals' sales are distributed between close and distant substitutes. The set of
+shares consistent with Cournot therefore tilts and stretches relative to the HHI sphere.
+Equivalently, in marginal-cost space, where cost bounds remain symmetric, unequal
+substitution stretches the HHI sphere into an ellipsoid.
+
+Before turning to unequal substitution, consider symmetric differentiation in which every
+rival is an equally close substitute. Let $Q$ denote total physical sales in comparable
+units and suppose each firm faces linear inverse demand
+\[
+ p_i=a-gQ-dq_i,\qquad g>0,\quad d\geq0.
+\]
+Whenever $d > 0$, firms selling different quantities charge different prices. Conditional on
+$q_i$ and total output $Q$, however, how rivals divide $Q - q_i$ does not enter firm $i$'s
+price. Expanding output by one unit lowers $p_i$ by $g + d$, so marginal revenue is
+$a - gQ - (g + 2d)q_i$. Under a common marginal cost floor $c_0$, the share-cap condition of
+Proposition~\ref{prop:cap} continues to apply directly, with cap
+\begin{equation}
+ b_d=\frac{a-gQ-c_0}{(g+2d)Q}. \label{eq:sym}
+\end{equation}
+The differentiation parameter $d$ enters twice: a larger firm starts from a lower price, and
+each additional unit reduces its own price by more. Setting $d = 0$ recovers the homogeneous
+linear benchmark; a firm's own share suffices in this way if and only if every row of the
+demand slope matrix has identical off-diagonal entries.
+
+\subsection{Four brands in two pairs}
+
+To see how unequal substitution breaks symmetry, consider four brands partitioned into two
+pairs of close substitutes,\footnote{Throughout the linear-demand analysis that follows, I
+maintain untruncated linear demand over feasible deviations and constant marginal costs that
+may vary across products, with firms choosing nonnegative quantities without capacity
+limits. An allocation is feasible if there exist admissible marginal costs under which every
+firm best-responds. Where only local demand slopes are credible, the same exclusions apply
+to the first-order conditions. Every rejection remains joint with the maintained demand
+system, market definition, ownership structure, and cost bounds.} with $Q_k$ denoting total
+sales of pair $k$. Inverse demand for product $i$ in pair $k$ is
+\begin{equation}
+ p_i=2.70-\tfrac12 Q-\tfrac12 Q_k-q_i. \label{eq:brands}
+\end{equation}
+Quantities are measured in millions of units and prices in dollars per unit: an additional
+million units lowers a firm's own price by \$2.00, its close rival's price by \$1.00, and
+the other two prices by \$0.50. Normalize $Q = 1$ and suppose every producer requires one
+unit of an input costing \$1.00 per unit, so $c_i \geq 1$. Because each firm's own-price
+slope is two, covering the marginal cost floor requires
+\begin{equation}
+ 3s_i+\tfrac12 S_k\leq1.20,\qquad S_k=\sum_{i\in k}s_i. \label{eq:fourcap}
+\end{equation}
+The left-hand side measures the reduction in marginal revenue below $2.70 - 0.50 = 2.20$. A
+brand can hold a large share only if its pair as a whole accounts for a modest fraction of
+total sales.
+
+Consider four brands with market shares 0.32, 0.28, 0.24, and 0.16 ($H = 0.264$). If the
+largest seller is paired with the smallest, its pair share is 0.48, its marginal revenue
+equals \$1.00, and all four firms satisfy the cost floor. If instead the 0.16 and 0.28
+sellers exchange pairs, neither the HHI nor the set of individual market shares changes, yet
+the largest seller's pair share rises to 0.60 and its marginal revenue falls to \$0.94,
+violating the cost floor. Checks based solely on the largest share or on sales-weighted
+average marginal revenue can therefore miss a violation.
+Ruling out Cournot requires showing that \emph{every} allocation consistent with the
+observed HHI violates at least one firm's first-order condition.
+
+Figure~\ref{fig:ellipse} draws this test at $H=0.28$ for allocations in which the first pair
+splits its sales equally. In shares (Panel A), these allocations form a circle, and the
+conditions~\eqref{eq:fourcap} cut out a triangle. Panel B maps each allocation into the
+marginal costs that make it a Cournot equilibrium, $c_i=2.20-3s_i-\tfrac12S_k$, which
+multiplies share differences by four between pairs and by three within a pair. The circle
+becomes an ellipse, and the triangle becomes the set where every implied cost is at least
+\$1.00, which treats all brands alike. Cournot is consistent with the HHI if and only if the
+two meet. Here they meet along the black arcs; for example, shares $(0.30, 0.30, 0.30,
+0.10)$ are rationalized by costs of \$1.00, \$1.00, \$1.10 and \$1.70. As the HHI rises,
+the ellipse grows and last touches the triangle at its right corner, the most concentrated
+allocation derived below.
+
+\input{sections/ellipse}
+
+\subsection{Slicing the sphere at fixed pair totals}
+
+Suppose first that the agency also reports the first pair's combined share $S$. Set
+$x = S - 1/2$, and let $d_1 = s_1 - s_2$ and $d_2 = s_3 - s_4$ denote the share differences
+within each pair. Because shares sum to one, $(x, d_1, d_2)$ parameterizes the entire market
+and decomposes the HHI orthogonally:
+\begin{equation}
+ H-\tfrac14=x^2+\tfrac12(d_1^2+d_2^2). \label{eq:slice}
+\end{equation}
+The term $x^2$ measures between-pair concentration (the HHI that would remain if each pair
+split its sales equally). For a fixed HHI, a wider gap between pair totals absorbs more squared distance from equality
+and leaves less dispersion within pairs, slicing the HHI sphere into a circle in $(d_1, d_2)$.
+
+In these coordinates, the larger firm in pair 1 holds share $(S + |d_1|)/2$. Substituting
+into~\eqref{eq:fourcap} for each pair restricts $(d_1, d_2)$ to a centered rectangle:
+\begin{equation}
+ \tfrac32|d_1|\leq 0.20-2x,\qquad
+ \tfrac32|d_2|\leq 0.20+2x. \label{eq:rectangle}
+\end{equation}
+This rectangle is nonempty if and only if $|x| \leq 0.10$, and throughout that interval
+every point inside it has strictly positive shares. At equal pair totals ($x = 0$), the
+rectangle is a square. As pair 1's share rises, the permissible imbalance within pair 1
+tightens while the limit within pair 2 relaxes.
+
+A centered circle meets a centered rectangle if and only if its radius does not exceed the
+distance to a corner of the rectangle. Combining equations~\eqref{eq:slice}
+and~\eqref{eq:rectangle} gives the exact interval of compatible HHIs at fixed $x$:
+\begin{equation}
+ \tfrac14+x^2\ \leq H\leq\
+ \tfrac14+\frac{4}{9}(0.20)^2+\frac{25}{9}x^2,\qquad |x|\leq0.10. \label{eq:pairbounds}
+\end{equation}
+The lower endpoint splits each pair equally, whereas the upper endpoint places the leading
+brand of each pair against the cost floor. Every HHI between these endpoints is attained by
+scaling both within-pair differences down proportionally.
+
+\subsection{When only the market HHI is observed}
+
+When pair totals $S$ are unobserved, Cournot is compatible with the observed HHI if and only
+if \emph{some} feasible $x$ accommodates it. The upper bound in~\eqref{eq:pairbounds}
+increases with $|x|$ and reaches its maximum at $|x| = 0.10$, where the larger pair splits
+its 0.60 share equally at the cost floor and the smaller pair splits its 0.40 share as
+unevenly as~\eqref{eq:rectangle} allows. Up to relabeling, the unique most concentrated
+feasible allocation is
+\[
+ \left(\frac3{10},\frac3{10},\frac13,\frac1{15}\right),
+ \qquad H_{\max}=\frac{133}{450}\simeq 0.2956,
+\]
+rationalized by marginal costs of \$1.00 for the three larger brands and \$1.80 for the
+smallest (a global equilibrium because each firm's profit is strictly concave). Because the
+line segment from equal shares to this allocation remains inside all four linear
+constraints, every HHI from 0.25 to $133/450 \simeq 0.2956$ is attainable, while any HHI
+above that threshold (such as $H = 0.30$) rules out Cournot without pair totals.
+
+\begin{table}[!ht]
+\centering\singlespacing
+\caption{Effect of pair-total information on Cournot compatibility}\label{tab:verdict}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+Information on pair sales & Largest HHI & $H=0.29$ & $H=0.30$\\
+\midrule
+No pair total & 0.2956 & Compatible & Rejected\\
+Equal pair totals & 0.2678 & Rejected & Rejected\\
+One pair sells 59\% & 0.2903 & Compatible & Rejected\\
+One pair sells 60\% & 0.2956 & Compatible & Rejected\\
+\bottomrule
+\end{tabular*}
+\notes{All rows share the same demand system, ownership, total sales ($Q=1$), and \$1.00 marginal cost floor. Compatibility means that there exists an allocation matching the reported aggregates at which all firms best-respond for some admissible marginal costs. Upper thresholds are rounded after evaluating equation~\eqref{eq:pairbounds}.}
+\end{table}
+
+Table~\ref{tab:verdict} summarizes how group totals alter inference. At $H = 0.30$, the
+market HHI alone rules out Cournot. At $H = 0.29$, Cournot survives when pair totals are
+unobserved, yet equation~\eqref{eq:pairbounds} requires one pair to account for at least
+59\% of sales (and the other at most 41\%). Knowing that neither pair exceeds 55\% of
+the market therefore rules out Cournot.
+
+\input{sections/many}

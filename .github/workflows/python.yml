@@ -15,5 +15,5 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Tests of the Python package
         run: ./run_all.sh packages
-      - name: Programs that need no downloaded data (the others are skipped)
+      - name: All programs, with the data in data/ (about 25 minutes)
         run: ./run_all.sh code

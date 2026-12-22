@@ -115,21 +115,30 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix", "font.size": 10,
                      "axes.spines.top": False, "axes.spines.right": False})
-BLUE, ORANGE, GREY = "#2a78d6", "#eb6834", "#6b7280"
+BLUE, ORANGE, GREY = "#195a86", "#c85a2b", "#6b7280"
 ws = np.linspace(0, 0.5, 201)
-fig, ax = plt.subplots(figsize=(6.2, 3.5))
-ax.plot(100 * ws, [100 * (k.gap_firm > w).mean() for w in ws], color=ORANGE, lw=2)
-ax.plot(100 * ws, [100 * (k.gap_mkt > w).mean() for w in ws], color=BLUE, lw=2)
-ax.plot(100 * ws, 0 * ws, color=GREY, lw=2)
-for x, y, lab, col in ((27, 100 * (k.gap_firm > .27).mean() + 7, "Traders' sales observed", ORANGE),
-                       (2.5, 20, "Market-level data with the HHI", BLUE),
-                       (30, 5, "Without the HHI", GREY)):
-    ax.plot([x], [y], marker="s", ms=5, color=col)
-    ax.text(x + 0.9, y, lab, color="black", ha="left", va="center")
-ax.set_xlabel("Largest difference in marginal cost between traders (percent of price)")
-ax.set_ylabel("Market-weeks in which\nCournot is rejected (percent)")
-ax.set_xlim(0, 50); ax.set_ylim(-2, 100)
+fig, ax = plt.subplots(figsize=(6.4, 3.5))
+ax.axvline(15, color="#888888", lw=0.8, ls=":")
+ax.text(14.3, 15, "Experimental subsidy\n(15% of price)", color="#555555",
+        fontsize=8.5, ha="right", va="center")
+ax.plot(100 * ws, [100 * (k.gap_firm > w).mean() for w in ws], color=ORANGE, lw=1.8,
+        label="Trader-level test (individual sales observed)")
+ax.plot(100 * ws, [100 * (k.gap_mkt > w).mean() for w in ws], color=BLUE, lw=1.8,
+        label="Geometric test (market-level HHI and aggregates)")
+ax.plot(100 * ws, 0 * ws, color=GREY, lw=1.5, ls="--",
+        label="Market-level aggregates without HHI")
+p_firm_15 = 100 * (k.gap_firm > 0.15).mean()
+p_mkt_15 = 100 * (k.gap_mkt > 0.15).mean()
+ax.plot([15], [p_firm_15], "o", color=ORANGE, ms=4.5)
+ax.plot([15], [p_mkt_15], "o", color=BLUE, ms=4.5)
+ax.text(15.6, p_firm_15 + 1.0, f"{p_firm_15:.0f}%", color=ORANGE, fontsize=8.5, ha="left", va="bottom")
+ax.text(14.4, p_mkt_15 - 1.5, f"{p_mkt_15:.0f}%", color=BLUE, fontsize=8.5, ha="right", va="top")
+ax.set_xlabel("Assumed bound on cross-trader marginal cost differences (percent of price)")
+ax.set_ylabel("Market-weeks rejecting Cournot (percent)")
+ax.set_xlim(0, 50); ax.set_ylim(-3, 103)
+ax.set_xticks([0, 10, 15, 20, 30, 40, 50])
 ax.grid(axis="y", color="#e5e7eb", lw=0.6); ax.set_axisbelow(True)
+ax.legend(loc="upper right", fontsize=8.5, frameon=False)
 fig.tight_layout()
 os.makedirs(os.path.join(ROOT, "paper", "figures"), exist_ok=True)
 fig.savefig(os.path.join(ROOT, "paper", "figures", "fig8_maize.pdf"))

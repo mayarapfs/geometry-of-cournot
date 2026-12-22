@@ -75,6 +75,7 @@ def draw_simplex(ax, labels=True):
 
 
 def fig_three_firms():
+    BLUE, ORANGE = "#195a86", "#c85a2b"   # palette of the maize and coal figures
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 4.0))
     ax = axes[0]
     draw_simplex(ax)
@@ -88,13 +89,14 @@ def fig_three_firms():
         ax.text(0, r + 0.012, rf"$H={lab}$", color=INK, fontsize=9, ha="center", va="bottom")
     px, py = plane(np.full(3, 1 / 3))
     ax.plot(px, py, "o", color=MUTED, ms=4)
-    ax.set_title("A. What the HHI reveals", fontsize=11, loc="left")
+    ax.set_title("A. HHI level sets are circles in the share simplex", fontsize=11, loc="left")
 
     ax = axes[1]
     draw_simplex(ax)
     cap = np.array([[0.4, 0.4, 0.2], [0.4, 0.2, 0.4], [0.2, 0.4, 0.4]])
     x, y = plane(cap)
-    ax.add_patch(Polygon(np.c_[x, y], closed=True, fc=ORANGE, ec=ORANGE, alpha=0.30, lw=1))
+    ax.add_patch(Polygon(np.c_[x, y], closed=True, fc=ORANGE, ec="none", alpha=0.25))
+    ax.add_patch(Polygon(np.c_[x, y], closed=True, fill=False, ec=ORANGE, lw=1.5))
     for H, ls, lab in ((0.345, "--", "0.345"), (0.38, "-", "0.38")):
         x, y = plane(circle3(H))
         ax.plot(x, y, color=BLUE, lw=1.5, ls=ls)
@@ -106,8 +108,10 @@ def fig_three_firms():
                         arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6), ha="left", va="center")
     ax.annotate("Cournot possible:\nno share above 0.4", (0.03, 0.03), xytext=(0.47, 0.12), fontsize=9, color=INK,
                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6), ha="left", va="center")
-    ax.set_title("B. Does the circle meet the Cournot cap?", fontsize=11, loc="left")
-    fig.tight_layout(); fig.savefig(FIG / "fig2_three_firms.pdf"); plt.close(fig)
+    ax.set_title("B. Testing Cournot: HHI circle vs. share-cap region", fontsize=11, loc="left")
+    fig.tight_layout()
+    fig.savefig(FIG / "fig2_three_firms.pdf")
+    plt.close(fig)
 
 
 def fig_largest_share():
