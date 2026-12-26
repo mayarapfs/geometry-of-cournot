@@ -42,7 +42,7 @@ from cournotsphere import (group_params, group_hhi_bounds, group_test, polytope_
                            min_cost_range, revenue_share_test, min_share_spread, conduct_index,
                            payroll_group_bounds, max_wedge_gap, coordination_weight_bounds)
 
-# Four brands in two pairs (Section 5): p_i = 2.70 - 0.5 Q - 0.5 Q_k - q_i, cost floor $1, Q = 1
+# Four brands in two pairs (Appendix H): p_i = 2.70 - 0.5 Q - 0.5 Q_k - q_i, cost floor $1, Q = 1
 t, A = group_params(intercept=2.70, g=0.5, h=0.5, d=1.0, cost_floor=1.0, quantity=1.0)   # (3.0, 1.2)
 group_hhi_bounds([(2, t, 0.5, A), (2, t, 0.5, A)])               # pair totals unobserved: upper 0.2956
 group_hhi_bounds([(2, t, 0.5, A)] * 2, shares=[0.59, 0.41])       # pair totals observed: upper 0.2903
@@ -56,7 +56,7 @@ min_cost_range(hhi=0.29, quantity=1.0, M=M)                       # range 0.60, 
 # Owner revenue shares under CES demand
 revenue_share_test(revenue_hhi=0.30, n_owners=4, sigma=5, epsilon=1, cost_ratio=0.56)   # ceiling 0.28, reject
 
-# Labor: conduct index from the payroll or employment HHI and the mean markdown (Section 6)
+# Labor: conduct index from the payroll or employment HHI and the mean markdown (Section 5)
 conduct_index(hhi=0.46, mean_markdown=1.66, psi=1.009, n=3, a_bound=0.14)
 # y (0 Cournot hiring, 1 joint hiring), a = psi*y (the differentiated-Cournot reading), the
 # Cournot mean markdown, and the smallest markdown spread the model allows

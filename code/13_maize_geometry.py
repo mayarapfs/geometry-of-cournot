@@ -1,4 +1,4 @@
-"""The cost-dispersion test for one four-trader market, drawn two ways (figure in Section 7).
+"""The cost-dispersion test for one four-trader market, drawn two ways (figure in Section 4).
 
 Illustrative values close to the medians of the maize sample: four traders, an HHI of 0.40,
 a demand elasticity of 2.5, and marginal costs that differ by at most 15% of the price.

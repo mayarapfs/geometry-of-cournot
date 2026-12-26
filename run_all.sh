@@ -51,6 +51,7 @@ run_paper() {
     bibtex geometry_of_cournot > /dev/null
     pdflatex -interaction=nonstopmode -halt-on-error geometry_of_cournot > /dev/null
     pdflatex -interaction=nonstopmode -halt-on-error geometry_of_cournot > /dev/null
+    pdflatex -interaction=nonstopmode -halt-on-error geometry_of_cournot > /dev/null
     echo "paper/geometry_of_cournot.pdf rebuilt" )
 }
 run_lean() { ./lean/check_axioms.sh; }

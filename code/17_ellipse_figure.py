@@ -1,4 +1,4 @@
-"""Figure for Section 5: the HHI sphere in shares becomes an ellipse in implied marginal costs.
+"""Figure for Appendix H: the HHI sphere in shares becomes an ellipse in implied marginal costs.
 
 Four brands in two pairs (eq. brands, Q = 1): Cournot implies marginal costs
     c_i = 2.20 - 3 s_i - 0.5 S_k,   i.e.  c = a - M s,  M = 3 I + 0.5 (same-pair ones),

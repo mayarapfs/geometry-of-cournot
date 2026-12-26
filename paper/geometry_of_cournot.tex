@@ -46,6 +46,14 @@
 \renewcommand{\textfraction}{0.10}
 \renewcommand{\floatpagefraction}{0.75}
 
+% Italic run-in paragraph leaders (no bold paragraph headers)
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.2ex \@plus.4ex \@minus.2ex}%
+  {-1em}%
+  {\normalfont\normalsize\itshape}}
+\makeatother
+
 \newtheoremstyle{felixplain}{.4\baselineskip}{.6\baselineskip}{\itshape}{0pt}{\bfseries}{.}{.6em}{}
 \theoremstyle{felixplain}
 \newtheorem{proposition}{Proposition}
@@ -72,7 +80,7 @@
 % December 21, 2026 (this file): the Brazilian application uses the market-level data
 % of Felix (2026). The homogeneous-good draft is paper/geometry_of_cournot.tex.
 
-\title{The Geometry of Cournot Competition\thanks{\scriptsize Email: mayara.felix@yale.edu. I thank Lauren Bergquist, Bruno Pellegrino, and Diego Jim\'enez-Hern\'andez for detailed comments, Seth Blumberg and Arnaud Costinot for feedback on the 2021 manuscript from which this paper grew, and David Atkin, Dave Donaldson, Ben Olken, and participants at Princeton's International Economics Section lunch for comments on that early work. Moving from two-dimensional intuition to the $n$-dimensional results needed in applications relied on iterative work with AI systems and formal verification in Lean~4. OpenAI Codex, Anthropic's Claude, Duet, OpenAI Astra, and Gemini assisted with derivations, code, simulations, figures, proof checking, drafting, and editing (November--December 2026). Although Claude and Gemini produced drafts of the text and were used to compile and organize the online appendix, I have substantially edited and revised the manuscript. Its framing, arguments, and conclusions are my own. The homogeneous-good theorems and the algebraic steps of the differentiated-product results listed in Appendix~\ref{app:lean} are verified in Lean~4; the remaining proofs are analytical. A Claude-generated video accompanying the homogeneous-good case is available at \url{https://youtu.be/-tK-OqOs3CA}; AI prompts, replication data, and software for all the tests are at \url{https://github.com/mayarapfs/geometry-of-cournot}. All errors are my own.}}
+\title{The Geometry of Cournot Competition\thanks{\scriptsize Email: mayara.felix@yale.edu. I thank Lauren Bergquist, Bruno Pellegrino, and Diego Jim\'enez-Hern\'andez for detailed comments, Seth Blumberg and Arnaud Costinot for feedback on the 2021 manuscript from which this paper grew, and David Atkin, Dave Donaldson, Ben Olken, and participants at Princeton's International Economics Section lunch for comments on that early work. Moving from two-dimensional intuition to the $n$-dimensional results needed in applications relied on iterative work with AI systems and formal verification in Lean~4. OpenAI Codex, Anthropic's Claude, Duet, OpenAI Astra, and Gemini assisted with derivations, code, simulations, figures, proof checking, drafting, and editing (November--December 2026). Although Claude and Gemini produced drafts of the text and were used to compile and organize the online appendix, I have extensively edited and revised the manuscript. Its framing, arguments, and conclusions are my own. The homogeneous-good theorems and the algebraic steps of the differentiated-product results listed in Appendix~\ref{app:lean} are verified in Lean~4; the remaining proofs are analytical. A Claude-generated video accompanying the homogeneous-good case is available at \url{https://youtu.be/-tK-OqOs3CA}; AI prompts, replication data, and software for all the tests are at \url{https://github.com/mayarapfs/geometry-of-cournot}. All errors are my own.}}
 \author{Mayara Felix\\[5.78pt]\textit{Yale University} and \textit{NBER}}
 \date{\vspace{5.8pt}\today}
 
@@ -82,13 +90,13 @@
 \thispagestyle{empty}
 \begin{singlespace}
 \begin{abstract}
-\noindent I derive necessary conditions for static Cournot competition using only market-level aggregates (total sales, the number of firms, and the Herfindahl--Hirschman index, HHI), paired with the local elasticity of demand and bounds on marginal costs. Because the HHI is the sum of squared market shares and shares sum to one, the unobserved share vector lies on the intersection of a sphere with the market-share simplex that defines all possible share combinations. Cost bounds restrict every firm's share, so equilibrium market-level data generated under Cournot can arise only when that sphere-simplex intersection overlaps the Cournot share bounds. When the two sets do not meet, the data reject Cournot without knowledge of individual firms' sales. The same sphere geometry applies to employers' payroll shares in labor markets, and the appendix extends it to differentiated products and jobs, where unequal substitution stretches the sphere into an ellipsoid in marginal-cost space. I validate the test in two settings with independent evidence on conduct: Kenyan maize markets studied through randomized control trials \citep{BergquistDinerstein2020} and Belgian coal labor markets around the 1897 cartel \citep{DelabastitaRubens2025}. In Kenyan maize, a 15\% bound on cross-trader cost differences rejects Cournot in 46\% of market-weeks with the HHI and in none without it. In Belgian coal, market-level data reject Cournot hiring in \COyrMDc\ of \COyrNc\ years after 1900 and in none of the \COyrNa\ years before the cartel at the 95\% confidence level, consistent with mine-level tests. The HHI alone does not measure market power, but alongside elasticities and cost bounds it rules out Cournot without firm-level records.
+\noindent I derive necessary conditions for static Cournot competition using only published market-level aggregates---total sales, the number of firms, and the Herfindahl--Hirschman index (HHI)---together with local demand elasticities and bounds on marginal costs. Because the HHI is the sum of squared shares and shares sum to one, the unobserved share vector lies on the intersection of a sphere with the market-share simplex. Cost bounds restrict each firm's share, so equilibrium data under Cournot can arise only when that sphere-simplex intersection meets the Cournot share bounds; when they do not intersect, the data rule out Cournot without individual firms' sales. The same geometry governs payroll shares in labor markets and extends in the appendix to differentiated products and jobs, where unequal substitution stretches the sphere into an ellipsoid in marginal-cost space. I validate the test in two settings with independent conduct evidence: Kenyan maize markets studied through randomized control trials \citep{BergquistDinerstein2020} and Belgian coal labor markets around the 1897 cartel \citep{DelabastitaRubens2025}. In Kenyan maize, a 15\% cross-trader cost bound rejects Cournot in 46\% of market-weeks with the HHI and in none without it. In Belgian coal, market-level data reject Cournot hiring in \COyrMDc\ of \COyrNc\ post-1900 years and in none of the \COyrNa\ pre-cartel years at the 95\% confidence level, consistent with the mine-level tests.
 \end{abstract}
 \end{singlespace}
 \vspace{0.4cm}
 \begin{singlespace}
 \noindent\textit{Keywords:} Cournot competition, oligopoly, oligopsony, market concentration, conduct.\\
-\textit{JEL codes:} C14, D43, J42, L13, L41, O13, Q13.
+\textit{JEL codes:} C14, J42, L13, L41.
 \end{singlespace}
 
 \newpage
@@ -105,7 +113,7 @@
 \input{sections/10_conclusion}
 
 \clearpage
-\bibliographystyle{econ-econometrica}
+\bibliographystyle{aea}
 \bibliography{geometry_of_cournot,inverse_refs,pellegrino_refs,extensions}
 
 \clearpage

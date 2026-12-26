@@ -1,4 +1,4 @@
-"""Robustness of the maize application (Section 8).  Run after 10_maize.py.
+"""Robustness of the maize application (Appendix A.2).  Run after 10_maize.py.
 
 1. Sampling uncertainty over markets: block bootstrap of markets for the share of
    market-weeks rejected.

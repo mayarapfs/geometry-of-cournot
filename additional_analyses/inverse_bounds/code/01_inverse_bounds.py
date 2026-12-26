@@ -194,7 +194,7 @@ for pi in (0.05, 0.10, 0.20):
             lo_ = 1 - ghi * (1 - pi - flo); hi_ = 1 - glo * (1 - pi - fhi)
             ex[f"pi={pi}, f in [{flo},{fhi}], gamma in [{glo},{ghi}]"] = [round(lo_, 3), round(hi_, 3)]
 out["accounting_examples_lerner_range"] = ex
-# Bergquist-Dinerstein conduct estimate (1.07 on their scale, as reported in the paper's Section 8)
+# Bergquist-Dinerstein conduct estimate (1.07 on their scale, as reported in the paper's Section 4)
 wbd = 1.07
 out["maize_markups"]["authors_conduct_1.07"] = q((wbd + (1 - wbd) * k.H) / k.eta)
 # Cournot with HHI and average markup but no elasticity: eta = H / Lbar, omega* = Delta * Lbar / H

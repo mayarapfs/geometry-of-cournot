@@ -46,7 +46,7 @@ Or run one component at a time:
   shipped results and figures.
 - **Runtime:** Most scripts finish in 2–3 minutes; `14_maize_general_demand_uncertainty.py`
   takes ~20 minutes (300 bootstrap draws of the Bergquist–Dinerstein demand slopes).
-- **Paper:** Built with `pdflatex` + `bibtex` + `pdflatex` (twice) from `paper/`. The
+- **Paper:** Built with `pdflatex` + `bibtex` + `pdflatex` (three times) from `paper/`. The
   preamble uses `newtx` if installed and falls back to `txfonts`.
 - **Lean proofs:** Install `elan`, then from `lean/` run `lake exe cache get` and
   `./check_axioms.sh`. Zero `sorry`; only Lean's three standard axioms (`propext`,

@@ -57,12 +57,12 @@ total sales.
 Consider four brands with market shares 0.32, 0.28, 0.24, and 0.16 ($H = 0.264$). If the
 largest seller is paired with the smallest, its pair share is 0.48, its marginal revenue
 equals \$1.00, and all four firms satisfy the cost floor. If instead the 0.16 and 0.28
-sellers exchange pairs, neither the HHI nor the set of individual market shares changes, yet
+sellers exchange pairs, neither the HHI nor the set of individual market shares changes, but
 the largest seller's pair share rises to 0.60 and its marginal revenue falls to \$0.94,
 violating the cost floor. Checks based solely on the largest share or on sales-weighted
 average marginal revenue can therefore miss a violation.
 Ruling out Cournot requires showing that \emph{every} allocation consistent with the
-observed HHI violates at least one firm's first-order condition.
+observed HHI violates at least one firm's optimality condition in~\eqref{eq:fourcap}.
 
 Figure~\ref{fig:ellipse} draws this test at $H=0.28$ for allocations in which the first pair
 splits its sales equally. In shares (Panel A), these allocations form a circle, and the
@@ -98,7 +98,7 @@ into~\eqref{eq:fourcap} for each pair restricts $(d_1, d_2)$ to a centered recta
  \tfrac32|d_2|\leq 0.20+2x. \label{eq:rectangle}
 \end{equation}
 This rectangle is nonempty if and only if $|x| \leq 0.10$, and throughout that interval
-every point inside it has strictly positive shares. At equal pair totals ($x = 0$), the
+every point in it has strictly positive shares. At equal pair totals ($x = 0$), the
 rectangle is a square. As pair 1's share rises, the permissible imbalance within pair 1
 tightens while the limit within pair 2 relaxes.
 
@@ -127,7 +127,7 @@ feasible allocation is
 \]
 rationalized by marginal costs of \$1.00 for the three larger brands and \$1.80 for the
 smallest (a global equilibrium because each firm's profit is strictly concave). Because the
-line segment from equal shares to this allocation remains inside all four linear
+line segment from equal shares to this allocation remains within all four linear
 constraints, every HHI from 0.25 to $133/450 \simeq 0.2956$ is attainable, while any HHI
 above that threshold (such as $H = 0.30$) rules out Cournot without pair totals.
 
@@ -149,7 +149,7 @@ One pair sells 60\% & 0.2956 & Compatible & Rejected\\
 
 Table~\ref{tab:verdict} summarizes how group totals alter inference. At $H = 0.30$, the
 market HHI alone rules out Cournot. At $H = 0.29$, Cournot survives when pair totals are
-unobserved, yet equation~\eqref{eq:pairbounds} requires one pair to account for at least
+unobserved, but equation~\eqref{eq:pairbounds} requires one pair to account for at least
 59\% of sales (and the other at most 41\%). Knowing that neither pair exceeds 55\% of
 the market therefore rules out Cournot.
 

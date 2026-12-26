@@ -4,89 +4,88 @@ A cost floor cannot detect collusion or underproduction, because high unobserved
 always rationalize small output. To test departures in either direction, I next bound
 marginal costs on both sides. When marginal costs lie in a narrow band (or follow a common
 cost function), exact first-order conditions are too strict: small optimization errors or
-minor unobserved cost differences would reject markets close to Cournot. I therefore allow
-a profit-deviation tolerance and evaluate each firm's static gain from deviating to its best
+minor unobserved cost gaps would reject markets close to Cournot. I therefore allow a
+profit-deviation tolerance and measure each firm's static gain from deviating to its best
 response.
 
 Suppose inverse demand is linear with slope $-B<0$ and every firm shares a common linear
-marginal cost $c+dq$ with $c,d\geq0$, choosing quantities without binding capacity limits.
-I define firm $i$'s deviation gain $g_i$ as the extra profit it earns by switching to its
-best response while rivals hold their quantities fixed. A market is an exact Cournot
-equilibrium if and only if $g_i=0$ for every firm, and satisfies \emph{approximate Cournot}
-at tolerance $\tau\geq0$ if $g_i\leq\tau$ for every firm.\footnote{This is the standard
-definition of an approximate Nash equilibrium, and $\sum_i g_i$ is the function introduced
-by \citet{NikaidoIsoda1955}. These gains are static: they hold rivals' current quantities
-fixed and ignore any effect of a deviation on future play. In the applications below, I
-express $\tau$ as a share of one-period Cournot profit.}
+marginal cost $c+dq$ with $c,d\geq0$, with no binding capacity limits. I define firm $i$'s
+deviation gain $g_i$ as the extra profit it earns by switching to its best response while
+rivals hold their quantities fixed. A market is an exact Cournot equilibrium if and only if
+$g_i=0$ for every firm. It satisfies \emph{approximate Cournot} at tolerance $\tau\geq0$ if
+$g_i\leq\tau$ for every firm.\footnote{This is the standard definition of an approximate
+Nash equilibrium, and $\sum_i g_i$ is the function introduced by
+\citet{NikaidoIsoda1955}. These gains are static: they hold rivals' current quantities fixed
+and ignore any effect of a deviation on future play. In my applications, I express $\tau$ as
+a share of one-period Cournot profit.}
 
 Under linear demand and common costs, each firm's deviation gain scales with the square of
 its marginal profit, so the sum of deviation gains across firms is an exact function of
-price, total sales, the number of firms, and the HHI (Appendix~\ref{app:formal},
-Proposition~\ref{prop:gains}). Applying the sphere identity~\eqref{eq:sphere} to marginal profits splits total deviation
-gains into two pieces. The first is the sum of gains under equal shares, which vanishes when
-total sales match the Cournot total. The second is proportional to $H-1/n$, which vanishes
-only when all firms sell equal amounts. With common
-costs, the HHI therefore catches a departure from Cournot that price and total sales miss:
-firms that together produce the Cournot total while dividing it unequally cannot all be
-best-responding.\footnote{When cost intercepts $c_i$ differ across firms, $\sum_i g_i$ also
-depends on $\sum_i c_iq_i$ (that is, on which firms make the sales) and the HHI alone no
-longer determines it.}
+price, total sales, the number of firms, and the HHI (Appendix~\ref{app:formal}). When I
+apply the sphere identity~\eqref{eq:sphere} to marginal profits, total deviation gains split
+into two pieces. The first is the sum of gains under equal shares, which vanishes when total
+sales match the Cournot total. The second is proportional to $H-1/n$, which vanishes only
+when all firms sell equal amounts. With common costs, the HHI therefore catches a departure from Cournot
+that price and total sales miss. Firms that together produce the Cournot total cannot all be
+best-responding if they divide it unequally.\footnote{When cost intercepts $c_i$ differ
+across firms, $\sum_i g_i$ also depends on $\sum_i c_iq_i$---that is, on which firms make
+the sales---so the HHI alone no longer determines it.}
 
-Testing approximate Cournot requires bounding the largest
-single-firm deviation gain, $\max_i g_i$, which the sum of gains does not determine once
-there are more than two firms. Because each firm's deviation gain is convex in its own
-quantity, however, the tolerance $g_i\leq\tau$ confines every firm to a quantity interval
-$[\ell_\tau,u_\tau]$. Approximate Cournot therefore holds if and only if the box
-$[\ell_\tau,u_\tau]^n$ contains a division of sales with total $Q$ and HHI $H$, the
-two-sided counterpart of the share-cap geometry in Section~\ref{sec:geometry}.
+A test of approximate Cournot must bound the largest single-firm deviation gain,
+$\max_i g_i$, which the sum of gains does not determine once there are more than two firms.
+Because each firm's deviation gain is convex in its own quantity, however, the tolerance
+$g_i\leq\tau$ confines every firm to a quantity interval $[\ell_\tau,u_\tau]$. Approximate
+Cournot therefore holds if and only if the box $[\ell_\tau,u_\tau]^n$ contains a split with
+total $Q$ and HHI $H$. This is the two-sided counterpart of the share-cap geometry in
+Section~\ref{sec:geometry}.
 
-In Appendix~\ref{app:costband} (Propositions~\ref{prop:lower} and~\ref{prop:upper}), I solve
-this intersection problem in closed form to classify each market into three outcomes. A
-market \emph{fails} when every split consistent with $(Q,n,H)$ gives some firm a gain above
-$\tau$, \emph{passes} when every split keeps all gains at or below $\tau$, and is
-\emph{inconclusive} when some splits satisfy the tolerance while others do not. A failure can also indicate the direction of departure: a
-firm selling above $u_\tau$ gains by cutting output (more competitive than Cournot), whereas
-a firm selling below $\ell_\tau$ gains by expanding output (less competitive than Cournot).
+In Appendix~\ref{app:costband}, I solve this intersection problem in closed form and
+classify each market into three outcomes. A market \emph{fails} when every split consistent
+with $(Q,n,H)$ gives some firm a gain above $\tau$, \emph{passes} when every split keeps all
+gains at or below $\tau$, and is \emph{inconclusive} when some splits satisfy the tolerance
+while others do not. A failure can also show the direction of departure. A firm selling
+above $u_\tau$ gains by cutting output (more competitive than Cournot), and a firm selling
+below $\ell_\tau$ gains by expanding output (less competitive than Cournot).
 
 \subsection{The geometric test with a bound on cost differences} \label{sec:range}
 
-In many field settings, marginal cost levels are unobserved, so the cost-band test above
-cannot be run. Firms selling the same good in the same location often buy inputs at similar
-wholesale prices, however, which still bounds how much their marginal costs differ. To use
-that restriction without knowing cost levels, I difference firms' Cournot first-order
-conditions. With marginal costs $c_i+dq_i$, the Cournot optimality condition for active, unconstrained
+In many field settings, marginal cost levels are unobserved, so I cannot run the cost-band
+test. Firms selling the same good in the same location often buy inputs at similar wholesale
+prices, however, which still bounds how much their marginal costs differ. To use that
+restriction without knowing cost levels, I difference firms' Cournot first-order conditions.
+With marginal costs $c_i+dq_i$, the Cournot optimality condition for active, unconstrained
 firms, $P-c_i=(B+d)q_i$, implies
 \[
  c_i-c_j=-(B+d)(q_i-q_j).
 \]
 A firm that sells more must have a lower cost intercept in proportion to the sales gap. If
 marginal cost intercepts differ by at most $w$ across firms, every firm's quantity lies in
-an interval of width $w/(B+d)$, wherever that interval sits, and the HHI determines whether
-any split on the sphere fits inside that width.
+an interval of width $w/(B+d)$, wherever that interval lies along the line. The HHI then
+determines whether any split on the sphere fits within that width.
 
 The sphere fixes the cross-firm standard deviation of sales at $Q\sqrt{(H-1/n)/n}$. Under
-Cournot with cost intercepts inside an unknown band of width $w$, that width must be at
-least twice $(B+d)$ times this standard deviation (Appendix~\ref{app:formal},
-Proposition~\ref{prop:range}). Price drops out of the inequality, which requires only total sales, the number of firms, the
-HHI, and the slopes of demand and marginal cost.\footnote{The bound $2(B+d)Q\sqrt{(H-1/n)/n}$ is sharp when $n$ is even and half of the
-firms sit at each end of the interval without nonnegativity binding;
+Cournot with cost intercepts in an unknown band of width $w$, that width must be at least
+twice $(B+d)$ times this standard deviation (Appendix~\ref{app:formal}). Price drops out of
+the bound, which needs only total sales, the number of firms, the HHI, and the slopes of
+demand and marginal cost.\footnote{The bound $2(B+d)Q\sqrt{(H-1/n)/n}$ is sharp when $n$ is
+even and half of the firms lie at each end of the interval without nonnegativity binding;
 Appendix~\ref{app:rangeconverse} states the exact converse for any $n$, and
 Section~\ref{sec:inverse} gives the closed form under constant marginal costs. As with the
 cost-floor test, this condition extends to any observed subset of sellers
 (Appendix~\ref{sec:subset}, Proposition~\ref{prop:subset}).} Without the HHI, equal sales
-are always feasible and require zero cost dispersion, so every rejection under this test
-comes from the HHI.
+are always feasible and require zero cost dispersion. Every rejection under this test
+therefore comes from the HHI.
 
-One caveat applies when interpreting a cost-dispersion rejection: it does not say
-whether conduct is more or less competitive than Cournot. Sales that are too unequal for the
-cost bound fit conduct on either side of Cournot, because both price taking with constant
-marginal costs and joint profit maximization leave individual firm shares
-indeterminate.\footnote{Under the conduct coefficient $\lambda$, the implied cost difference
-is $(\lambda B+d)(q_j-q_i)$, so a rejection requires $\lambda<1$. If instead each firm
-places weight $y$ on rivals' profits ($y=0$ under Cournot, $y=1$ under joint profit
-maximization), the cost difference is $((1-y)B+d)(q_j-q_i)$, which requires $y>0$. Unlike
-the cost-floor test, the cost-dispersion test does not survive binding capacity constraints:
-a small firm constrained by capacity or working capital can still have a low marginal cost,
-so unequal sales no longer force unequal costs.} Separating the two sides requires
-additional data: either experimental pass-through, as in the Kenyan maize markets of
-Section~\ref{sec:maize}, or outside evidence on average markups, which I turn to next.
+One caveat applies to a cost-dispersion rejection: it does not say whether conduct is more
+or less competitive than Cournot. Sales that are too unequal for the cost bound fit conduct
+on either side of Cournot, because both price taking with constant marginal costs and joint
+profit maximization leave individual shares indeterminate.\footnote{Under the conduct
+coefficient $\lambda$, the implied cost difference is $(\lambda B+d)(q_j-q_i)$, so a
+rejection requires $\lambda<1$. If instead each firm places weight $y$ on rivals' profits
+($y=0$ under Cournot, $y=1$ under joint profit maximization), the cost difference is
+$((1-y)B+d)(q_j-q_i)$, which requires $y>0$. Unlike the cost-floor test, my cost-dispersion
+test does not survive binding capacity constraints: a small firm constrained by capacity or
+working capital can still have a low marginal cost, so unequal sales no longer force unequal
+costs.} Outside data are needed to separate the two sides: either experimental pass-through,
+as in the Kenyan maize markets of Section~\ref{sec:maize}, or outside evidence on average
+markups, which I turn to next.

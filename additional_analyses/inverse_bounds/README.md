@@ -15,7 +15,7 @@ HHI consistent with Cournot? This folder turns the question around in three step
 3. **Accounting markups.** How can accounting data on profitability be turned into a range
    for the sales-weighted *marginal* markup, which then enters step 2?
 
-Each step is applied to the Kenyan maize market-weeks of Section 6.
+Each step is applied to the Kenyan maize market-weeks of Section 4.
 
 ## Status of each result
 
@@ -92,7 +92,7 @@ number of traders. Quantiles (percent of price):
 | $2\,\mathrm{sd}(s)/\eta$ (even-$n$ formula applied to all) | 3.4 | 6.8 | 13.5 | 25.3 | 48.8 |
 | Cost gap implied by traders' sales | 4.3 | 8.9 | 16.9 | 31.5 | 58.6 |
 
-The first and third rows match Section 6 of the paper.
+The first and third rows match Section 4 of the paper.
 
 ## 2. Without the HHI: frontiers from sales and the number of firms
 

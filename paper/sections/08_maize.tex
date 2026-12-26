@@ -1,19 +1,19 @@
 \section{Application to maize markets in Kenya} \label{sec:maize}
 
-I validate the homogeneous-good cost-dispersion test (Section~\ref{sec:range}) and its
+I validate my homogeneous-good cost-dispersion test (Section~\ref{sec:range}) and its
 inverse cost bound (Section~\ref{sec:inverse}) using randomized control trials from 60
-open-air maize markets in western Kenya \citep{BergquistDinerstein2020}. I use these data
-because the authors combine randomized cost and price shocks to reject Cournot in favor of
-joint profit maximization, and their enumerators recorded every trader's sales. I compute
-each market's HHI, withhold individual sales, and compare what market-level aggregates
-reveal against both trader-level sales and the authors' experimental results.
+open-air maize markets in western Kenya \citep{BergquistDinerstein2020}. Two features make
+these data ideal for validation: the authors combine randomized cost and price shocks to
+reject Cournot in favor of joint profit maximization, and their enumerators recorded every
+trader's sales. I compute each market's HHI, withhold individual sales, and compare market-level aggregates
+with trader-level sales and the experimental results.
 
 The sample follows 60 markets weekly over twelve weeks, with maize treated as a homogeneous
 good sold at a single market price. \citet{BergquistDinerstein2020} field three randomized
 experiments: a per-bag trader subsidy worth up to 15\% of average price, entry offers to
 outside traders, and consumer price discounts to identify demand curvature. They estimate a
 conduct parameter of 1.07 on a scale from zero (Cournot) to one (joint profit maximization),
-which rejects Cournot, and marginal cost slopes close to zero.
+which rejects Cournot, and find marginal cost slopes close to zero.
 
 From their replication package I take two objects: traders' weekly sales and prices in each
 market, and the authors' estimated local slope of inverse demand in each market-week. I drop
@@ -22,26 +22,26 @@ market-week has four traders, an HHI of 0.41, and a largest trader holding just 
 sales.\footnote{Average price is 28 Kenyan shillings per kilogram, and the median demand
 elasticity is 2.5.}
 
-Because few traders keep accounting records, the replication package contains no direct cost
-levels, so the two-sided cost-band test of Section~\ref{sec:approx} cannot be run.\footnote{The
-cost-floor condition~\eqref{eq:test} can still be evaluated, but it rarely binds because
-demand is elastic: with a zero floor it rejects Cournot in fewer than 4\% of market-weeks,
-much like the trader-level check.} The cost-dispersion test (Appendix~\ref{app:formal},
-Proposition~\ref{prop:range}) applies instead. Traders selling the same maize in the same
-open-air market buy under similar local wholesale and transport conditions, so cross-trader
-cost differences can be bounded without knowing cost levels.
+Few traders keep accounting records, so the replication package has no direct cost levels
+and I cannot run the two-sided cost-band test of Section~\ref{sec:approx}.\footnote{I can
+still evaluate the cost-floor condition~\eqref{eq:test}, but it rarely binds because demand
+is elastic: with a zero floor it rejects Cournot in under 4\% of market-weeks, much like the
+trader-level check.} My cost-dispersion test (Appendix~\ref{app:formal}) applies instead.
+Traders selling the same maize in the same open-air market buy under similar local wholesale
+and transport conditions, so I can bound cross-trader cost differences even when cost levels
+are unknown.
 
 To test Cournot without choosing a cost cutoff in advance, I first compute the minimum
 cross-trader cost gap that Cournot requires in every market-week and compare it with the gap
 implied by traders' individual sales. Under Cournot with constant marginal costs, each
 trader's markup equals the demand slope times its own sales, so two traders' marginal costs
-must differ by the demand slope times their sales gap. Proposition~\ref{prop:range} gives
-the smallest top-to-bottom cost gap consistent with Cournot from $(Q,n,H)$ and the local
-demand slope, without requiring demand curvature. I compute this required cost gap as a
-share of price across all 592 market-weeks.
+must differ by the demand slope times their sales gap. The cost-dispersion bound gives the
+smallest top-to-bottom cost gap consistent with Cournot from $(Q,n,H)$ and the local demand
+slope, without demand curvature. I compute this required cost gap as a share of price across
+all 592 market-weeks.
 
-Figure~\ref{fig:maizegeom} illustrates this calculation for a market-week with four traders,
-an HHI of 0.40, and a demand elasticity of 2.5, all close to the sample medians. Under
+Figure~\ref{fig:maizegeom} shows this calculation for a market-week with four traders, an
+HHI of 0.40, and a demand elasticity of 2.5 (all close to the sample medians). Under
 Cournot, the gap between two traders' marginal costs as a share of price equals their share
 gap divided by the demand elasticity. If cross-trader cost differences are at most 15\% of
 price, no two market shares can lie more than about 38 percentage points apart. Panel (a)
@@ -50,12 +50,14 @@ nearly 50 percentage points apart and require a cost gap of almost 20\% of price
 Cournot. Because market-level data do not reveal which split occurred, I evaluate the split
 with the smallest top-to-bottom spread on the HHI sphere: two traders tied at the top and
 two at the bottom, about 39 points apart. Even that least-dispersed split requires a cost
-gap near 16\% of price, above the 15\% bound, so Cournot is rejected. Panel (b) draws the same
-check inside the four-trader tetrahedron from Figure~\ref{fig:tetrahedron}. Divisions with this HHI trace a sphere inside the tetrahedron at a fixed distance from
-$(1/4,1/4,1/4,1/4)$. Divisions respecting the share-spread limit form a solid bounded by
-twelve planes (one per ordered pair of traders) and the tetrahedron's faces. The data fit
-Cournot if and only if the sphere meets that solid. Here the two sets do not touch because
-the sphere's radius exceeds the solid's farthest corners.
+gap near 16\% of price---above the 15\% bound---so I reject Cournot.
+
+Panel (b) draws the same check in the four-trader tetrahedron from
+Figure~\ref{fig:tetrahedron}. Divisions with this HHI trace a sphere within the tetrahedron
+at a fixed distance from $(1/4,1/4,1/4,1/4)$. Divisions respecting the share-spread limit
+form a solid bounded by twelve planes (one per ordered pair of traders) and the
+tetrahedron's faces. The data fit Cournot if and only if the sphere meets that solid. Here
+the two sets do not touch because the sphere's radius exceeds the solid's farthest corners.
 
 \begin{figure}[!htb]
 \caption{The cost-dispersion test in a market with four traders} \label{fig:maizegeom}
@@ -71,26 +73,28 @@ has width 37.5 points, and required cost differences are in percent of price. Pa
 shows the tetrahedron of all divisions among four traders. The blue surface is the set of
 divisions with this HHI, truncated by the faces of the tetrahedron. The green solid is the
 set of divisions in which no two shares differ by more than 37.5 points. Red dots mark the
-six divisions with this HHI where two traders sit at the top and two at the bottom
+six divisions with this HHI where two traders lie at the top and two at the bottom
 (Proposition~\ref{prop:range}); the black dot is the first split in Panel (a).
 \end{minipage}
 \end{figure}
 
-In the median market-week, Cournot requires traders' marginal costs to differ by at least
-14\% of price, and in the top quartile the required gap exceeds a quarter of price. When individual trader sales are restored, these thresholds rise only modestly (to 17\% and
-32\%), so market-level aggregates recover most of the implied cost dispersion. These required gaps are
-the main result of the application because they impose no cost bound in advance: anyone who
-views cross-trader cost differences within a market as smaller than the required gap rejects
-Cournot in that market-week.
+In the median market-week, I find that Cournot requires traders' marginal costs to differ by
+at least 14\% of price. In the top quartile, the required gap exceeds a quarter of price.
+When I restore individual trader sales, these thresholds rise only modestly (to 17\% and
+32\%), so market-level aggregates recover most of the implied cost dispersion. These
+required gaps are my primary result in this application because they impose no cost bound in
+advance. Any reader who views cross-trader cost differences as smaller than the required gap will
+reject Cournot in that market-week.
 
 Table~\ref{tab:maize} and Figure~\ref{fig:maize} translate these required gaps into
 rejection rates across a range of cost bounds. At a 15\% bound on cross-trader cost
-differences (the size of the larger subsidy in the authors' experiment), market-level data
+differences---the size of the larger subsidy in the authors' experiment---market-level data
 reject Cournot in 46\% of market-weeks, or 84\% of the rejections obtained with traders'
-individual sales. Across the rows of Table~\ref{tab:maize}, rejection counts fall as the
-cost bound is relaxed, while market-level aggregates detect roughly four-fifths or more of
-trader-level rejections throughout. Without the HHI, equal sales always fit $(P,Q,n)$ with zero cost dispersion, so no
-market-week is rejected at any bound. Every rejection comes from the HHI.
+individual sales. Across the rows of Table~\ref{tab:maize}, rejection counts fall as I relax
+the cost bound, while market-level aggregates detect about four-fifths or more of
+trader-level rejections throughout. Without the HHI, equal sales always fit $(P,Q,n)$ with
+zero cost dispersion, so I reject zero market-weeks at every bound. Every rejection comes
+from the HHI.
 
 \begin{table}[!htb]
 \caption{Market-weeks in which Cournot is rejected} \label{tab:maize}
@@ -119,18 +123,18 @@ HHI. The last column divides the first count by the second.
 \end{minipage}
 \end{table}
 
-Passing the screen does not show that a market-week is Cournot. Because the screen tests a
+A market-week that passes the screen is not shown to be Cournot. Because my screen tests a
 necessary condition, a pass means only that the HHI, the demand slope, and the cost bound do
 not rule Cournot out. Among the market-weeks that pass at a 15\% bound, about one-sixth
-still fail once individual trader sales are restored, and \citet{BergquistDinerstein2020}
-reject Cournot for these markets overall. The 46\% figure is the share of market-weeks ruled out by
-market-level data under the maintained slopes and cost bound, not the share of markets
-departing from Cournot.
+still fail once I restore individual trader sales, and \citet{BergquistDinerstein2020}
+reject Cournot for these markets overall. The 46\% figure is thus the share of market-weeks
+ruled out by market-level data under the maintained slopes and cost bound, not the share of
+markets departing from Cournot.
 
-I also check whether a few markets or the experimental subsidies drive these rejections.
-They do not: at a 15\% cost spread, nearly every market has at least one rejected week, more
-than half fail in at least half of their weeks, and control and treatment weeks show
-similar rejection rates (Appendix~\ref{app:maizepattern}).
+I also check whether a handful of markets or the experimental subsidies drive these
+rejections. They do not. At a 15\% cost spread, nearly every market has at least one
+rejected week, more than half fail in at least half of their weeks, and control and
+treatment weeks show similar rejection rates (Appendix~\ref{app:maizepattern}).
 
 \begin{figure}[!htb]
 \caption{Rejections of Cournot in Kenyan maize markets} \label{fig:maize}
@@ -149,13 +153,14 @@ whose estimated demand slopes enter all three curves.
 \end{minipage}
 \end{figure}
 
-In roughly half of these market-weeks, sales are too unequal to fit Cournot unless traders
+In almost half of these market-weeks, sales are too unequal to fit Cournot unless traders
 selling the same maize in the same market differ in marginal cost by more than 15\% of
-price. As in Section~\ref{sec:range}, a cost-dispersion rejection does not itself identify
+price. As in Section~\ref{sec:range}, a cost-dispersion rejection does not itself say
 whether conduct is more or less competitive than Cournot; here,
 \citet{BergquistDinerstein2020}'s low experimental pass-through (22\%) points to joint
-profit maximization. The market-level screen achieves these rejections without a cost shock,
+profit maximization. My market-level screen reaches these rejections without a cost shock,
 demand curvature, or trader-level sales. Rejection counts remain sensitive to sampling
-uncertainty in the estimated demand slopes. Across bootstrap draws of the demand parameters,
-the median rejection count sits below the point-estimate count and spans a wide range
-(Appendix~\ref{app:maizequal}, where I also evaluate capacity limits and price dispersion).
+uncertainty in the estimated demand slopes, however: across bootstrap draws of the demand
+parameters, the median rejection count lies below the point-estimate count and spans a wide
+range (Appendix~\ref{app:maizequal}, where I also evaluate capacity limits and price
+dispersion).

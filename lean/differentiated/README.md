@@ -1,7 +1,7 @@
 # Lean checks for the differentiated-product and labor-market results
 
-`Static.lean` verifies the eleven algebraic steps listed in Appendix B of the
-differentiated-products paper (group and pair decompositions, the rectangle bound, the
+`Static.lean` verifies the eleven algebraic steps listed in Appendix K of the
+paper (group and pair decompositions, the rectangle bound, the
 hiring-wedge identities, the support-count inequalities, and the cubic product
 identity). It uses Lean 4.34.0 with Mathlib v4.34.0 (`lean-toolchain`, `lakefile.toml`),
 separately from the homogeneous-good proofs in `lean/`.

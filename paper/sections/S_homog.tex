@@ -8,8 +8,7 @@ known to be active. In markets with $n$ strictly active firms, a boundary endpoi
 attained only if some optimizing allocation has strictly positive shares (for instance,
 under a common share cap $b$, attaining the upper endpoint with all firms active requires
 $\lceil 1/b \rceil = n$, whereas mixing any maximizing allocation with equal shares gives
-strictly positive allocations at every strictly smaller HHI). Using closed-simplex bounds
-makes rejections conservative throughout.
+strictly positive allocations at every strictly smaller HHI). Using closed-simplex bounds keeps all rejections conservative across markets.
 
 \paragraph{The converse of Proposition~\ref{prop:range}.}\label{app:rangeconverse}
 
@@ -21,7 +20,7 @@ the values $\ell=Q/n-kW/n$ ($k=0,\dots,n$) in that range; and (ii) for $w=0$, $H
 Without the HHI, equal sales satisfy these equalities for every $w\geq0$. This converse
 yields a Cournot equilibrium whenever the first-order equalities imply global best
 responses on the feasible quantity sets (as under untruncated affine inverse demand with
-$d\geq0$); cost floors or quantity caps must be imposed as separate restrictions.
+$d\geq0$); cost floors or quantity caps must be imposed separately from this condition.
 
 \paragraph{Remarks on Proposition~\ref{prop:inverse}.}\label{app:inverseremarks}
 
@@ -57,7 +56,7 @@ Above $u_\tau$, it gains too much by cutting back. When $P\geq c$ and $Q\leq A/B
  \left[\frac{P-c-\sqrt{2(2B+d)\tau}}{B+d},\ \frac{P-c+\sqrt{2(2B+d)\tau}}{B+d}\right].
  \label{eq:interval}
 \end{equation}
-Approximate Cournot requires every firm's quantity to lie inside $[\ell_\tau,u_\tau]$.
+Approximate Cournot requires every firm's quantity to lie within $[\ell_\tau,u_\tau]$.
 The test asks whether the box $[\ell_\tau,u_\tau]^n$ contains any division of sales with
 total $Q$ and HHI equal to $H$, the two-sided counterpart of Proposition \ref{prop:cap}.
 
@@ -142,7 +141,7 @@ need bounds on the level of marginal costs.)
 
 For example, consider four traders, the median maize elasticity ($\eta=2.5$), costs
 within 15\% of price, and no HHI. An average Lerner index between 20\% and 30\% rules out
-Cournot inside \eqref{eq:conductfamily} and leaves only less competitive conduct ($y$
+Cournot in \eqref{eq:conductfamily} and leaves only less competitive conduct ($y$
 from approximately $0.1202$ to $2/3$).\footnote{Under the same parameters, an average
 Lerner index between 10\% and 15\% admits $y\in[-3/4,1/6]$ (including Cournot at
 $H\in[0.25,0.375]$), while a band of 30\% to 40\% narrows admissible conduct to $y$ from
@@ -153,7 +152,7 @@ of shares.} Across the 592 maize market-weeks, Cournot at a 15\% cost bound allo
 average Lerner indices only between $1/(n\eta)$ and $\bar H(n,\eta\rho)/\eta$, with
 medians of 9\% and 15\%. At the observed HHI, Cournot implies a median Lerner index
 of 16\%, while \citet{BergquistDinerstein2020}'s conduct estimate implies 42\%.
-Inside \eqref{eq:conductfamily}, given the estimated demand slopes and a 15\% cost-spread
+In \eqref{eq:conductfamily}, given the estimated demand slopes and a 15\% cost-spread
 bound, anyone willing to maintain that traders' average markups lie above 15\% of
 price reaches the same less-competitive direction as their field experiments. In this application, however, the randomized experiments rather than the market-level data
 justify that prior.
@@ -198,7 +197,7 @@ counterparts for differentiated products and differentiated jobs.
 
 Concentration thresholds in merger guidelines rest on the Cournot link between
 concentration and average margins \citep{MergerGuidelines2023,CowlingWaterson1976}, and
-\citet{NockeWhinston2022} derive such thresholds from first principles inside
+\citet{NockeWhinston2022} derive such thresholds from first principles in
 homogeneous-good Cournot (as well as two models of price competition with differentiated
 products). Their starting point is \citet{FarrellShapiro1990}: with constant marginal
 costs, a merger of firms $j$ and $k$ leaves price and consumer surplus unchanged if and
@@ -253,7 +252,7 @@ The thresholds of \citet{NockeWhinston2022} for differentiated products, and the
 of \citet{NockeSchutz2025} that the naively computed change in the HHI approximates a
 merger's market-power effect in multiproduct price competition with CES or logit demand,
 come from models where prices and revenue shares diverge from quantity shares. Appendices~\ref{sec:pairs} and~\ref{sec:payroll} extend the geometry to differentiated quantity
-competition; extending it to price competition remains an open question (Section
+competition; extending it to price competition is an open direction for future work (Section
 \ref{sec:conclusion}). Agencies that
 already publish $(n,H)$ can also report $\rho^*$ or $\bar H$ across benchmark
 elasticities without disclosing anything beyond what $(n,H)$ already reveal (Appendix
