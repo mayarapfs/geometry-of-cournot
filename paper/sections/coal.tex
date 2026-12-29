@@ -1,8 +1,9 @@
 \clearpage
 \section{Application to Belgian coal labor markets}\label{sec:coal}\label{sec:labor}\label{sec:laborconduct}
 
-In this section I extend the sphere-simplex geometry from product sellers to labor-market
-employers and validate the resulting tests in Belgian coal mining. Empirical and
+The sphere-simplex geometry carries over from product sellers to labor-market employers,
+and in Belgian coal mining the resulting market-level tests reject Cournot hiring after the
+1897 cartel and not before it. Empirical and
 quantitative studies increasingly assume Cournot hiring among local employers to infer wage
 markdowns from concentration. Under Cournot hiring, each employer chooses employment taking
 rivals' hiring as given, so larger employers internalize a steeper wage effect and mark
@@ -10,7 +11,9 @@ wages down further below workers' marginal revenue products. Recent microdata ev
 \citet{RubensSetzlerYeh2026} shows why this conduct assumption matters: across thousands of
 U.S.\ industry--commuting-zone markets, no single unilateral conduct fits all markets. Oligopsonistic competition, almost entirely
 Cournot, fits best in markets with about 45\% of employment, and about one-third of
-employment operates under partial collusion. Because the same sphere
+employment operates under partial collusion.
+
+Because the same sphere
 geometry governs employers' payroll shares, I can test Cournot hiring from market
 aggregates in a single cross-section, given an elasticity and an average markdown estimated
 elsewhere, without individual employers' records. I evaluate how these tests perform around a documented
@@ -20,9 +23,9 @@ estimate mine-level markdowns from production data.
 
 \subsection{From seller conduct to employer conduct}
 
-I first translate each seller condition from Sections~\ref{sec:geometry}--\ref{sec:tests}
-into its employer counterpart and establish an observational equivalence between employer
-collusion and job differentiation. Here I replace price with the wage, output with
+Each seller condition from Sections~\ref{sec:geometry}--\ref{sec:tests} has an employer
+counterpart, and the translation reveals an observational equivalence between employer
+collusion and job differentiation. I replace price with the wage, output with
 employment, sales shares with payroll shares, markups with wage markdowns, and marginal
 costs with marginal revenue products of labor. Under this relabeling, employers' unobserved
 payroll shares lie on the same HHI sphere, and Cournot hiring links each employer's wage
@@ -51,7 +54,7 @@ any $0\leq a\leq\Psi$, the Cournot first-order conditions for differentiated emp
 equation~\eqref{eq:coalfoc} for homogeneous employers, firm by firm, at $y=a/\Psi$. Under
 either model, the share-weighted average markdown equals $\bar\mu=1+\Psi(y+(1-y)H)$. Given
 $\Psi$, the HHI and average markdown therefore identify a single conduct index per market,
-$y=(\bar\mu-1-\Psi H)/(\Psi(1-H))$. Note that because this market ratio equals the
+$y=(\bar\mu-1-\Psi H)/(\Psi(1-H))$. Because this market ratio equals the
 share-weighted average of employer-level indices across firms, aggregating to the market
 loses no information for this statistic. The same positive value of $y$, however,
 rationalizes both homogeneous employers that partially collude ($y>0$) and differentiated
@@ -89,8 +92,8 @@ That industry-wide elasticity ratio must come from microdata or an outside estim
 is known, however, individual payrolls cancel when I weight across mines in a municipality,
 so the payroll-weighted average markdown equals the elasticity ratio times total municipal
 materials spending divided by total municipal payroll. My conduct test in any municipality
-then requires only market-level totals---materials spending, payroll, mine count, and the
-HHI---without individual mines' records.
+then requires only market-level totals (materials spending, payroll, mine count, and the
+HHI), without individual mines' records.
 
 Under a common municipal wage, employment shares and payroll shares coincide, and following
 \citet{DelabastitaRubens2025} I compute each municipality's HHI and average markdown using
@@ -101,7 +104,7 @@ markdown estimates, about four-fifths of them before the 1897 cartel. Table~\ref
 reports the market-level statistics by period and, from 1897 onward, by municipal cartel
 membership.
 
-\begin{table}[!htbp]
+\begin{table}[htbp]
 \centering\singlespacing
 \caption{Cournot hiring in Belgian coal labor markets, 1845--1913}\label{tab:coal}
 \footnotesize
@@ -118,7 +121,7 @@ membership.
 \notes{Market-years with at least two mines and a production-function markdown for every mine, from the replication files of \citet{DelabastitaRubens2025}. HHI and the two markdown columns and spreads are medians across market-years. The conduct index is $y=(\bar\mu-1-\Psi H)/(\Psi(1-H))$ with $\Psi=\COpsi$; Cournot hiring is $y=0$ and joint hiring $y=1$. Cournot minimum spread is $\Psi\Delta(n,H)$, the smallest difference between the largest and smallest markdown that Cournot hiring allows at the market's HHI and number of mines; measured spread is the largest minus the smallest estimated markdown. The last column is the percentage of market-years in which differentiated Cournot hiring requires a within-market inverse supply elasticity $a=\Psi y$ above \CObound, the upper bound from the authors' within-market wage regression.}
 \end{table}
 
-I first check whether my market-level conduct index moves with the 1897 cartel. Before 1897,
+My market-level conduct index rises after the 1897 cartel. Before 1897,
 measured average markdowns already exceed the Cournot benchmark in nearly three-quarters of
 market-years, though the gap is modest (a median conduct index of \COyPre, under halfway to
 joint hiring). After the cartel forms in 1897, concentration changes little while measured
@@ -127,7 +130,7 @@ every market-year and exceeds the joint-hiring benchmark ($y=1$) in a majority o
 (Table~\ref{tab:coal}). After 1897, municipalities where every mine joined the cartel and
 municipalities with no cartel members have similar median indices.
 
-Next, I compare this market-level conduct index against mine-level inference over time.
+Year by year, the market-level index can be compared with mine-level inference.
 Figure~\ref{fig:coal} plots my market-level conduct index year by year alongside the
 mine-level index of \citet{DelabastitaRubens2025}, using their block-bootstrap standard
 error and a two-sided 95\% confidence band. At this level, the market-level yearly median
@@ -140,22 +143,22 @@ Figure D.12 a 5--95\% band. With the 5--95\% band, both the market-level and min
 medians reject Cournot hiring in \COyrMDcTen\ of the \COyrNc\ years from 1902 to 1913, and
 in \COyrMDaTen\ and \COyrFaTen\ of the \COyrNa\ pre-1897 years.}
 
-\begin{figure}[!htbp]
+\begin{figure}[htbp]
 \centering\singlespacing
 \caption{Conduct index by year: market-level data and mine-level data}\label{fig:coal}
 \includegraphics[width=.9\linewidth]{fig_coal.pdf}
 \notes{Blue: yearly median across market-years of the market-level conduct index $y$, computed from each market's HHI, number of mines, and employment-weighted average markdown, with a two-sided 95\% confidence band from the block-bootstrap standard error of \citet{DelabastitaRubens2025}. Red: yearly median of their mine-level index across the same market-years; the dashed line marks the 1897 cartel.}
 \end{figure}
 
-I also check my sphere bound on within-market markdown dispersion, which requires mines'
-markdowns to span at least $\Psi\Delta(n,H)$ under Cournot hiring. Measured spreads usually
+My sphere bound on within-market markdown dispersion requires mines' markdowns to span at
+least $\Psi\Delta(n,H)$ under Cournot hiring. Measured spreads usually
 exceed this minimum, in part because measurement error in mine-level markdowns widens
 observed spreads. Even so, the measured spread falls below the Cournot minimum in about
 one-fifth of market-years before 1897, a quarter afterward, and over a third in all-cartel
 municipalities (Table~\ref{tab:coal}).
 
-Finally, I test whether imperfect worker substitution across mines can explain these
-markdowns without collusion. By the observational equivalence above
+Imperfect worker substitution across mines could explain these markdowns without collusion,
+but only at substitution elasticities lower than the authors' wage regressions allow. By the observational equivalence above
 (Appendix~\ref{app:formal}), the same conduct indices equal $a/\Psi$ under differentiated
 Cournot hiring. Before 1897, independent hiring requires a median firm-level labor supply
 elasticity near \COetaPre---less elastic than the within-market wage regressions allow

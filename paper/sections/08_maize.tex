@@ -1,9 +1,11 @@
 \section{Application to maize markets in Kenya} \label{sec:maize}
 
-I validate my homogeneous-good cost-dispersion test (Section~\ref{sec:range}) and its
-inverse cost bound (Section~\ref{sec:inverse}) using randomized control trials from 60
-open-air maize markets in western Kenya \citep{BergquistDinerstein2020}. Two features make
-these data ideal for validation: the authors combine randomized cost and price shocks to
+In 60 open-air maize markets in western Kenya, where randomized control trials reject
+Cournot \citep{BergquistDinerstein2020}, market-level aggregates reject Cournot in almost
+half of market-weeks under a 15\% bound on cross-trader cost differences. I use these trials
+to validate my homogeneous-good cost-dispersion test (Section~\ref{sec:range}) and its
+inverse cost bound (Section~\ref{sec:inverse}). The data suit validation because the authors
+combine randomized cost and price shocks to
 reject Cournot in favor of joint profit maximization, and their enumerators recorded every
 trader's sales. I compute each market's HHI, withhold individual sales, and compare market-level aggregates
 with trader-level sales and the experimental results.
@@ -15,8 +17,8 @@ outside traders, and consumer price discounts to identify demand curvature. They
 conduct parameter of 1.07 on a scale from zero (Cournot) to one (joint profit maximization),
 which rejects Cournot, and find marginal cost slopes close to zero.
 
-From their replication package I take two objects: traders' weekly sales and prices in each
-market, and the authors' estimated local slope of inverse demand in each market-week. I drop
+From their replication package I take traders' weekly sales and prices in each market and
+the authors' estimated local slope of inverse demand in each market-week. I drop
 single-trader market-weeks, leaving 592 market-weeks across 59 markets. The median
 market-week has four traders, an HHI of 0.41, and a largest trader holding just over half of
 sales.\footnote{Average price is 28 Kenyan shillings per kilogram, and the median demand
@@ -59,7 +61,7 @@ form a solid bounded by twelve planes (one per ordered pair of traders) and the
 tetrahedron's faces. The data fit Cournot if and only if the sphere meets that solid. Here
 the two sets do not touch because the sphere's radius exceeds the solid's farthest corners.
 
-\begin{figure}[!htb]
+\begin{figure}[htbp]
 \caption{The cost-dispersion test in a market with four traders} \label{fig:maizegeom}
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig_maize_geometry.pdf}
@@ -96,7 +98,7 @@ trader-level rejections throughout. Without the HHI, equal sales always fit $(P,
 zero cost dispersion, so I reject zero market-weeks at every bound. Every rejection comes
 from the HHI.
 
-\begin{table}[!htb]
+\begin{table}[htbp]
 \caption{Market-weeks in which Cournot is rejected} \label{tab:maize}
 \centering \small
 \begin{tabular}{lcccc}
@@ -131,12 +133,12 @@ reject Cournot for these markets overall. The 46\% figure is thus the share of m
 ruled out by market-level data under the maintained slopes and cost bound, not the share of
 markets departing from Cournot.
 
-I also check whether a handful of markets or the experimental subsidies drive these
-rejections. They do not. At a 15\% cost spread, nearly every market has at least one
+Neither a handful of markets nor the experimental subsidies drive these rejections. At a
+15\% cost spread, nearly every market has at least one
 rejected week, more than half fail in at least half of their weeks, and control and
 treatment weeks show similar rejection rates (Appendix~\ref{app:maizepattern}).
 
-\begin{figure}[!htb]
+\begin{figure}[htbp]
 \caption{Rejections of Cournot in Kenyan maize markets} \label{fig:maize}
 \centering
 \includegraphics[width=0.82\textwidth]{figures/fig8_maize.pdf}

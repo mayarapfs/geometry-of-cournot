@@ -1,17 +1,17 @@
 \section{Testing Cournot in a homogeneous-good market} \label{sec:tests}
 
-In this section I combine the HHI sphere from Section~\ref{sec:geometry} with Cournot
-first-order conditions to test conduct in a homogeneous-good market. Because unrestricted
-marginal costs rationalize any division of sales, each version of my test pairs the HHI
-sphere with a specific cost restriction. I start with the firm-level Cournot condition and
-then work through three cost restrictions: a cost floor, a two-sided cost band, and a bound
-on cross-firm cost differences. I finish by inverting the geometry to recover the smallest
+Cournot first-order conditions tie each firm's market share to its marginal cost, so a
+restriction on marginal costs, combined with the HHI sphere from
+Section~\ref{sec:geometry}, yields a test of Cournot in a homogeneous-good market. Because
+unrestricted marginal costs rationalize any division of sales, each version of my test pairs
+the HHI sphere with a specific cost restriction: a cost floor, a two-sided cost band, or a
+bound on cross-firm cost differences. The same geometry, inverted, gives the smallest
 cross-firm cost difference that Cournot requires.
 
 \subsection{Cournot competition and market shares}
 
-I begin with the firm-level optimality condition under static Cournot competition and
-compare it with the market-average identity. Consider $n$ firms selling a homogeneous good
+Static Cournot competition restricts every firm's price-cost margin, and the familiar
+market-average identity follows from those firm-level conditions. Consider $n$ firms selling a homogeneous good
 at a common price, facing decreasing and differentiable inverse demand $P(Q)$ with local
 slope $B\equiv-P'(Q)>0$ and absolute demand elasticity $\eta\equiv P/(BQ)$ at total sales
 $Q$. Firm $i$ has a differentiable cost function $C_i(q_i)$ with marginal cost $MC_i(q_i)$,
@@ -66,7 +66,7 @@ revenue below the cost floor and gains by cutting output.
 By the share-cap geometry of Section~\ref{sec:geometry}, an allocation with the observed HHI
 satisfies every firm's first-order condition at marginal costs of at least $\cfloor$ if and
 only if $\smin(H)\leq\eta(1-\cfloor/P)$ (Appendix~\ref{app:formal}). I reject Cournot
-whenever this inequality fails. Note that this check needs only the HHI, the local demand
+whenever this inequality fails. This check needs only the HHI, the local demand
 elasticity, and $\cfloor/P$; with a zero floor, the HHI and elasticity alone
 suffice.\footnote{Because Cournot first-order conditions hold firm by firm, both this
 cost-floor condition and the cost-dispersion condition of Section~\ref{sec:range} extend to
@@ -96,8 +96,7 @@ higher cost floor tightens the bound.
 
 A rejection under a cost floor points in one direction only. At least one firm sells too
 much to be best-responding to rivals' quantities, indicating static incentives more
-competitive than Cournot. Under price taking, for example, firms equate price to marginal
-cost rather than marginal revenue, so a firm's share can exceed $\eta$. A lower bound on
+competitive than Cournot. Under price taking, for example, firms equate price to marginal cost, not to marginal revenue, so a firm's share can exceed $\eta$. A lower bound on
 marginal costs cannot detect collusion, however, because an arbitrarily high marginal cost
 always rationalizes small output. An upper bound on marginal costs is also needed to detect
 underproduction.\footnote{Binding capacity constraints do not invalidate the cost-floor

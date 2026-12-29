@@ -14,92 +14,91 @@ or jobs also rely on Cournot to infer open-economy markups
 \citep{AtkesonBurstein2008,EdmondMidriganXu2015} and labor-market wage markdowns
 \citep{BergerHerkenhoffMongey2022,Felix2026} from estimated substitution elasticities.
 
-In this paper, I develop a test of static Cournot competition using
-market-level aggregates: the Herfindahl--Hirschman index (HHI) and---depending on the
-version---total sales, firm counts, or price. Together with the local elasticity of demand
-and bounds on marginal costs, these aggregates let me check whether static Cournot fits the
-data. Demand curvature and individual firms' sales are not required. I also invert the same
-geometry without choosing a cost bound in advance to compute the smallest cross-firm
-difference in marginal costs that Cournot requires to match the observed HHI. Because the geometry is symmetric across sellers and buyers, my test applies directly to
-employer conduct in labor markets, and the appendix extends it to differentiated products
-and jobs.
+Imposing Cournot where firms collude or compete more aggressively misstates markups, wage
+markdowns, and the effects of mergers or policy interventions. Cournot links the
+Herfindahl--Hirschman index (HHI) of market concentration directly to average price-cost
+margins \citep{CowlingWaterson1976} and average wage markdowns
+\citep{BergerHerkenhoffMongey2022}, and it arises when firms choose capacity before
+competing on price \citep{KrepsScheinkman1983}. Horizontal merger thresholds rely on this
+link \citep{MergerGuidelines2023,NockeWhinston2022}. Conduct also governs how much of a tax,
+subsidy, or cost change passes through to consumers
+\citep{WeylFabinger2013,AtkinDonaldson2015}.
 
-This conduct assumption matters for both measurement and policy. Cournot links the HHI
-directly to average price-cost margins \citep{CowlingWaterson1976} and average wage
-markdowns \citep{BergerHerkenhoffMongey2022}, and it arises when firms choose capacity
-before competing on price \citep{KrepsScheinkman1983}. Horizontal merger thresholds rely on
-this link \citep{MergerGuidelines2023,NockeWhinston2022}. Conduct also governs how much of a
-tax, subsidy, or cost change passes through to consumers
-\citep{WeylFabinger2013,AtkinDonaldson2015}. When firms collude or compete more aggressively
-than Cournot, imposing Cournot misstates markups, markdowns, and the effects of mergers or
-policy interventions.
-
-Researchers rarely test Cournot where they assume it, however, because existing conduct
-tests require exogenous shifters and, typically, firm- or product-level records. In industrial organization, tests
-typically rely on instruments that shift or rotate demand without entering marginal cost
-\citep{bresnahan1982,lau1982,BerryHaile2014}, and recent work builds formal inference on
-those exclusion restrictions in firm- or product-level panels
+Researchers rarely test Cournot where they assume it, because existing conduct tests require
+exogenous shifters and, typically, firm- or product-level records. In industrial
+organization, tests typically rely on instruments that shift or rotate demand without
+entering marginal cost \citep{bresnahan1982,lau1982,BerryHaile2014}, and recent work builds
+formal inference on those exclusion restrictions in firm- or product-level panels
 \citep{DuarteEtAl2024Testing}.\footnote{See also \citet{BackusConlonSinkinson2021}. In
 \citet{BerryHaile2014} and the differentiated-products literature, market-level data means
 product- or firm-level prices and shares across markets, as opposed to consumer-level
 microdata. In this paper, I work with more aggregated data: individual firms' sales and
 payrolls are unobserved, and I use only market totals such as price, total sales, firm
-counts, and HHI tables.} In trade and development, pass-through designs measure
-how prices respond to an exogenous cost shock; because pass-through depends on both conduct
-and demand curvature \citep{BulowPfleiderer1983,WeylFabinger2013}, those designs need a
-second exogenous shifter to identify demand, plus individual sales whenever firms differ in
-size. \citet{BergquistDinerstein2020} meet these requirements in Kenyan maize markets with
+counts, and HHI tables.} In trade and development, pass-through designs measure how prices
+respond to an exogenous cost shock. Because pass-through depends on both conduct and demand
+curvature \citep{BulowPfleiderer1983,WeylFabinger2013}, those designs need a second
+exogenous shifter to identify demand, plus individual sales whenever firms differ in size.
+\citet{BergquistDinerstein2020} meet these requirements in Kenyan maize markets with
 randomized control trials and records of every trader's sales.
 
-Recent work makes important progress on scaling microdata conduct tests in labor markets.
-\citet{RubensSetzlerYeh2026} combine establishment-level employment, wages, and revenues in
-U.S.\ Census microdata across thousands of local labor markets. They estimate labor supply
-with a cross-region house-price labor demand instrument and then compare candidate conducts
-with Rivers--Vuong tests that use firm-specific amenities as instruments. They find substantial
-heterogeneity in conduct across markets. Oligopsonistic competition fits best in markets with
-about 45\% of U.S.\ employment, almost entirely in its Cournot rather than Bertrand form,
-while about one-third of employment is in partially collusive markets. Even that scalable design, however, requires confidential
-establishment microdata, an exogenous firm-level demand shifter, parametric logit and
-Cobb--Douglas structure, and pooling across eight census years and industry supersectors for
-asymptotic normality (and Census disclosure rules still suppress results for some antitrust
-case studies). Many empirical and policy settings offer only published concentration tables in a
-single cross-section (such as initial merger screens, product markets without cost records,
-or public tabulations compiled from confidential microdata). I address those settings
-directly by deriving closed-form necessary conditions that are exact given the cost bounds
-and an elasticity estimated elsewhere. These conditions use market-level
-aggregates, without individual firms' records or multi-year pooling.
+Recent work extends microdata conduct tests to thousands of local labor markets, but it
+still requires confidential establishment records. \citet{RubensSetzlerYeh2026} combine
+establishment-level employment, wages, and revenues in U.S.\ Census microdata. They estimate
+labor supply with a cross-region house-price labor demand instrument and then compare
+candidate conducts with Rivers--Vuong tests that use firm-specific amenities as instruments.
+They find substantial heterogeneity in conduct across markets: oligopsonistic competition,
+almost entirely in its Cournot form and not its Bertrand form, fits best in markets with
+about 45\% of U.S.\ employment, and about one-third of employment is in partially collusive markets. Beyond the
+confidential microdata, their design requires an exogenous firm-level demand shifter,
+parametric logit and Cobb--Douglas structure, and pooling across eight census years and
+industry supersectors for asymptotic normality (and Census disclosure rules still suppress
+results for some antitrust case studies). Many empirical and policy settings offer only
+concentration tables in a single cross-section, such as initial merger screens, product
+markets without cost records, or public tabulations of confidential microdata.
 
-For a homogeneous good, my test combines a geometric fact about the HHI with the firm-level
-incentives of Cournot competition. I start with the HHI because it restricts unobserved
-market shares before any behavioral assumption enters. All possible divisions of a market
-form a flat region---the market-share simplex---because shares are nonnegative and sum to
-one. This simplex is a line segment for two firms, a triangle for three, and a tetrahedron
-for four, with monopoly at the corners and an equal split at the midpoint. Because the HHI
-is the sum of squared shares, fixing it fixes the share vector's distance from the origin
-and places it on a sphere. The intersection of that sphere with the simplex is a smaller
-sphere within the simplex whose radius measures how far the market lies from an equal split,
-without revealing which firms are large.
+In this paper, I derive closed-form necessary conditions for static Cournot competition
+that apply in those settings, using market-level aggregates in place of individual firms'
+records. The conditions combine the HHI with the local elasticity of demand and bounds on
+marginal costs, and they are exact given the cost bounds and an elasticity estimated
+elsewhere. Depending on the version, the conditions also use total
+sales, firm counts, or price. Demand curvature, individual firms' sales, and multi-year
+pooling are not required. I also invert the same geometry without choosing a cost bound in
+advance to compute the smallest cross-firm difference in marginal costs that Cournot
+requires to match the observed HHI. Because the geometry is symmetric across sellers and
+buyers, my test applies directly to employer conduct in labor markets, and the appendix
+extends it to differentiated products and jobs.
 
-The geometry is easiest to see with few firms (Section~\ref{sec:geometry}). With two firms,
-the line of possible splits crosses the HHI circle at two mirror-image points. An HHI of
-0.625, for example, implies shares of 75\% and 25\%, determining both shares up to firm
-labels. With three firms, all splits with a given HHI trace a circle within the triangle at
-a fixed distance from the midpoint, and the edges clip that circle once concentration is
-high enough for some firm to sell nothing. At an HHI of 0.38, even without individual sales,
-some firm must hold at least 42\% of the market. With more firms, the same construction
-yields a higher-dimensional sphere within the simplex whose boundary still forces a sharp
-lower bound on the largest firm's share.
+For a homogeneous good, the test starts from a geometric fact: the HHI places the unobserved
+vector of market shares on a sphere. This fact restricts market shares before any behavioral
+assumption enters. All possible divisions of a market form a flat region---the market-share
+simplex---because shares are nonnegative and sum to one. This simplex is a line segment for
+two firms, a triangle for three, and a tetrahedron for four, with monopoly at the corners
+and an equal split at the midpoint. Because the HHI is the sum of squared shares, fixing it
+fixes the share vector's distance from the origin and places it on a sphere. The
+intersection of that sphere with the simplex is a smaller sphere within the simplex whose
+radius measures how far the market lies from an equal split, without revealing which firms
+are large.
 
-Cournot incentives supply the economic restriction. When firms choose quantities
+With two firms, the HHI determines both market shares up to firm labels, and with more firms
+it still bounds the largest firm's share from below (Section~\ref{sec:geometry}). The line
+of possible two-firm splits crosses the HHI circle at two mirror-image points, so an HHI of
+0.625, for example, implies shares of 75\% and 25\%. With three firms, all splits with a
+given HHI trace a circle within the triangle at a fixed distance from the midpoint, and the
+edges clip that circle once concentration is high enough for some firm to sell nothing. At
+an HHI of 0.38, even without individual sales, some firm must hold at least 42\% of the
+market. With more firms, the same construction yields a higher-dimensional sphere within the
+simplex whose boundary still forces a sharp lower bound on the largest firm's share.
+
+Cournot incentives supply the economic restriction: each active firm's market share must
+equal the local demand elasticity times its price-cost margin. When firms choose quantities
 independently, a larger firm suffers a larger revenue loss on its existing units when it
-expands output. Each active firm's market share must therefore equal the local demand
-elasticity times its price-cost margin. Any restriction on marginal costs---a cost floor, a
-two-sided cost band, or a bound on cross-firm cost differences---restricts every firm's
-market share, for example by capping the largest share.\footnote{Without restrictions on
-costs, the first-order conditions have no testable content, because marginal costs can
-always be assigned to rationalize any division of sales (Appendix~\ref{app:formal},
-Proposition~\ref{prop:nocost}).} Because every firm obeys the same rule, these share bounds
-define a symmetric region within the simplex.
+expands output, so it must earn a higher margin. Any restriction on marginal costs (a cost
+floor, a two-sided cost band, or a bound on cross-firm cost differences) therefore restricts
+every firm's market share, for example by capping the largest share.\footnote{Without
+restrictions on costs, the first-order conditions have no testable content, because marginal
+costs can always be assigned to rationalize any division of sales
+(Appendix~\ref{app:formal}, Proposition~\ref{prop:nocost}).} Because every firm obeys the
+same rule, these share bounds define a symmetric region within the simplex.
 
 Equilibrium market-level data generated under Cournot can arise only when the sphere-simplex
 intersection overlaps the Cournot share bounds. When the two regions do not meet, no
@@ -109,37 +108,39 @@ assumptions. Because the farthest points of the sphere occur at simple allocatio
 two or three distinct firm sizes, every version of my test reduces to a closed-form check
 for any number of firms (Section~\ref{sec:tests}).
 
-This approach lies between firm-level cost inversion, which requires individual sales, and
-the \citet{CowlingWaterson1976} identity, which uses the HHI to restrict only the
-sales-weighted average margin. In particular, the test adapts to what I observe about costs:
-it yields a closed-form check under a cost floor, a pass, fail, or inconclusive verdict
-under a two-sided cost band, and a sharp lower bound on cross-firm cost differences when
-cost levels are unobserved. In reverse, the same geometry gives the smallest cross-firm cost
-gap that Cournot requires to fit the observed HHI with no cost bound chosen upfront
-(Section~\ref{sec:inverse}). At moderate to high concentration, that implied cost gap is
-similar in size to the average markup that Cournot itself predicts. Researchers can thus
-compare a Cournot markup model directly against engineering or experimental cost evidence.
+The test uses more of the HHI than the \citet{CowlingWaterson1976} identity, which restricts
+only the sales-weighted average margin, and fewer data than firm-level cost inversion, which
+requires individual sales. It adapts to what I observe about costs: it yields a closed-form
+check under a cost floor, a pass, fail, or inconclusive verdict under a two-sided cost band,
+and a sharp lower bound on cross-firm cost differences when cost levels are unobserved. In
+reverse, the same geometry gives the smallest cross-firm cost gap that Cournot requires to
+fit the observed HHI with no cost bound chosen upfront (Section~\ref{sec:inverse}). At
+moderate to high concentration, that implied cost gap is similar in size to the average
+markup that Cournot itself predicts. Researchers can thus compare a Cournot markup model
+directly against engineering or experimental cost evidence.
 
-I next carry the same sphere geometry to labor markets. Recent studies estimate wage
-markdowns from production and cost data
+The same sphere geometry tests Cournot hiring by employers in labor markets
+(Section~\ref{sec:coal}). Recent studies estimate wage markdowns from production and cost
+data
 \citep{YehMacalusoHershbein2022,Rubens2023,DelabastitaRubens2025,KroftLuoMogstadSetzler2025}
 and from firm-level labor supply elasticities
 \citep{CardCardosoHeiningKline2018,LamadonMogstadSetzler2022,AzarBerryMarinescu2022}, while
 empirical work links employer concentration and mergers to lower wages
 \citep{AzarMarinescuSteinbaum2022,PragerSchmitt2021}. Models of local labor markets often
-assume Cournot hiring \citep{BergerHerkenhoffMongey2022,Felix2026} or related strategic
-wage setting \citep{JaroschNimczikSorkin2024}, while \citet{DelabastitaRubens2025} and
+assume Cournot hiring \citep{BergerHerkenhoffMongey2022,Felix2026} or related strategic wage
+setting \citep{JaroschNimczikSorkin2024}, but \citet{DelabastitaRubens2025} and
 \citet{RubensSetzlerYeh2026} document employer collusion and wide conduct heterogeneity
 across local labor markets. When I replace price with the wage and sales shares with payroll
-shares, employers' unobserved payroll shares lie on the same sphere
-(Section~\ref{sec:coal}). Given the inverse elasticity of market labor supply, the HHI and
-the payroll-weighted average markdown identify a single market-level conduct index. Cournot
-hiring also requires markdowns to differ across employers by a minimum amount. I further
-show that Cournot hiring by differentiated employers is observationally equivalent to
-partial collusion among homogeneous employers. An estimate of within-market employer
-substitution is therefore required to separate the two, even with employer-level data.
-\citet{RubensSetzlerYeh2026} obtain theirs from establishment microdata with a labor demand
-instrument, whereas I use an outside estimate.
+shares, employers' unobserved payroll shares lie on the same sphere. Given the inverse
+elasticity of market labor supply, the HHI and the payroll-weighted average markdown
+identify a single market-level conduct index. Cournot hiring also requires markdowns to
+differ across employers by a minimum amount.
+
+Cournot hiring by differentiated employers is observationally equivalent to partial
+collusion among homogeneous employers, so the conduct index alone cannot tell the two apart.
+An estimate of within-market employer substitution is required to separate them, even with
+employer-level data. \citet{RubensSetzlerYeh2026} obtain theirs from establishment microdata
+with a labor demand instrument, whereas I use an outside estimate.
 
 Because many product and labor markets feature differentiated varieties, I extend the
 geometry to differentiated products and jobs in
@@ -152,47 +153,48 @@ sphere into closed-form HHI bounds, how CES demand maps CES-based revenue shares
 the homogeneous-good sphere, and how group payroll totals bound markdown dispersion across
 groups.
 
-I validate my homogeneous-good cost-dispersion test using data from randomized control
-trials in 60 open-air Kenyan maize markets \citep{BergquistDinerstein2020}, where
-enumerators recorded every trader's sales and experimental pass-through rejects Cournot in
-favor of joint profit maximization (Section~\ref{sec:maize}). I withhold individual sales
-and use only market-level aggregates and the authors' demand slopes. I find that Cournot
-requires traders' marginal costs to differ by at least 14\% of price in the median
-market-week. Under a 15\% bound on cross-trader cost differences---the size of their larger
-subsidy---market-level data reject Cournot in 46\% of market-weeks, detecting roughly
-five-sixths of all trader-level rejections under the same bound, compared with zero
-rejections when the HHI is omitted.\footnote{Rejection rates depend on the assumed cost spread, the estimated
-demand slopes (whose sampling uncertainty I evaluate in Appendix~\ref{app:additional}), and
-the absence of binding capacity constraints. The collusive direction comes from the authors'
-experimental pass-through evidence.}
+In Kenyan maize markets, where randomized control trials reject Cournot in favor of joint
+profit maximization, market-level data reject Cournot in 46\% of market-weeks under a 15\%
+bound on cross-trader cost differences (Section~\ref{sec:maize}).
+\citet{BergquistDinerstein2020} ran these trials in 60 open-air markets, and their
+enumerators recorded every trader's sales. I withhold individual sales and use only
+market-level aggregates and the authors' demand slopes. I find that Cournot requires
+traders' marginal costs to differ by at least 14\% of price in the median market-week. The
+15\% bound is the size of the authors' larger subsidy. Under that bound, market-level data
+detect about five-sixths of all trader-level rejections, compared with zero rejections when
+the HHI is omitted.\footnote{Rejection rates depend on the assumed cost spread, the
+estimated demand slopes (whose sampling uncertainty I evaluate in
+Appendix~\ref{app:additional}), and the absence of binding capacity constraints. The
+collusive direction comes from the authors' experimental pass-through evidence.} The conduct
+assumption also matters quantitatively for implied markups in these markets: Cournot at the
+observed HHI implies a median markup of 16\% of price, under two-fifths of the 42\% markup
+implied by the authors' conduct estimate.
 
-Two details qualify that validation. First, a pass does not show that conduct is Cournot:
-about one-sixth of passing market-weeks still fail once I restore individual trader sales.
-Second, conduct matters quantitatively for implied markups: Cournot at the observed HHI
-implies a median markup of 16\% of price, under two-fifths of the 42\% markup implied by the
-authors' conduct estimate. To check how the two-sided cost-band version performs when demand
-and costs are known exactly, I also apply it to published laboratory quantity-competition
-experiments in Appendix~\ref{app:experiments}. The HHI raises detection of firm-level
-violations from about three-quarters to over 90\% with no false rejections and cuts
-inconclusive outcomes by nearly three-quarters.
+Because the conditions are necessary, a market that passes is not shown to be Cournot. About
+one-sixth of passing market-weeks in Kenyan maize still fail once I restore individual
+trader sales. I also apply the two-sided cost-band version to published laboratory
+quantity-competition experiments, where demand and costs are known exactly
+(Appendix~\ref{app:experiments}). In those experiments, the HHI raises detection of
+firm-level violations from about three-quarters to over 90\% with no false rejections and
+cuts inconclusive outcomes by nearly three-quarters.
 
-I then validate my labor-market tests in Belgian coal mining from 1845 to 1913
-(Section~\ref{sec:coal}), where mine owners formed a cartel in 1897 and
+In Belgian coal mining, where mine owners formed a cartel in 1897, my market-level conduct
+index rejects Cournot hiring in \COyrMDc\ of the \COyrNc\ post-cartel years from 1902 to
+1913 and in none of the \COyrNa\ pre-cartel years (Section~\ref{sec:coal}).
 \citet{DelabastitaRubens2025} estimate each mine's wage markdown from production and cost
-records without imposing conduct. From each municipality's employment, mine count, HHI, and
-average markdown, I compute a single market-level conduct index. With the authors'
-block-bootstrap standard error and a two-sided 95\% confidence level, I find that its yearly
-median rejects Cournot hiring in \COyrMDc\ of the \COyrNc\ post-cartel years from 1902 to
-1913 and in none of the \COyrNa\ pre-cartel years. With the 5--95\% band reported in their
-appendix, both the market-level and mine-level medians reject in \COyrMDcTen\ of \COyrNc\
-post-1900 years. Under differentiated Cournot hiring instead, the pre-1897 data require a
-median firm-level labor supply elasticity near \COetaPre---well below the lower bound from
-the authors' within-market wage regressions (above \COetabound)---and after 1897
-differentiated Cournot fails in most market-years at the point estimates.
+records for 1845 to 1913 without imposing conduct. From each municipality's employment, mine
+count, HHI, and average markdown, I compute a single market-level conduct index, and I test
+its yearly median with the authors' block-bootstrap standard error at a two-sided 95\%
+confidence level. With the 5--95\% band reported in their appendix, both the market-level
+and mine-level medians reject in \COyrMDcTen\ of \COyrNc\ post-1900 years. Under
+differentiated Cournot hiring, the pre-1897 data require a median firm-level labor supply
+elasticity near \COetaPre, well below the lower bound from the authors' within-market wage
+regressions (above \COetabound), and after 1897 differentiated Cournot fails in most
+market-years at the point estimates.
 
-Market-level aggregates thus carry sharp, testable implications for firm conduct. The
-HHI alone does not measure market power. Alongside local elasticities and credible cost
-bounds, however, it provides researchers, merger authorities, and statistical agencies a
-check on the Cournot assumption without disclosing individual sales or payrolls. The same
-geometry also quantifies what a published HHI reveals about individual firm sizes, so data
-custodians can weigh conduct screening against disclosure risk.
+Market-level aggregates thus carry testable implications for firm conduct. The HHI alone
+does not measure market power. Alongside local elasticities and credible cost bounds,
+however, it provides researchers, merger authorities, and statistical agencies a check on
+the Cournot assumption without disclosing individual sales or payrolls. The same geometry
+also quantifies what a published HHI reveals about individual firm sizes, which lets data
+custodians weigh conduct screening against the risk of disclosure.
